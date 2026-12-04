@@ -1720,3 +1720,15 @@ Rejected: a per-site list of paywalled sites (rule 4 would allow it, but a list 
 Rejected: keeping the company as publisher (the owner's choice); new update or pack keys (they would strand installed copies, for nothing: a key names no one).
 
 **Revisit if** GitHub stops redirecting the old addresses (a new repository under the old name ends the redirect: never create one), or a trusted certificate replaces the self-signed one.
+
+### D181. A page with no background of its own is white (engine patch)
+2026-12-04, from the owner's report: App Store Connect's sign-in, and other pages, showed dark text on a dark grey in dark mode, where Edge shows them white.
+
+Found (CEF 156, Chrome style; the source in the kept checkout): every tab is a Chrome-style browser in a CEF browser view, and CEF hides that view's contents background (`SetBackgroundVisible(false)` in `chrome_browser_host_impl.cc`) so an embedder's own colour shows. Chrome's `ContentsWebView::UpdateBackgroundColor` then gives the page's widget a transparent background, which makes Blink drop the page's base colour (`SetBaseBackgroundColorOverrideTransparent`, which wins over every other base colour, DevTools' override included). A page that sets no background (Apple's sign-in sets none, on `html` or `body`) is then see-through, and what shows is the views behind it, painted in Chrome's theme: `#1f1f1f` in dark mode. Measured: a plain page with no styles is dark grey in Renegade and white in Edge on the same machine; `CefBrowserSettings.background_color`, the browser view's and its window's `SetBackgroundColor` all leave it dark.
+
+- **The fix is a patch to our engine,** `patches/engine/opaque-page.patch`: `ContentsWebView` keeps the page's widget opaque (the theme colour, shown only before the first paint, as in Chrome) unless the document is a transparent picture-in-picture one. Blink then paints its own canvas: white, or `#121212` for a page that asks for a dark colour scheme, as every browser does.
+- **Stock CEF keeps the bug.** Debug builds on stock CEF show such pages dark; release builds are made on our engine (D149, D168).
+
+Rejected: an author stylesheet giving `html` a `Canvas` background (it stops `body`'s background from reaching the canvas, which most pages rely on); a light Chrome colour scheme on the request contexts (pages follow the browser's colour mode in Chrome, so every site would lose its dark mode); `CefBrowserSettings.background_color` and the views' background colours (tried, no effect: the transparency is decided in Chrome's contents view, after them).
+
+**Revisit if** CEF stops hiding the contents background for child windows, or Chromium's contents view stops making the widget transparent: then the patch is dropped.

@@ -6,6 +6,7 @@ A release's section in this file becomes its release notes.
 
 ## [Unreleased]
 
+- Pages that set no background of their own, such as Apple's sign-in, are white in dark mode as in other browsers, instead of dark grey with dark text (D181).
 - The address bar puts a site you use whose address starts with what you typed first: "play" finds play.google.com, ahead of busier sites that only have "play" in a page title or address.
 
 ## [0.1.9] - 2026-12-04

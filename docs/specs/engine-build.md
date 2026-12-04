@@ -102,6 +102,8 @@ A patch is a file in `patches/engine/`, made the way CEF makes its own: `git dif
 
 On a kept checkout the source still carries the last run's patches. Before copying the new ones, the script reverts every file the previous copies touched (CEF's `patch_updater.py --revert`, which checks them out again and deletes files a patch added); `patcher.py` then reapplies CEF's own patches to any of those files and ours on top. So an edited patch applies cleanly without a new checkout, and ninja recompiles only what the touched files reach.
 
+`patches/engine/opaque-page.patch` keeps a tab's page opaque, so a page with no background of its own is white as in other browsers, not the dark theme colour behind it (D181).
+
 `patches/engine/readme-note.patch` only adds a line to Chromium's `README.md`, which nothing compiles: it shows the mechanism applying (the build log's `Apply renegade-readme-note.patch … successfully applied`) and goes with the first real patch.
 
 ## A kept checkout (`-Keep`)
