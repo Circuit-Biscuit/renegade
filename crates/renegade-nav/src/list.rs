@@ -63,7 +63,8 @@ impl History {
             let destination = &self.destinations[row.destination];
             let site = destination.site.as_str();
             let shown = per_site.entry(site).or_default();
-            let named = !bare.is_empty() && site.starts_with(bare);
+            let named = !bare.is_empty()
+                && (site.starts_with(bare) || destination.prefix.starts_with(bare));
             if !list.items.is_empty() && *shown >= PER_SITE && !named {
                 continue;
             }
