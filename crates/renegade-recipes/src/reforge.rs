@@ -257,8 +257,32 @@ pub struct Rebuilt {
     pub nav: Vec<(String, String)>,
 }
 
+/// Why a page whose content is restricted is not rebuilt, fixed or read for a fix (D179).
+pub const RESTRICTED: &str = "the page marks its content as for subscribers or signed-in users only, and Renegade does not rebuild or work around that";
+
+/// The page says its content is not free to read: schema.org `isAccessibleForFree` false in its
+/// JSON-LD, on the page or a part of it (`hasPart`), or in its microdata (D179). Access controls
+/// are never bypassed: such a page is not rebuilt, and the AI writes no fix from it. The JSON-LD
+/// is read as text, so JSON a parser would refuse still counts.
+pub fn restricted(html: &str) -> bool {
+    let page = Html::parse_document(html);
+    let (Ok(json_ld), Ok(microdata)) = (
+        Selector::parse(r#"script[type="application/ld+json"]"#),
+        Selector::parse(r#"[itemprop="isAccessibleForFree" i][content="false" i]"#),
+    ) else {
+        return true;
+    };
+    page.select(&microdata).next().is_some()
+        || page.select(&json_ld).any(|script| {
+            let text: String = script.text().collect::<String>().to_lowercase();
+            let text: String = text.chars().filter(|c| !c.is_whitespace()).collect();
+            text.contains(r#""isaccessibleforfree":false"#)
+                || text.contains(r#""isaccessibleforfree":"false""#)
+        })
+}
+
 /// The page at `url` (its live HTML) rebuilt by `reforge`, or why it could not be: a field that
-/// is not optional matched nothing. An embedded frame of one of `players` becomes a link to the
+/// is not optional matched nothing, or the page's content is [`restricted`]. An embedded frame of one of `players` becomes a link to the
 /// player; any other frame goes.
 pub fn extract(
     html: &str,
@@ -266,6 +290,9 @@ pub fn extract(
     reforge: &Reforge,
     players: &[Player],
 ) -> Result<Rebuilt, String> {
+    if restricted(html) {
+        return Err(RESTRICTED.to_owned());
+    }
     let base = Url::parse(url).map_err(|_| "the page has no address".to_owned())?;
     let mut page = Html::parse_document(html);
     for sel in &reforge.drop {
@@ -676,6 +703,38 @@ mod tests {
             &[],
         );
         assert_eq!(page.unwrap().byline, None);
+    }
+
+    #[test]
+    fn a_page_whose_content_is_restricted_is_never_rebuilt() {
+        let reforge: Reforge = serde_json::from_value(serde_json::json!({
+            "layout": "article",
+            "fields": { "title": { "sel": "h1" }, "body": { "sel": "article" } }
+        }))
+        .unwrap();
+        let body = "<h1>T</h1><article>The whole article, sent with the page.</article>";
+        let ld =
+            |json: &str| format!(r#"<script type="application/ld+json">{json}</script>{body}"#);
+        for page in [
+            // On the page, as a string, and in a part of it.
+            ld(r#"{"@type": "NewsArticle", "isAccessibleForFree": false}"#),
+            ld(r#"{"@type":"NewsArticle","isAccessibleForFree":"False"}"#),
+            ld(
+                r#"{"@graph": [{"@type": "NewsArticle", "hasPart": {"@type": "WebPageElement",
+                "isAccessibleForFree": false, "cssSelector": ".paid"}}]}"#,
+            ),
+            // JSON a parser would refuse still counts.
+            ld(r#"{"isAccessibleForFree" : false,}"#),
+            format!(r#"<meta itemprop="isAccessibleForFree" content="False">{body}"#),
+        ] {
+            assert!(restricted(&page), "{page}");
+            let why = extract(&page, "https://x.example/", &reforge, &[]).unwrap_err();
+            assert_eq!(why, RESTRICTED);
+        }
+        // Free content, or none of it said: rebuilt.
+        let free = ld(r#"{"@type": "NewsArticle", "isAccessibleForFree": true}"#);
+        assert!(!restricted(&free) && !restricted(body));
+        assert!(extract(&free, "https://x.example/", &reforge, &[]).is_ok());
     }
 
     #[test]

@@ -9,3 +9,7 @@ Cookie Monster's rules and tables (docs/specs/shield.md, "Cookie Monster"; ARCHI
 | `consent.json` | Renegade's own tables: consent frames the rules do not name, and the words of a cookie banner, for the last resort that hides a banner no rule handled | Written for Renegade |
 
 To update autoconsent: `npm pack @duckduckgo/autoconsent@<version>` (a release at least two weeks old), then take `dist/autoconsent.cjs.js` (with the first line above) and `rules/compact-rules.json` from it, and change the version here and in docs/specs/shield.md. The Mozilla Public License 2.0 covers these two files; the source of every release is at the link above.
+
+## Licence
+
+`autoconsent.js` and `rules.json` are DuckDuckGo's autoconsent, MPL-2.0, unchanged: its source is the release named above (https://github.com/duckduckgo/autoconsent). `consent.json` is Renegade's, AGPL-3.0-or-later.

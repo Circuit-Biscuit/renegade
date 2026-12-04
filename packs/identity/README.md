@@ -11,3 +11,7 @@ What personas tell the web about who they are (docs/specs/personas.md, Part 4; A
 | `signin.json` | Sign-in providers (`providers`: registrable domains) that bounce tracking never clears: a silent single sign-on passes through one when the user is already signed in there (docs/specs/personas.md, "Bounce tracking"; D49) | Written for Renegade: the identity providers most sites sign in with |
 
 More of the device answers and truth-mode presets join this pack with identity protection (M3).
+
+## Licence
+
+Written for Renegade: AGPL-3.0-or-later, like the rest of it. Names of works, products and sites in it are their owners', used only to name them.

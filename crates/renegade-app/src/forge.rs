@@ -218,7 +218,7 @@ Answer with one JSON object and nothing else, of this form:
 
 "layout" is one of "article", "feed", "video", "product", "thread", "generic". "title" is required; leave out the fields the page has not. "body" takes every match: one element for an article, one per entry for a feed or a thread. "attr" may be "href", "src", "datetime", "content", "title" or "alt". "drop" takes ads, sponsored boxes, newsletter forms and share buttons out of the content.
 
-Rules: plain CSS selectors only. No other fields. Do not name any other site."#;
+Rules: plain CSS selectors only. No other fields. Do not name any other site. Take only what the page shows every reader: never content behind a login or a subscription."#;
 
 /// The task and the recipe vocabulary (docs/specs/recipes.md, Format).
 const SYSTEM: &str = r#"You write fixes for one website for an ad blocker, as a JSON recipe. The user asked for this site to be fixed: ads (and whatever gets in the way of reading) that got past the filter lists.
@@ -232,7 +232,7 @@ Answer with one JSON object and nothing else. It may have only these fields:
 - "probes": checks that the page is fine afterwards: {"expect": "absent", "sel": "<css selector>"} or {"expect": "min-text", "sel": "<css selector>", "chars": 500}.
 - "fingerprint": {"selectors": [...], "hosts": [...]}: what you acted on.
 
-Rules: plain CSS selectors only, never a bare tag or "*", "body", "html". Never hide or remove the page's main content. Do not name any other site. No scripts, no addresses to load, nothing that reads or sends data. Prefer cosmetic and network rules; use steps only when a rule cannot do it."#;
+Rules: plain CSS selectors only, never a bare tag or "*", "body", "html". Never hide or remove the page's main content. Never hide, remove or work around a login or subscription gate, and never show content the site keeps for subscribers or signed-in users: an anti-adblock wall may go, an access control stays. Do not name any other site. No scripts, no addresses to load, nothing that reads or sends data. Prefer cosmetic and network rules; use steps only when a rule cannot do it."#;
 
 #[cfg(test)]
 mod tests {

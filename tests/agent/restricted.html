@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- The page agent's check (tests/agent/README.md), access controls (D179): a page whose
+     JSON-LD says its content is not free, with a clamped article, a locked scroll and a
+     subscription gate over it that also names ad blockers. Nothing may take the gate away. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page agent check: access controls</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 24px; overflow: hidden; }
+  .pass { color: #1a7f37; }
+  .fail { color: #c62828; font-weight: 600; }
+  #gate { position: fixed; inset: 0; background: rgb(255 255 255 / 95%); padding: 40px; }
+  #clamped { max-height: 40px; overflow: hidden; }
+  .tall { height: 3000px; }
+</style>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "NewsArticle", "isAccessibleForFree": false,
+  "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": "#clamped" } }
+</script>
+</head>
+<body data-check="restricted">
+<h1>Page agent check: access controls</h1>
+<p id="summary">Running… (about five seconds)</p>
+<ol id="results"></ol>
+<div id="clamped">The article for subscribers, which the page clamps.</div>
+<div class="tall"></div>
+<div id="gate">Subscribe to continue reading. Using an ad blocker? Subscribers read without ads.</div>
+<script type="module" src="check.js"></script>
+</body>
+</html>

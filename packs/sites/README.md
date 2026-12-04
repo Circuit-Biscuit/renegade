@@ -5,3 +5,7 @@ Built-in recipes for particular sites (docs/specs/recipes.md, origin `pack`; ARC
 | File | What | From |
 |---|---|---|
 | `youtube.json` | YouTube (docs/specs/shield.md, YouTube): its ad and measurement endpoints (layer 1); cosmetic rules for promoted items, the ad-blocker dialog and the "Experiencing interruptions?" toast; the JSON paths taken out of the player, next, browse, search and shorts answers and out of the watch, home and results pages' inline data (`adPlacements`, `playerAds`, `adSlots`, `adSlotRenderer` wherever a feed nests it); `set-constant` and `json-prune` scriptlets as a second line; the player guard's selectors (the player, its ad state, the skip buttons, the dialog) | Written for Renegade, from the names uBlock Origin's own YouTube rules use and the page's structure |
+
+## Licence
+
+Written for Renegade: AGPL-3.0-or-later, like the rest of it. Names of works, products and sites in it are their owners', used only to name them.

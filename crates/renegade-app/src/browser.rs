@@ -65,6 +65,8 @@ pub const SEARCH_ENGINE: Setting<String> = Setting::new("search.engine");
 pub const WELCOME_SHOWN: Setting<bool> = Setting::new("welcome.shown");
 /// Chromium's Secure DNS (ARCHITECTURE §12): on unless turned off in Settings.
 pub const SECURE_DNS: Setting<bool> = Setting::new("network.secure_dns");
+/// What Forge and Rebuild say on a page whose content is restricted (D179).
+const RESTRICTED_STATUS: &str = "This page is for subscribers or signed-in users. Renegade doesn't rebuild it or write fixes for it.";
 /// Whether the history records visits: on unless turned off in Settings.
 pub const HISTORY_ON: Setting<bool> = Setting::new("history.on");
 /// How long the history keeps a visit: a number of days from [`HISTORY_PERIODS`], or `forever`.
@@ -998,6 +1000,16 @@ impl<E: Engine + Send> Browser<E> {
         }
         if host == "reforge" && path != "/reforge.css" {
             return self.lock().reforged_page(&request.url);
+        }
+        // About › Licences (D179): the notices built in, and those a release carries.
+        if host == "licences" {
+            match path {
+                "/" => return pages::licences(),
+                "/chromium" | "/rust" => {
+                    return pages::licence_file(path).unwrap_or_else(|| pages::status(404));
+                }
+                _ => {}
+            }
         }
         // An extension's icon: for the shell's tray, and for Settings' cards (only from the
         // settings page itself, so no other page learns which extensions are installed).
@@ -5336,6 +5348,15 @@ impl<E: Engine> State<E> {
             return self.reforge_captured(html);
         }
         let (view, site) = (forge.view, forge.site.clone());
+        // Access controls are never worked around (D179): no fix is written from a page whose
+        // content is for subscribers or signed-in users.
+        if renegade_recipes::restricted(html) {
+            if let Some(forge) = self.forge.as_mut() {
+                forge.end(RESTRICTED_STATUS.into());
+            }
+            self.changed();
+            return self.check_judged(view);
+        }
         let tab = self.tab_ref(view);
         let players = &self.recipes.limits().players;
         // A drifted site whose extractor no longer takes this page: the new fix drops it, and
@@ -5587,6 +5608,11 @@ impl<E: Engine> State<E> {
         let Some(rebuild) = forge.rebuild.as_mut() else {
             return;
         };
+        // Never rebuilt, by a kept extractor or a new one (D179).
+        if renegade_recipes::restricted(html) {
+            forge.end(RESTRICTED_STATUS.into());
+            return self.changed();
+        }
         rebuild.html = html.to_owned();
         let (url, ask) = (rebuild.url.clone(), rebuild.ask);
         if let Some(extractor) = self.recipes.extractor(&site, &url) {
@@ -7207,7 +7233,8 @@ mod tests {
             persona: renegade_personas::FIRST.into(),
             window: SHELL,
             // The page agent's start: no lists, no rules, no heuristics.
-            agent_data: r#"{"consent":null,"heuristics":null,"hide":[],"walls":null}"#.into(),
+            agent_data: r#"{"consent":null,"gates":null,"heuristics":null,"hide":[],"walls":null}"#
+                .into(),
             ..Default::default()
         }
     }
@@ -14046,6 +14073,58 @@ mod tests {
                 .unwrap()
                 .contains("javascript")
         );
+    }
+
+    /// A page whose content is for subscribers (schema.org `isAccessibleForFree` false) is not
+    /// rebuilt and Forge writes no fix from it: the model is never asked (D179).
+    #[test]
+    fn a_restricted_page_is_never_rebuilt_or_fixed() {
+        let asked = Arc::new(Mutex::new(0));
+        let heard = Arc::clone(&asked);
+        let base = crate::ai::tests::serve(move |_| {
+            *heard.lock().unwrap() += 1;
+            json!({ "choices": [{ "message": { "content": "{}" } }] })
+        });
+        let config = json!({ "mode": "local", "base": base, "roles": { "think": "t" } });
+        let keystore = Box::new(renegade_vault::MemoryKeystore::default());
+        let mut ai = crate::ai::Ai::new(
+            &config.to_string(),
+            Default::default(),
+            PathBuf::new(),
+            keystore,
+        );
+        ai.load_index(Vec::new());
+        let start = Start {
+            ai,
+            ..with_urls(&["https://www.news.example/story"])
+        };
+        let fake = FakeEngine::new();
+        let browser = Browser::new(fake.clone(), engines(), memory(), start, no_lists());
+        fake.script([EngineEvent::Ready]);
+        fake.replay(&browser);
+        rpc(&browser, "ready", json!({}));
+        let html = r#"<script type="application/ld+json">{"@type": "NewsArticle",
+            "isAccessibleForFree": false}</script><h1>River news</h1>
+            <div class="story"><p>The whole story, sent with the page.</p></div>"#;
+        for (method, params) in [("reforge", json!({})), ("forge", json!({}))] {
+            fake.take_calls();
+            assert_eq!(rpc_json(&browser, method, params)["ok"], true, "{method}");
+            let id = (fake.take_calls().into_iter())
+                .find_map(|c| match c {
+                    Call::PageSource { id, view } if view == A => Some(id),
+                    _ => None,
+                })
+                .unwrap();
+            fake.script([EngineEvent::PageSource {
+                id,
+                html: Some(html.into()),
+            }]);
+            fake.replay(&browser);
+            let state = rpc_json(&browser, "ready", json!({}));
+            assert_eq!(state["forge"]["status"], RESTRICTED_STATUS, "{method}");
+            assert!(!(fake.take_calls().iter()).any(|c| matches!(c, Call::Navigate(A, _))));
+        }
+        assert_eq!(*asked.lock().unwrap(), 0);
     }
 
     #[test]

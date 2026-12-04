@@ -12,6 +12,7 @@ pub const PUBLIC_HOSTS: &[&str] = &[
     "welcome",
     "reforge",
     "downloads",
+    "licences",
 ];
 pub const SHELL_URL: &str = "renegade://shell/";
 pub const NEW_TAB_URL: &str = "renegade://newtab/";
@@ -158,19 +159,47 @@ pub fn file(host: &str, path: &str) -> Option<PageResponse> {
         ("shell" | "settings", "/symbols.json") => ("application/json", ui!("pages/symbols.json")),
         ("settings", "/extensions.js") => (JS, ui!("pages/extensions.js")),
         ("settings", "/updates.js") => (JS, ui!("pages/updates.js")),
-        ("newtab" | "test" | "settings" | "welcome" | "downloads", "/page.css") => {
+        ("newtab" | "test" | "settings" | "welcome" | "downloads" | "licences", "/page.css") => {
             (CSS, ui!("pages/page.css"))
         }
-        ("shell" | "newtab" | "test" | "settings" | "welcome" | "downloads", "/base.css") => {
-            (CSS, ui!("base.css"))
-        }
+        (
+            "shell" | "newtab" | "test" | "settings" | "welcome" | "downloads" | "licences",
+            "/base.css",
+        ) => (CSS, ui!("base.css")),
         // Renegade's mark (D124): the pages' favicon, the welcome page, a renegade:// tab's tile.
-        ("shell" | "newtab" | "test" | "settings" | "welcome" | "downloads", "/logo.svg") => {
-            ("image/svg+xml", ui!("logo.svg"))
-        }
+        (
+            "shell" | "newtab" | "test" | "settings" | "welcome" | "downloads" | "licences",
+            "/logo.svg",
+        ) => ("image/svg+xml", ui!("logo.svg")),
         _ => return None,
     };
     Some(ok(mime, body.to_vec()))
+}
+
+/// About › Licences (D179), `renegade://licences/`: Renegade's third-party notices
+/// (`THIRD-PARTY-NOTICES.md`, built in), as text, with links to the two files a release carries
+/// beside `renegade.exe`: Chromium's credits and the Rust crates' licences.
+pub fn licences() -> PageResponse {
+    let notices = include_str!("../../../THIRD-PARTY-NOTICES.md")
+        .replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;");
+    let html = format!(
+        "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Licences</title>         <link rel=\"icon\" href=\"logo.svg\"><link rel=\"stylesheet\" href=\"base.css\">         <link rel=\"stylesheet\" href=\"page.css\"><link rel=\"stylesheet\" href=\"theme.css\">         <link rel=\"stylesheet\" href=\"user.css\"><main><h1>Licences</h1>         <p><a href=\"chromium\">Chromium's credits</a> · <a href=\"rust\">The Rust crates' licences</a></p>         <pre style=\"white-space: pre-wrap\">{notices}</pre></main></html>"
+    );
+    ok(HTML, html.into_bytes())
+}
+
+/// A notice file a release carries beside `renegade.exe` (`CREDITS.html`, `third-party-rust.txt`),
+/// for `renegade://licences/chromium` and `/rust`; `None` in a build that has none.
+pub fn licence_file(path: &str) -> Option<PageResponse> {
+    let (name, mime) = match path {
+        "/chromium" => ("CREDITS.html", HTML),
+        "/rust" => ("third-party-rust.txt", "text/plain"),
+        _ => return None,
+    };
+    let file = std::env::current_exe().ok()?.with_file_name(name);
+    Some(ok(mime, std::fs::read(file).ok()?))
 }
 
 /// The shell's on-device translator (D177): a worker that runs Bergamot's WebAssembly, which
@@ -251,6 +280,25 @@ mod tests {
         for symbol in sets.values().flatten() {
             assert!(renegade_personas::valid_symbol(symbol), "{symbol}");
         }
+    }
+
+    #[test]
+    fn the_licences_page_names_what_renegade_is_built_with() {
+        let page = String::from_utf8(licences().body).unwrap_or_default();
+        for name in [
+            "Chromium",
+            "uBlock Origin",
+            "autoconsent",
+            "EasyList",
+            "SponsorBlock",
+        ] {
+            assert!(page.contains(name), "{name}");
+        }
+        // The notices are text in the page, never markup.
+        assert!(
+            page.contains("&lt;") || !include_str!("../../../THIRD-PARTY-NOTICES.md").contains('<')
+        );
+        assert!(PUBLIC_HOSTS.contains(&"licences") && licence_file("/other").is_none());
     }
 
     #[test]

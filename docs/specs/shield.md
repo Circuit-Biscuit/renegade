@@ -5,7 +5,7 @@
 
 ## Promise
 
-Ads do not exist in Renegade. Shield blocks them by every means available, **and then checks that the page still works**. A blocked ad on a broken page is a failure. The user always gets to the site.
+Shield blocks ads and trackers by every means it has, **and then checks that the page still works**. A blocked ad on a broken page is a failure: Shield is built to keep the site usable, and every block has a way back (the ladder). It does not catch everything, and it never works around an access control (below).
 
 Not even Renegade's own: there is no house ad (D152).
 
@@ -179,7 +179,7 @@ The verifier never steps to plain `allow` for something that draws a visible ad 
 As built (M2 slice 10, D30): the page agent runs the probes in the top frame two and eight seconds after the page has loaded, where Shield is on, and takes the mildest step itself, without a reload:
 
 - **Main document** becomes "content Shield hid": an element Shield hid that holds most of the page's own text (at least 1,500 characters and 40% of it, scripts and styles not counted) is not an ad, and is shown again (a filter list's stylesheet rule is taken out of the agent's sheets; a heuristic, a procedural rule or a recipe's hide is undone).
-- **Wall text**: a fixed or absolute element over at least half the page whose text has a phrase of the `shield-core` pack's `walls.json` (anti-adblock walls, ten languages) is hidden and the page let scroll.
+- **Wall text**: a fixed or absolute element over at least half the page whose text has a phrase of the `shield-core` pack's `walls.json` (anti-adblock walls, ten languages) is hidden and the page let scroll; never a login or subscription gate, and nothing on a page whose content is restricted ([Access controls](#access-controls), D179).
 - **Scroll lock**: `html` or `body` that cannot scroll on a page taller than the window, with nothing fixed over its middle, scrolls again.
 - **Script errors**: `X is not defined` errors are collected from the start; the app looks among the page's refused scripts for one whose stand-in (named after the address it replaces, `google-analytics.com/inpage_linkid.js`) defines `X`, answers with it, and the agent runs it in the page through the engine (`block → redirect`, no reload).
 - **Site probes**: the site's recipes' probes (`min-text`, `absent`, `present`) are run, and those that fail reported.
@@ -191,6 +191,23 @@ What the agent fixed and the stand-ins the app found go to the ledger (`verifier
 - A stand-in runs once in a page, however often the app names it.
 
 Not built: the main document's low-text probe against a site's baseline (no baseline is kept), the overlay probe without wall phrases, embedded challenges and stalled media, the "fewest allowances" fallback with its one-line notice, and a site's "needs attention" mark kept beyond the page.
+
+## Access controls
+
+**Shield, the verifier, recipes, Forge and Reforge never show content the user is not authorised to see** (D179). An anti-adblock wall is a request to allow ads, and may be refused: hidden, its trigger stepped down. A login or subscription gate is an access control, and is never hidden, removed or worked around, whatever else it says. Content counts as restricted when:
+
+- the page says so: schema.org `isAccessibleForFree` false in its JSON-LD, on the page or a part of it (`hasPart`), or in its microdata. The JSON-LD is read as text, so JSON a parser would refuse still counts;
+- an overlay over it is a gate: it holds a password field or one of the `gates` phrases of the `shield-core` pack's `walls.json` (ten languages: "sign in to continue", "subscribers only", "nur für Abonnenten"…);
+- the server did not send it in clear: nothing in Renegade fetches, decodes or assembles text the page does not show. The recipe step that filled a container from the page's structured data (`reveal-json`, JSON-LD `articleBody`) is gone.
+
+As built (`renegade_recipes::restricted`, `agent.js`'s `restricted` and `gate`):
+
+- **Reforge** rebuilds no restricted page: `extract`, the one function every rebuild goes through (a kept extractor, the model's, a link followed out of a rebuilt page), refuses it; the app ends the run before any model is asked: "This page is for subscribers or signed-in users. Renegade doesn't rebuild it or write fixes for it."
+- **Forge** writes no fix from a restricted page (the same words), and its instructions to the model forbid working around a login or subscription gate.
+- **The verifier** on a restricted page hides no wall and unlocks no scroll; on any page it takes no overlay with a gate's words or a password field for an anti-adblock wall.
+- **Recipe steps** do not run on a restricted page, and `remove` and `hide` never take a gate, on any page. Cosmetic filters (the lists', and a recipe's) still hide ads there.
+
+Limits: a gate with none of the pack's words, no password field and no schema.org mark is not recognised; a site-wide cosmetic filter a recipe carries applies on every page of its site. The `gates` phrases grow with the pack.
 
 ## YouTube
 
@@ -335,6 +352,7 @@ M6:
 - Forge produces a passing recipe on the AI fixture sites within three rounds, and a second visit loads it without calling the model.
 - A changed fixture (fingerprint drift) triggers the re-ask.
 - Reforge renders a fixture article with title, body and images, and "Show original" returns to the page.
+- A page whose content is restricted (schema.org `isAccessibleForFree` false) is never rebuilt and Forge writes no fix from it; no model is asked (D179: `a_page_whose_content_is_restricted_is_never_rebuilt`, `a_restricted_page_is_never_rebuilt_or_fixed`). On such a page no recipe step runs and the verifier hides no gate (`tests/agent/restricted.html`).
 - An upkeep run repairs a deliberately broken recipe and respects the spend cap.
 
 > Where it stands (D148): `upkeep_checks_each_sites_fix_in_a_hidden_view_once_a_day_when_on_and_away` (off by default, away only, once a day, one at a time, the timeout, the site's persona, the drifted page read for the re-ask) and `a_drifted_ai_fix_is_asked_again_without_a_click_when_switched_on` (the repair, tried on the site's next page); the cap is the queue's: the re-ask's jobs are background jobs, which it stops at the cap. Not seen in the running app.

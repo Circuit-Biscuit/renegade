@@ -53,6 +53,13 @@ Get-ChildItem $built -File |
   Where-Object { $_.Name -notlike 'bootstrap*' -and $_.Name -ne 'archive.json' } |
   Copy-Item -Destination $versionDir
 Copy-Item (Join-Path $built 'locales') $versionDir -Recurse
+# The third-party notices (D179): ours, and the Rust crates' licences, beside renegade.exe, where
+# renegade://licences shows them with Chromium's CREDITS.html (copied above, as an .html file).
+Copy-Item (Join-Path $root 'THIRD-PARTY-NOTICES.md'), (Join-Path $root 'LICENSE') $versionDir
+& python (Join-Path $PSScriptRoot 'notices.py') (Join-Path $versionDir 'third-party-rust.txt')
+if ($LASTEXITCODE -ne 0) { throw "scripts
+otices.py failed ($LASTEXITCODE)" }
+if (-not (Test-Path (Join-Path $versionDir 'CREDITS.html'))) { throw "CEF's CREDITS.html is missing from $built" }
 # Without a byte order mark: the launcher reads it as JSON.
 [IO.File]::WriteAllText((Join-Path $layout 'current.json'), "{`"version`":`"$version`"}", (New-Object Text.UTF8Encoding $false))
 

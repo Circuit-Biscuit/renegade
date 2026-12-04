@@ -4,7 +4,7 @@
 
 # Renegade
 
-**Go Renegade. No ads. No trackers. No cookie banners. No mercy.**
+**Go Renegade. Block the ads. Block the trackers. Refuse the cookie banners. No mercy.**
 
 A web browser that takes your side. A Rust shell around a Chromium core, for Windows today; an Android app is in progress, and macOS and Linux follow.
 
@@ -23,9 +23,9 @@ A web browser that takes your side. A Rust shell around a Chromium core, for Win
 
 ## What it does
 
-### Ads do not exist here
+### Ads don't get far here
 
-Renegade blocks ads by every means available, then **checks that the page still works**. If blocking something breaks a site, it tries a gentler way of blocking the same thing. You always get to the site.
+Renegade blocks ads with the best filter lists and more, then **checks that the page still works**. If blocking something breaks a site, it tries a gentler way of blocking the same thing, and every block can be undone. It is built to keep pages working, though no blocker catches everything. Logins and subscriptions are left alone: nothing in Renegade hides, rebuilds or works around a login or subscription gate ([D179](docs/DECISIONS.md)).
 
 | Layer | What happens |
 |---|---|
@@ -33,29 +33,29 @@ Renegade blocks ads by every means available, then **checks that the page still 
 | **2. Page** | Ad markup that still arrived is removed, and the holes it leaves are closed |
 | **3. Script** | Code that puts ads back or refreshes them is disarmed, with uBlock Origin's scriptlets |
 | **4. Forge** | With AI on: the AI studies a site and writes a fix for it, kept only if the page stays whole |
-| **5. Reforge** | With AI on: a page that cannot be cleaned is rebuilt without the ads, keeping the content |
+| **5. Reforge** | With AI on: a page that cannot be cleaned is rebuilt without the ads, keeping the content (never a page for subscribers or signed-in users) |
 | **6. Upkeep** | With AI on: a fix that stops working is noticed and can be written again |
 
 - **YouTube:** ad slots are cut out of YouTube's responses before the page sees them, and an ad that plays anyway is skipped. Sponsor reads inside videos are skipped with [SponsorBlock](https://sponsor.ajay.app).
-- **Sponsored anything:** sponsored search results and sponsored products in shops are hidden. The address bar never suggests anything paid for.
-- **No ad at all:** not even one of ours.
+- **Sponsored results:** sponsored search results and sponsored products in the shops the packs know are hidden. The address bar suggests nothing paid for.
+- **No ads of our own:** Renegade shows no house ads.
 
 ### Cookie banners answer themselves
 
-Every banner gets the same answer, automatically and without AI: **reject everything except what the site needs to work.** You are never opted in.
+The banners Renegade recognises get the same answer, automatically and without AI: **reject everything except what the site needs to work.** Renegade never clicks "Accept"; a banner it does not recognise may still need your click.
 
 ### Nobody follows you
 
-- Analytics, tag managers and tracking pixels are blocked and replaced with harmless stand-ins, so sites keep working.
-- Tracking codes are stripped from links, and redirect trackers are skipped.
+- Known analytics, tag managers and tracking pixels are blocked and replaced with harmless stand-ins, so sites keep working.
+- Known tracking codes are stripped from links, and known redirect trackers are skipped.
 - Third-party cookies are refused. Global Privacy Control is on.
-- Renegade itself sends nothing about you to anyone: see [Privacy](#privacy).
+- Renegade has no telemetry; the connections it does make are listed in [Privacy](#privacy).
 
 ### Every site gets a made-up you
 
 When a site's scripts ask about you or your device, Renegade answers with fiction. Your name is a character from a game or a film; you live in Mordor, or Gotham. Your graphics card, canvas and audio look slightly different to every site.
 
-- The fake is consistent, so sites do not break, and different for every site, so they cannot compare notes.
+- The fake is consistent, so sites do not break, and different for each site, which makes it much harder for them to compare notes.
 - One switch tells a site the truth, for the times you want it (benchmarks, "can my PC run this").
 - 3D and GPU content runs at full speed: Renegade changes what your hardware is *called*, not what it can do.
 
@@ -114,13 +114,15 @@ Get the latest version from the **[Releases page](https://github.com/Circuit-Bis
 
 **New versions:** from 0.1.1 on, an installed Renegade updates itself from this repository's releases (Settings › Updates; Off there stops it). 0.1.0 does not: download 0.1.1's installer once and run it over the old one: your tabs, settings and logins are kept. Ad and tracker lists, cookie-banner rules and site fixes do update by themselves.
 
-Your data lives in `%LOCALAPPDATA%\Renegade\profile` (or the portable copy's `profile` folder). Logs stay in its `logs` folder and never leave your computer.
+Your data lives in `%LOCALAPPDATA%\Renegade\profile` (or the portable copy's `profile` folder). Logs stay in its `logs` folder; Renegade does not send them anywhere.
 
 ## Privacy
 
-**Renegade has no telemetry.** No analytics, no crash reports, no usage statistics, no install counter. Chromium's own background traffic to Google is switched off.
+**Renegade has no telemetry.** No analytics, no crash reports, no usage statistics, no install counter. The background traffic to Google that Chromium makes by itself is switched off, as far as an idle capture shows.
 
-Every connection Renegade itself makes is listed, with its off switch, in [ARCHITECTURE §12](docs/ARCHITECTURE.md#12-what-renegade-itself-sends-over-the-network). By default these are: the filter lists, from their publishers; Renegade's data packs, from [its packs repository](https://github.com/Circuit-Biscuit/renegade-packs) on GitHub; Renegade's own updates, from this repository's GitHub releases, once a day; and SponsorBlock, asked about the first four characters of a fingerprint of a YouTube video's id, which hundreds of videos share. Everything else (search suggestions, the breach check, the AI, extension updates) happens only once you switch it on or use it. [`tests/platform/idle-capture.ps1`](tests/platform/README.md) shows what an idle Renegade sends, on your own machine.
+**AI is optional, and local first.** It is off until you set it up: on a model on your computer, or with a cloud provider you add. If you add a cloud provider (OpenAI, Anthropic and others), page content goes to that provider only after you agree, once for each kind of data, and never from a burner tab.
+
+Every connection Renegade itself makes is listed, with its off switch, in [ARCHITECTURE §12](docs/ARCHITECTURE.md#12-what-renegade-itself-sends-over-the-network). By default these are: the filter lists, from their publishers; Renegade's data packs, from [its packs repository](https://github.com/Circuit-Biscuit/renegade-packs) on GitHub; Renegade's own updates, from this repository's GitHub releases, once a day; and SponsorBlock, asked about the first four characters of a fingerprint of a YouTube video's id, which hundreds of videos share. Everything else (search suggestions, the breach check, the AI and its model downloads, the on-device translator's language files, extension updates) happens only once you switch it on or use it. [`tests/platform/idle-capture.ps1`](tests/platform/README.md) shows what an idle Renegade sends, on your own machine.
 
 ## Feature status
 
@@ -143,7 +145,7 @@ Every connection Renegade itself makes is listed, with its off switch, in [ARCHI
 | One-click site scrub · storage manager | 🚧 the Scrub button next to the address bar clears the site's storage and service workers in the tab's persona and reloads past the cache, keeping you signed in; its arrow offers the cookies (signs you out), the site's fixes, its history and the persona's cache, for the site or one exact origin, with the presets Dev refresh, Sign out and Forget site. Rules per site in the same panel: the preset the button runs, a preset run when the site's last tab closes, never cache, keep nothing; your own presets; a scrub for all personas at once. Ctrl+Shift+Delete runs the button. Not yet: shortcuts for other presets, "+ third parties this page used". **Settings › Sites** lists every site that keeps storage or cookies, per persona, with its size and last visit: sortable, searchable, and cleared several at once |
 | Password vault and saved info | 🚧 after a sign-in that worked, Renegade offers to save the login, or to update its password, or never to ask on that site; logins are kept encrypted on this computer under a key Windows keeps for your account, each tagged with the persona it was used in. A login field lists the site's saved logins under it, the tab's persona's first, other personas' with "Open in" them; a click fills it, never into a hidden field or a frame inside the page. "Sign in as" in the top bar fills and sends the login on a page that asks for it. A site whose name is one letter off a saved one gets no logins and a warning. On a sign-up or change-password form, the list suggests a strong password, made on this computer (length and kinds of characters in Settings › Vault). Your name, e-mail, phone and address, saved in Settings › Vault, fill address and contact forms from the same list, only into the fields you can see, and nothing is sent until you send it. Settings › Vault imports the CSV exports of Chrome, Edge, Firefox, Bitwarden and 1Password, exports an encrypted file (or a CSV, behind a master password), sets a master password, and lists reused and weak passwords, and, if you turn it on, passwords known from breaches (only the first 5 characters of each password's hash are sent). Not yet: showing a saved password, a common-password list, and an outside review of the crypto before release |
 | AI setup: local install, detection, API keys | 🚧 on the welcome page and in Settings › AI; used by history search by meaning (titles, addresses and what the pages say) and tab triage. While the AI works, the top bar says so and where; Settings › AI lists what was sent (no content, 7 days). With AI off, a one-line hint in the Shield pane when it could have helped, which you can switch off for good |
-| AI site fixes, rebuilt pages, scheduled upkeep (layers 4–6) | 🚧 site fixes: "Let the AI fix this site" in the Shield pane writes a fix, tries it and keeps it if the page stays whole. Rebuilt pages: "Rebuild this page without the ads" in the Shield pane shows the page's text, images and links in Renegade's own layout, with nothing of the site's running; the AI writes the site's rebuild once, and later rebuilds of the site need no AI. Links in a rebuilt page open rebuilt; when the AI finds no fix, or Shield can't clean a page, the pane offers the rebuild. An embedded player (YouTube, Vimeo and the like) becomes a link to it. Reporting that an ad got through offers the AI's fix, and a fix whose rules find nothing on the page is not kept. Upkeep: when a site changes under its AI fix (seen on your own visits), the Shield pane says the fix stopped working and offers to fix it again, and Settings › Shield › Site fixes marks it. With Settings › AI › Fix sites again without asking (off by default), the AI writes the new fix by itself. Settings › AI › Check site fixes while you're away (off by default) checks each site with an AI fix once a day in a hidden page; Site fixes shows when each was last checked |
+| AI site fixes, rebuilt pages, scheduled upkeep (layers 4–6) | 🚧 site fixes: "Let the AI fix this site" in the Shield pane writes a fix, tries it and keeps it if the page stays whole. A page that marks its content for subscribers or signed-in users is never rebuilt or fixed, and no fix hides a sign-in or subscription prompt (D179). Rebuilt pages: "Rebuild this page without the ads" in the Shield pane shows the page's text, images and links in Renegade's own layout, with nothing of the site's running; the AI writes the site's rebuild once, and later rebuilds of the site need no AI. Links in a rebuilt page open rebuilt; when the AI finds no fix, or Shield can't clean a page, the pane offers the rebuild. An embedded player (YouTube, Vimeo and the like) becomes a link to it. Reporting that an ad got through offers the AI's fix, and a fix whose rules find nothing on the page is not kept. Upkeep: when a site changes under its AI fix (seen on your own visits), the Shield pane says the fix stopped working and offers to fix it again, and Settings › Shield › Site fixes marks it. With Settings › AI › Fix sites again without asking (off by default), the AI writes the new fix by itself. Settings › AI › Check site fixes while you're away (off by default) checks each site with an AI fix once a day in a hidden page; Site fixes shows when each was last checked |
 | Delta updater · data packs · releases | 🚧 data packs: Shield's data, site fixes, Cookie Monster's rules, the filter lists' index and the search engines come as signed packs, checked before they are used and set aside if they fail to load. They update from the public packs repository; a pack not there yet keeps its built-in copy. Releases: v0.1.0, a Windows installer (per user) and a portable zip; installed, Renegade can be the default browser, and links from other apps open as tabs in the running window; an installed version goes back to the one before if a new one keeps failing to start. The app's own updates (Settings › Updates): a daily check of Renegade's GitHub releases, patches to the files that changed, the new version at the next start; a fork can set its own source. From 0.1.1 on: 0.1.0 is updated by hand once |
 | Chrome extensions | 🚧 Install from the Chrome Web Store (a listing's address), a `.crx` file or an unpacked folder, restart to finish; store extensions update daily, and an update that asks for more waits for your yes; extension buttons in the address bar with their badges, popups and clicks; options pages; context-menu entries; what an extension can do, in plain words, before it is installed; Add to Renegade on a store listing, and the store's own Add to Chrome asks Renegade; Shield goes first: what it blocks stays blocked whatever an extension allows. [the list above](#compatibility) says which extensions were checked |
 | Free-alternative nudges | ✅ |

@@ -1,5 +1,5 @@
 {
-  "about": "Seed copy of the shield-core pack's anti-adblock wall phrases, for the verifier (docs/specs/shield.md): a fixed or absolute element over most of the page whose text has one of these, any letter case, is an anti-adblock wall, and the verifier hides it and lets the page scroll. Phrases only such a wall uses: an article about ad blockers sits in the page, not in an overlay over it.",
+  "about": "Seed copy of the shield-core pack's wall phrases, for the verifier (docs/specs/shield.md): a fixed or absolute element over most of the page whose text has one of the `phrases`, any letter case, is an anti-adblock wall, and the verifier hides it and lets the page scroll. Phrases only such a wall uses: an article about ad blockers sits in the page, not in an overlay over it. An overlay with one of the `gates` (or a password field) is a login or subscription gate, an access control: never hidden, by the verifier or a recipe, whatever else it says (D179).",
   "phrases": {
     "en": ["ad blocker", "adblocker", "ad-blocker", "adblock", "ad block detected", "disable your ad", "turn off your ad", "whitelist us", "allowlist us", "whitelist this site", "allow ads"],
     "de": ["werbeblocker", "adblocker deaktivieren", "werbung zulassen"],
@@ -11,5 +11,17 @@
     "pl": ["blokowanie reklam", "wyłącz adblocka"],
     "tr": ["reklam engelleyici"],
     "ru": ["блокировщик рекламы", "отключите блокировщик"]
+  },
+  "gates": {
+    "en": ["sign in to continue", "sign in to read", "log in to continue", "log in to read", "subscribe to continue", "subscribe to read", "subscribers only", "for subscribers", "already a subscriber", "already subscribed", "members only", "create a free account to", "register to continue", "become a member to"],
+    "de": ["nur für abonnenten", "jetzt abonnieren", "bereits abonnent", "anmelden, um weiterzulesen", "zum weiterlesen anmelden", "registrieren, um weiterzulesen", "nur für mitglieder", "plus-artikel"],
+    "fr": ["réservé aux abonnés", "déjà abonné", "connectez-vous pour", "abonnez-vous pour"],
+    "es": ["solo para suscriptores", "ya eres suscriptor", "inicia sesión para", "suscríbete para"],
+    "it": ["riservato agli abbonati", "sei già abbonato", "accedi per continuare", "abbonati per"],
+    "nl": ["alleen voor abonnees", "al abonnee", "log in om verder", "word abonnee"],
+    "pt": ["exclusivo para assinantes", "já é assinante", "faça login para", "assine para"],
+    "pl": ["tylko dla subskrybentów", "masz już subskrypcję", "zaloguj się, aby"],
+    "tr": ["abonelere özel", "devam etmek için giriş"],
+    "ru": ["только для подписчиков", "уже подписчик", "войдите, чтобы"]
   }
 }

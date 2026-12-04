@@ -446,7 +446,6 @@ fn check_step(step: &Step) -> Result<(), String> {
             ("value", step.value.is_some()),
             ("class", step.class.is_some()),
             ("style", step.style.is_some()),
-            ("from", step.from.is_some()),
         ];
         match given
             .iter()
@@ -461,8 +460,7 @@ fn check_step(step: &Step) -> Result<(), String> {
     }
     if let Some(sel) = &step.sel {
         check_selector(sel)?;
-        if ["remove", "hide", "set-style", "set-attr", "reveal-json"].contains(&step.verb.as_str())
-        {
+        if ["remove", "hide", "set-style", "set-attr"].contains(&step.verb.as_str()) {
             check_blanket(sel)?;
         }
     }
@@ -556,22 +554,6 @@ fn check_step(step: &Step) -> Result<(), String> {
                 _ => Err("`wait` needs `ms`, at most 10000".into()),
             }
         }
-        "reveal-json" => {
-            only(&["sel", "from"])?;
-            needs(step.sel.is_some(), "sel")?;
-            let from = step.from.as_deref().unwrap_or_default();
-            let state = from.strip_prefix("state:").is_some_and(|name| {
-                !name.is_empty()
-                    && name.len() <= 64
-                    && name
-                        .chars()
-                        .all(|c| c.is_ascii_alphanumeric() || "_$.".contains(c))
-            });
-            match from == "json-ld" || state {
-                true => Ok(()),
-                false => Err("`from` is `json-ld` or `state:<name>`".into()),
-            }
-        }
         verb => Err(format!("there is no step `{verb}`")),
     }
 }
@@ -641,7 +623,6 @@ mod tests {
                 { "do": "remove-attr", "sel": "article", "name": "oncopy" },
                 { "do": "remove-class", "sel": "body", "class": "no-scroll" },
                 { "do": "set-attr", "sel": ".teaser", "name": "hidden", "value": "" },
-                { "do": "reveal-json", "sel": "article .body", "from": "json-ld" },
                 { "do": "hide", "sel": ".box", "when": ".promo" },
             ],
             "forget": { "cookies": ["promo_*"], "local": ["popupSeen"] },
@@ -654,7 +635,7 @@ mod tests {
             "reforge": null,
             "account": null,
         }));
-        assert_eq!(recipe.steps.len(), 11);
+        assert_eq!(recipe.steps.len(), 10);
         assert_eq!(recipe.filters.len(), 6);
     }
 
@@ -758,7 +739,8 @@ mod tests {
             json!({ "do": "set-style", "sel": ".x", "style": { "filter": "url(#x)" } }),
             json!({ "do": "wait", "ms": 60000 }),
             json!({ "do": "unlock-scroll", "sel": ".x" }),
-            json!({ "do": "reveal-json", "sel": ".x", "from": "fetch:https://x.example/" }),
+            // Filling the page from its structured data (JSON-LD `articleBody`) is gone (D179).
+            json!({ "do": "reveal-json", "sel": ".x", "from": "json-ld" }),
             json!({ "do": "click", "sel": ".x", "when": ".a:has-text(x)" }),
             json!({ "do": "set-style", "sel": "body", "style": { "display": "none" } }),
             json!({ "do": "set-attr", "sel": "html", "name": "inert", "value": "" }),
