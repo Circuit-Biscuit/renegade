@@ -34,7 +34,7 @@ pub const KEY: Setting<String> = Setting::new("updates.key");
 /// names is an asset of that version's release, `download/v<version>/<flat name>`. GitHub
 /// redirects both to its asset host (`release-assets.githubusercontent.com`), and the engine's
 /// fetch follows; the manifest's signature and hashes are what is trusted, not the host.
-const BUILT_IN_SOURCE: &str = "https://github.com/Circuit-Biscuit/renegade/releases/";
+const BUILT_IN_SOURCE: &str = "https://github.com/flamacore/renegade/releases/";
 const BUILT_IN_KEY: &str = include_str!("../../../packaging/signing/update-signing.pub.pem");
 const CHECK_EVERY: Duration = Duration::from_secs(24 * 3600);
 /// Fetch rounds for one update: what the plan names, then the full files of patches that
@@ -538,7 +538,7 @@ mod tests {
         );
         updates.due(&fake);
         let sent = fetches(&fake);
-        let latest = "https://github.com/Circuit-Biscuit/renegade/releases/latest/download/";
+        let latest = "https://github.com/flamacore/renegade/releases/latest/download/";
         assert_eq!(sent[0].1, format!("{latest}update-manifest.json"));
         assert_eq!(sent[1].1, format!("{latest}update-manifest.json.sig"));
         assert!(updates.fetched(&fake, sent[0].0, &Err("HTTP status 404".into())));
@@ -585,11 +585,11 @@ mod tests {
         let own = Updates::new(String::new(), String::new(), String::new(), None);
         assert_eq!(
             own.data_url("0.1.1", "files/ab12.zst"),
-            "https://github.com/Circuit-Biscuit/renegade/releases/download/v0.1.1/update__files__ab12.zst"
+            "https://github.com/flamacore/renegade/releases/download/v0.1.1/update__files__ab12.zst"
         );
         assert_eq!(
             own.data_url("0.1.1", "patches/aa-bb.zst"),
-            "https://github.com/Circuit-Biscuit/renegade/releases/download/v0.1.1/update__patches__aa-bb.zst"
+            "https://github.com/flamacore/renegade/releases/download/v0.1.1/update__patches__aa-bb.zst"
         );
         let fork = Updates::new(
             String::new(),

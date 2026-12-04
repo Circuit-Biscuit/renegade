@@ -10,7 +10,7 @@ version = "0.1.8"
 edition = "2024"
 publish = false
 license = "AGPL-3.0-or-later"
-repository = "https://github.com/Circuit-Biscuit/renegade"
+repository = "https://github.com/flamacore/renegade"
 
 [workspace.dependencies]
 renegade-ai = { path = "crates/renegade-ai" }

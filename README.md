@@ -8,18 +8,18 @@
 
 A web browser that takes your side. A Rust shell around a Chromium core, for Windows today; an Android app is in progress, and macOS and Linux follow.
 
-[![Download](https://img.shields.io/github/v/release/Circuit-Biscuit/renegade?label=download&color=e8590c)](https://github.com/Circuit-Biscuit/renegade/releases)
+[![Download](https://img.shields.io/github/v/release/flamacore/renegade?label=download&color=e8590c)](https://github.com/flamacore/renegade/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20·%2011%20x64-444)](#download-and-install)
 [![Status](https://img.shields.io/badge/status-early%20release-orange)](#feature-status)
 [![Licence](https://img.shields.io/badge/licence-AGPL--3.0--or--later-2ea44f)](LICENSE)
 
-[Website](https://circuit-biscuit.github.io/renegade/) · [Download](#download-and-install) · [What it does](#what-it-does) · [Privacy](#privacy) · [Status](#feature-status) · [Build](#build-from-source) · [Docs](#documentation) · [Changelog](CHANGELOG.md)
+[Website](https://flamacore.github.io/renegade/) · [Download](#download-and-install) · [What it does](#what-it-does) · [Privacy](#privacy) · [Status](#feature-status) · [Build](#build-from-source) · [Docs](#documentation) · [Changelog](CHANGELOG.md)
 
 </div>
 
 ---
 
-> **Early release.** Renegade is young: v0.1.0 is its first public build, for Windows 10 and 11 (x64). Most of what is described below works today; the [Feature status](#feature-status) table says exactly what does and what does not. Expect rough edges, and please [report them](https://github.com/Circuit-Biscuit/renegade/issues).
+> **Early release.** Renegade is young: v0.1.0 is its first public build, for Windows 10 and 11 (x64). Most of what is described below works today; the [Feature status](#feature-status) table says exactly what does and what does not. Expect rough edges, and please [report them](https://github.com/flamacore/renegade/issues).
 
 ## What it does
 
@@ -102,7 +102,7 @@ Known limits, for any extension: optional permissions asked at run time and the 
 
 ## Download and install
 
-Get the latest version from the **[Releases page](https://github.com/Circuit-Biscuit/renegade/releases)**. Renegade runs on **Windows 10 and 11, x64** only for now.
+Get the latest version from the **[Releases page](https://github.com/flamacore/renegade/releases)**. Renegade runs on **Windows 10 and 11, x64** only for now.
 
 **The installer** (`renegade-<version>-windows-x64-setup.exe`, one window: Agree and install, Options for the folder and a desktop shortcut) installs for your Windows account only, with no administrator rights, into `%LOCALAPPDATA%\Programs\Renegade`, and adds a Start menu entry. Uninstall it from Windows' installed apps; your profile stays.
 
@@ -122,7 +122,7 @@ Your data lives in `%LOCALAPPDATA%\Renegade\profile` (or the portable copy's `pr
 
 **AI is optional, and local first.** It is off until you set it up: on a model on your computer, or with a cloud provider you add. If you add a cloud provider (OpenAI, Anthropic and others), page content goes to that provider only after you agree, once for each kind of data, and never from a burner tab.
 
-Every connection Renegade itself makes is listed, with its off switch, in [ARCHITECTURE §12](docs/ARCHITECTURE.md#12-what-renegade-itself-sends-over-the-network). By default these are: the filter lists, from their publishers; Renegade's data packs, from [its packs repository](https://github.com/Circuit-Biscuit/renegade-packs) on GitHub; Renegade's own updates, from this repository's GitHub releases, once a day; and SponsorBlock, asked about the first four characters of a fingerprint of a YouTube video's id, which hundreds of videos share. Everything else (search suggestions, the breach check, the AI and its model downloads, the on-device translator's language files, extension updates) happens only once you switch it on or use it. [`tests/platform/idle-capture.ps1`](tests/platform/README.md) shows what an idle Renegade sends, on your own machine.
+Every connection Renegade itself makes is listed, with its off switch, in [ARCHITECTURE §12](docs/ARCHITECTURE.md#12-what-renegade-itself-sends-over-the-network). By default these are: the filter lists, from their publishers; Renegade's data packs, from [its packs repository](https://github.com/flamacore/renegade-packs) on GitHub; Renegade's own updates, from this repository's GitHub releases, once a day; and SponsorBlock, asked about the first four characters of a fingerprint of a YouTube video's id, which hundreds of videos share. Everything else (search suggestions, the breach check, the AI and its model downloads, the on-device translator's language files, extension updates) happens only once you switch it on or use it. [`tests/platform/idle-capture.ps1`](tests/platform/README.md) shows what an idle Renegade sends, on your own machine.
 
 ## Feature status
 
@@ -201,12 +201,12 @@ Rust for everything we write, on top of [CEF](https://github.com/chromiumembedde
 
 ## Contributing
 
-Bug reports and ideas are welcome in [Issues](https://github.com/Circuit-Biscuit/renegade/issues). Before you change code, read [AGENTS.md](AGENTS.md): the rules, the commands and what "done" means here. Security problems go through [SECURITY.md](SECURITY.md), not a public issue. Fixes for a specific site's ads or cookie banners usually belong in the [packs repository](https://github.com/Circuit-Biscuit/renegade-packs), not in Rust.
+Bug reports and ideas are welcome in [Issues](https://github.com/flamacore/renegade/issues). Before you change code, read [AGENTS.md](AGENTS.md): the rules, the commands and what "done" means here. Security problems go through [SECURITY.md](SECURITY.md), not a public issue. Fixes for a specific site's ads or cookie banners usually belong in the [packs repository](https://github.com/flamacore/renegade-packs), not in Rust.
 
 ## Licence and credits
 
 Renegade is free, and licensed under the [GNU Affero General Public License, version 3 or later](LICENSE) ([D24](docs/DECISIONS.md#d24-licence-agpl-30-or-later)). You may use it, change it and share it. If you share a changed copy, or run one for other people over a network, you share your source too.
 
-© Circuit Biscuit.
+© Çağlayan Karagözler and the Renegade contributors.
 
 Renegade stands on work by others: [Chromium](https://www.chromium.org) and [CEF](https://github.com/chromiumembedded/cef), [cef-rs](https://github.com/tauri-apps/cef-rs), Brave's [adblock-rust](https://github.com/brave/adblock-rust) with Servo's [cssparser](https://github.com/servo/rust-cssparser) and [selectors](https://github.com/servo/stylo), [EasyList](https://easylist.to), [uBlock Origin](https://github.com/gorhill/uBlock), [Peter Lowe's list](https://pgl.yoyo.org/adservers/), the [StevenBlack](https://github.com/StevenBlack/hosts), [OISD](https://oisd.nl) and [HaGeZi](https://github.com/hagezi/dns-blocklists) host lists, [AdGuard](https://github.com/AdguardTeam/AdguardFilters) filters, DuckDuckGo's [autoconsent](https://github.com/duckduckgo/autoconsent), [SponsorBlock](https://sponsor.ajay.app) (whose segments, by its contributors, are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)) and [Ollama](https://ollama.com).

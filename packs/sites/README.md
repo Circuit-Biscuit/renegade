@@ -1,6 +1,6 @@
 # sites pack (seed copy)
 
-Built-in recipes for particular sites (docs/specs/recipes.md, origin `pack`; ARCHITECTURE §11): what Renegade's mechanisms need to know to aim at one site, kept out of Rust (AGENTS.md, rule 4) so that it can change the same day the site does. The seed copy built into the app. The pack itself, and its new versions, are in the packs repository (`Circuit-Biscuit/renegade-packs`, docs/specs/updater.md, Packs): change both. A recipe that changes needs its next version (`version`, and the number at the end of `id`). Each file is one recipe, validated like any; Settings › Shield › Site fixes lists it as built in, where it can be switched off.
+Built-in recipes for particular sites (docs/specs/recipes.md, origin `pack`; ARCHITECTURE §11): what Renegade's mechanisms need to know to aim at one site, kept out of Rust (AGENTS.md, rule 4) so that it can change the same day the site does. The seed copy built into the app. The pack itself, and its new versions, are in the packs repository (`flamacore/renegade-packs`, docs/specs/updater.md, Packs): change both. A recipe that changes needs its next version (`version`, and the number at the end of `id`). Each file is one recipe, validated like any; Settings › Shield › Site fixes lists it as built in, where it can be switched off.
 
 | File | What | From |
 |---|---|---|

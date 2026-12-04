@@ -1,4 +1,4 @@
-; Renegade's installer (docs/specs/updater.md): per user, no administrator rights, the install
+﻿; Renegade's installer (docs/specs/updater.md): per user, no administrator rights, the install
 ; layout the updater keeps. Renegade's own installer window (crates/renegade-installer, D170)
 ; carries this setup and runs it with /VERYSILENT; its wizard shows only where WebView2 is
 ; missing. Compiled by scripts/package.ps1 with Inno Setup 6:
@@ -13,7 +13,7 @@
 AppId=Renegade
 AppName=Renegade
 AppVersion={#Version}
-AppPublisher=Circuit Biscuit
+AppPublisher=Çağlayan Karagözler
 PrivilegesRequired=lowest
 DefaultDirName={autopf}\Renegade
 DisableProgramGroupPage=yes

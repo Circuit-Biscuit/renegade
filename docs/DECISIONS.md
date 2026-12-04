@@ -1564,13 +1564,13 @@ Rejected:
 **Revisit if** the cancelled-close case loses tabs in practice (put the tabs already closed on the shelf), or the owner wants closed windows in a menu with tabs along the top beyond the home page.
 
 ### D168. The repository goes public
-2026-11-30, the owner's decision. `Circuit-Biscuit/renegade` and `Circuit-Biscuit/renegade-packs` are public, and v0.1.0 is the first download: a Windows x64 installer and a portable zip.
+2026-11-30, the owner's decision. `flamacore/renegade` and `flamacore/renegade-packs` are public, and v0.1.0 is the first download: a Windows x64 installer and a portable zip.
 
 - **What is public:** this repository with its whole history, and the packs repository.
 - **The downloads ship our own CEF build** with H.264, AAC and HEVC (D149). That is why the Release workflow stays by hand: a GitHub runner has only stock CEF. The release is packaged locally (`scripts/package.ps1 -Release -Sign` with `CEF_PATH` on our engine) and its installer and zip are uploaded to the tag's release by hand.
 - **Self-signed for now** (D130): the launcher and installer carry the pinned self-signed signature, so SmartScreen warns ("Windows protected your PC", unknown publisher). The README says how to get past it.
 - **CI on:** `ci.yml` runs on every pull request and push to `main` again (public repositories' Actions minutes are free).
-- **Packs source on:** `SOURCE` in `packs.rs` is `https://raw.githubusercontent.com/Circuit-Biscuit/renegade-packs/main/`, the repository's layout as is (`<name>/manifest.json`, `.sig`, files); ARCHITECTURE §12 names the host. A pack the repository has no folder for yet fails its check with a 404 and keeps its built-in copy.
+- **Packs source on:** `SOURCE` in `packs.rs` is `https://raw.githubusercontent.com/flamacore/renegade-packs/main/`, the repository's layout as is (`<name>/manifest.json`, `.sig`, files); ARCHITECTURE §12 names the host. A pack the repository has no folder for yet fails its check with a 404 and keeps its built-in copy.
 - **App updates still off:** the built-in update source stays empty (O11 stays open): GitHub's release assets have no folders, and the update tree has `files/` and `patches/`. A new version is installed from its installer.
 - **Settings › About** links to the source: the workspace's `repository` is set (D112), as AGPL wants.
 
@@ -1688,7 +1688,7 @@ Rejected: Google Translate's web widget or API (a phone-home with page text and 
 
 **Context.** O24: Mozilla's Remote Settings attachments host (`firefox-settings-attachments.cdn.mozilla.net`), where Firefox gets Bergamot and its models, answers 406 to any user agent with "Chrome" or "AppleWebKit" in it, which the engine's network sends.
 
-**Decision (the owner, 2026-12-04).** Renegade keeps a copy of the files, unchanged, as assets of a release of the packs repository (`Circuit-Biscuit/renegade-packs`), tagged `translate-models-<date>`, each under the name Mozilla stores it by; the release carries the MPL-2.0 text (`LICENSE`) and a `NOTICE.md` naming where the wasm and the models come from and their licence. The `translate` pack's `models.json` points there; its hashes stay Mozilla's, so the app checks the copy against what Remote Settings published. `scripts/translate-models.py --download=<dir>` fetches every file from Mozilla (with its own user agent), checks it and writes the release's files; the first copy is [translate-models-20261204](https://github.com/Circuit-Biscuit/renegade-packs/releases/tag/translate-models-20261204), 282 files, about 1.8 GB.
+**Decision (the owner, 2026-12-04).** Renegade keeps a copy of the files, unchanged, as assets of a release of the packs repository (`flamacore/renegade-packs`), tagged `translate-models-<date>`, each under the name Mozilla stores it by; the release carries the MPL-2.0 text (`LICENSE`) and a `NOTICE.md` naming where the wasm and the models come from and their licence. The `translate` pack's `models.json` points there; its hashes stay Mozilla's, so the app checks the copy against what Remote Settings published. `scripts/translate-models.py --download=<dir>` fetches every file from Mozilla (with its own user agent), checks it and writes the release's files; the first copy is [translate-models-20261204](https://github.com/flamacore/renegade-packs/releases/tag/translate-models-20261204), 282 files, about 1.8 GB.
 
 **Rejected.** Sending Renegade's own user agent on these downloads: an engine change, and it works around a block Mozilla seems to have put there on purpose.
 
@@ -1708,3 +1708,15 @@ Rejected: Google Translate's web widget or API (a phone-home with page text and 
 Rejected: a per-site list of paywalled sites (rule 4 would allow it, but a list is always behind, and the page's own mark is the better signal); refusing Forge and Reforge on whole sites with a gate somewhere (it would lose the ad fixes on their free pages).
 
 **Revisit if** a site marks free content as restricted and users lose the rebuild there (then the user may still read the original), or sites gate content without any mark the agent can read (then more `gates` phrases, not a bypass).
+
+### D180. Renegade is the owner's personal project, under `flamacore`
+2026-12-04, the owner's decision. Renegade was published by the owner's company; it is now their personal project.
+
+- **Where:** the repositories move to the GitHub user `flamacore` (`flamacore/renegade`, `flamacore/renegade-packs`), the site to `flamacore.github.io/renegade`. The app's built-in update source (`updates.rs`), the packs source (`packs.rs`), the translate pack's mirror (`packs/translate/models.json`, `scripts/translate-models.py`), the docs and the tests name the new place. Copies up to 0.1.8 still ask the old addresses: GitHub redirects a transferred repository's URLs, releases and raw files included, and the engine's `fetch` follows redirects (updater.md). The update and pack keys do not change (they are not tied to the company), so those copies' signature checks pass.
+- **Who:** the company's name is gone from the copyright line, the installer's publisher (`renegade.iss`; its `AppId` stays `Renegade`, so installs upgrade in place) and the site. The holder is Çağlayan Karagözler, with "the Renegade contributors" where a project name fits.
+- **Impressum and privacy notice** are personal: name, postal address and e-mail under § 5 DDG and § 18 Abs. 1 MStV, the same person responsible under § 18 Abs. 2 MStV, no register or VAT lines; the Buy Me a Coffee link stays (`.github/FUNDING.yml`). The privacy notice's controller is the same person, its authority the BayLDA. AGENTS.md rule 1 has a written exception for exactly these places.
+- **Code signing:** a new self-signed certificate, `CN=Çağlayan Karagözler`, made by `scripts/new-signing-keys.ps1` in the owner's certificate store; its public half replaces `packaging/signing/renegade-selfsigned.cer`, so `sign.ps1` and the release tool pin it. For users: Windows shows the new name as the publisher of the installer and launcher from 0.1.9; SmartScreen warns as before. Installed copies are not affected, since the app runs no installer yet and pins nothing at update time (D130); the manifest's signature and hashes are what they check.
+
+Rejected: keeping the company as publisher (the owner's choice); new update or pack keys (they would strand installed copies, for nothing: a key names no one).
+
+**Revisit if** GitHub stops redirecting the old addresses (a new repository under the old name ends the redirect: never create one), or a trusted certificate replaces the self-signed one.

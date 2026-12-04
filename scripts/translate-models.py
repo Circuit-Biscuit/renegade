@@ -12,7 +12,7 @@ one asset per file under the name Mozilla stores it by. With `--download=<dir>` 
 downloads every file into <dir>, checks its hash, and writes the release's LICENSE and NOTICE.md:
 
     python scripts/translate-models.py [pack folder] [--download=<dir>]   (default packs/translate)
-    gh release create translate-models-<date> --repo Circuit-Biscuit/renegade-packs <dir>/*
+    gh release create translate-models-<date> --repo flamacore/renegade-packs <dir>/*
 
 Run it before a release, and in the packs repository; check the date it writes. A run that finds
 nothing new still names a new tag: keep the old models.json then, or upload the release.
@@ -27,7 +27,7 @@ import urllib.request
 
 SETTINGS = "https://firefox.settings.services.mozilla.com/v1/buckets/main/collections/"
 ATTACHMENTS = "https://firefox-settings-attachments.cdn.mozilla.net/"
-MIRROR = "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-{}/"
+MIRROR = "https://github.com/flamacore/renegade-packs/releases/download/translate-models-{}/"
 LICENSE = "https://raw.githubusercontent.com/mozilla/translations/main/LICENSE"
 NOTICE = """# The on-device translator's files
 

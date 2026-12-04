@@ -6,6 +6,9 @@ A release's section in this file becomes its release notes.
 
 ## [Unreleased]
 
+- Renegade is now a personal project of Çağlayan Karagözler: the repositories, releases and website moved to `github.com/flamacore/renegade` and `flamacore.github.io/renegade`. Installed copies keep updating, through GitHub's redirect from the old address (D180).
+- The installer and the launcher are signed with a new self-signed certificate in the owner's name; Windows shows "Çağlayan Karagözler" as the publisher. SmartScreen still warns until the certificate is a trusted one (D180).
+
 ## [0.1.8] - 2026-12-04
 
 - Translating on this computer works now: the language models download from Renegade's own copy of Mozilla's files on GitHub, since Mozilla's server refuses Chromium-based browsers. The files are checked against Mozilla's hashes (D178).

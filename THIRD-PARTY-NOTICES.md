@@ -1,6 +1,6 @@
 # Third-party notices
 
-Renegade is free software under the GNU Affero General Public License, version 3 or later ([LICENSE](LICENSE)). Its source, and the source of everything below that Renegade ships, is at https://github.com/Circuit-Biscuit/renegade. It is built with, ships, or downloads the work of others, under their own licences. This file names them. In the app it is About › Licences (`renegade://licences`). A release carries it beside `renegade.exe`, together with `CREDITS.html` (Chromium's credits) and `third-party-rust.txt` (the Rust crates' licences, written by `scripts/notices.py`).
+Renegade is free software under the GNU Affero General Public License, version 3 or later ([LICENSE](LICENSE)). Its source, and the source of everything below that Renegade ships, is at https://github.com/flamacore/renegade. It is built with, ships, or downloads the work of others, under their own licences. This file names them. In the app it is About › Licences (`renegade://licences`). A release carries it beside `renegade.exe`, together with `CREDITS.html` (Chromium's credits) and `third-party-rust.txt` (the Rust crates' licences, written by `scripts/notices.py`).
 
 ## Shipped with the app
 
