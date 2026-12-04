@@ -7,7 +7,7 @@
   "firefox": "144",
   "wasm": {
    "name": "bergamot-translator.wasm",
-   "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/a76f9efe-b185-4a7f-9c3b-5f5d216d12e6.zst",
+   "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/a76f9efe-b185-4a7f-9c3b-5f5d216d12e6.zst",
    "size": 1211955,
    "hash": "sha256:327fcfc7b7e9d95f6fa0844ebf899cfc05469872ef02d3aef5783182839a6255",
    "unpackedSize": 4960506,
@@ -22,7 +22,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.afen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260831143450--f39fcac6-39a0-4ad3-9aa2-1e188770c8f6--b2a6f2fe-ff2d-4031-9f4e-9aa1c3eb36a2.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260831143450--f39fcac6-39a0-4ad3-9aa2-1e188770c8f6--b2a6f2fe-ff2d-4031-9f4e-9aa1c3eb36a2.zst",
      "size": 1611752,
      "hash": "sha256:192c205551bb3a272f766a4de5d83fa240fcd6f2c7e50e79611c6ac3aa0e41c3",
      "unpackedSize": 4082680,
@@ -30,7 +30,7 @@
     },
     "vocab": {
      "name": "vocab.afen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260831143448--9c796646-be49-44c6-8867-869f0204166f--81327908-2643-494f-a484-a0859db51711.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260831143448--9c796646-be49-44c6-8867-869f0204166f--81327908-2643-494f-a484-a0859db51711.zst",
      "size": 348790,
      "hash": "sha256:46910d6141d0e2cb4d9f40fbdf248d03d829fffbb076db84a30f29b9df9d6092",
      "unpackedSize": 809319,
@@ -38,7 +38,7 @@
     },
     "model": {
      "name": "model.afen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260831143447--05d4786c-6dea-4adf-84d9-d8a49fe2aadf--5deea974-ae1a-4943-a82c-f6f5de661372.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260831143447--05d4786c-6dea-4adf-84d9-d8a49fe2aadf--5deea974-ae1a-4943-a82c-f6f5de661372.zst",
      "size": 23075105,
      "hash": "sha256:9fcf5aab91e10bfe5e92cc09d1721b7f80315c518452aac77e0a5bccdc7e69ae",
      "unpackedSize": 31561787,
@@ -53,7 +53,7 @@
    "files": {
     "vocab": {
      "name": "vocab.aren.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/324af319-7174-4574-a0e5-dc047a78aa33.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/324af319-7174-4574-a0e5-dc047a78aa33.zst",
      "size": 349058,
      "hash": "sha256:4e7256a9b84ae2773a5b32a234418d1c111a018b9e1bf2580ad83972d5166687",
      "unpackedSize": 860035,
@@ -61,7 +61,7 @@
     },
     "model": {
      "name": "model.aren.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/c1fc44d3-7b80-415e-9b74-57c4ee027559.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/c1fc44d3-7b80-415e-9b74-57c4ee027559.zst",
      "size": 22770191,
      "hash": "sha256:beed6b0da7378dfe256a9c0604a0d07dcb2b9ad4ce5295ac1ea6f1c5815eed65",
      "unpackedSize": 31561787,
@@ -69,7 +69,7 @@
     },
     "lex": {
      "name": "lex.50.50.aren.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/5fef8e32-9215-4eda-b63d-b4105b9820f6.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/5fef8e32-9215-4eda-b63d-b4105b9820f6.zst",
      "size": 1623998,
      "hash": "sha256:0dc3d51a8e41da0ee6f53784e04b2cd044e20e15f15b09aa9c1d96047de803b4",
      "unpackedSize": 4627200,
@@ -84,7 +84,7 @@
    "files": {
     "model": {
      "name": "model.azen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203213--fdcb464b-0a96-4fee-8c77-cc3bb2e3cb5b--821895df-2a5f-4927-b247-fcd49a206e81.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203213--fdcb464b-0a96-4fee-8c77-cc3bb2e3cb5b--821895df-2a5f-4927-b247-fcd49a206e81.zst",
      "size": 22591895,
      "hash": "sha256:6a05bff1756ec62293abf382e0c3ed379208cd30c7f955dd7f62ec85016be040",
      "unpackedSize": 31561787,
@@ -92,7 +92,7 @@
     },
     "lex": {
      "name": "lex.50.50.azen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203209--9f4e15fa-3959-4ec6-baa8-d7624e954147--9029e1c6-e035-44a2-82be-de7ceebb0a1d.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203209--9f4e15fa-3959-4ec6-baa8-d7624e954147--9029e1c6-e035-44a2-82be-de7ceebb0a1d.zst",
      "size": 1617609,
      "hash": "sha256:fad58bcdb71a8383bcb4d110ec1f612c4b4315e5ad7850f7906762f8de1bc7ee",
      "unpackedSize": 4820648,
@@ -100,7 +100,7 @@
     },
     "vocab": {
      "name": "vocab.azen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203208--e2a0231f-d893-4cb9-94ee-fd1206fcc023--8163f109-9fb0-4f82-96f0-a4b6950d12e9.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203208--e2a0231f-d893-4cb9-94ee-fd1206fcc023--8163f109-9fb0-4f82-96f0-a4b6950d12e9.zst",
      "size": 355866,
      "hash": "sha256:dc3f8a572ae43906b0e33287a3f586913048d667caea4839ec5f6ba571e616f4",
      "unpackedSize": 835773,
@@ -115,7 +115,7 @@
    "files": {
     "model": {
      "name": "model.been.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203621--f9fe048e-dbcc-4fae-981a-159c8c4234e9--2b912c35-2f02-4156-a680-f4b2e40e9310.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203621--f9fe048e-dbcc-4fae-981a-159c8c4234e9--2b912c35-2f02-4156-a680-f4b2e40e9310.zst",
      "size": 22040236,
      "hash": "sha256:107f7fc96d14b9dbe1241a7b27d62e12fa83be9efcab4cc850b664bdb0fb02f5",
      "unpackedSize": 31561787,
@@ -123,7 +123,7 @@
     },
     "vocab": {
      "name": "vocab.been.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203625--e1f0d5b7-efaf-4056-8993-235302d167ae--83e4f96f-8f40-49bd-8eeb-236b62d1704d.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203625--e1f0d5b7-efaf-4056-8993-235302d167ae--83e4f96f-8f40-49bd-8eeb-236b62d1704d.zst",
      "size": 360881,
      "hash": "sha256:eead6d918b396f83db48ee14d90fae5fdaf09069f7d9271f98ca3328b2706d80",
      "unpackedSize": 937488,
@@ -131,7 +131,7 @@
     },
     "lex": {
      "name": "lex.50.50.been.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203623--92bbd6b7-b96a-45cf-ab5b-20c512eca0d8--b000c5e6-776b-4836-b08e-a360216912b1.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203623--92bbd6b7-b96a-45cf-ab5b-20c512eca0d8--b000c5e6-776b-4836-b08e-a360216912b1.zst",
      "size": 1573738,
      "hash": "sha256:24d1c8813f77d5c6ce23f81306e6b37f8a0b72e409d8cb73689fbd226edfcc19",
      "unpackedSize": 4484400,
@@ -146,7 +146,7 @@
    "files": {
     "model": {
      "name": "model.bgen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/df1d4066-190a-476c-96bd-a420ca43be49.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/df1d4066-190a-476c-96bd-a420ca43be49.zst",
      "size": 21619339,
      "hash": "sha256:aab74c61e1f7daa7520a9810e337749a51abb3a45512f7cd9263c0eec6a7f501",
      "unpackedSize": 31561787,
@@ -154,7 +154,7 @@
     },
     "vocab": {
      "name": "vocab.bgen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/e019e5dd-8275-4362-b12d-09643941ec3a.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/e019e5dd-8275-4362-b12d-09643941ec3a.zst",
      "size": 362233,
      "hash": "sha256:9bb4902078de81ad820b8254950685f89be9d1510e6de90220bb994450742c6b",
      "unpackedSize": 922482,
@@ -162,7 +162,7 @@
     },
     "lex": {
      "name": "lex.50.50.bgen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/39d79707-99b4-4f8e-9f60-580cf32daa87.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/39d79707-99b4-4f8e-9f60-580cf32daa87.zst",
      "size": 1612063,
      "hash": "sha256:ac39857f2d64c0b22058b9dddeb51a7d10f3bcda4dce25e29d35606239526a1f",
      "unpackedSize": 4355920,
@@ -177,7 +177,7 @@
    "files": {
     "vocab": {
      "name": "vocab.bnen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/fc8792c9-86f9-4cbd-b5d8-d88d27fa3373.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/fc8792c9-86f9-4cbd-b5d8-d88d27fa3373.zst",
      "size": 363959,
      "hash": "sha256:89c47a8c9698ab49e7fd0a2b2addc739ff2b59690b3a06cc8c0a300ba08ad6b9",
      "unpackedSize": 981300,
@@ -185,7 +185,7 @@
     },
     "model": {
      "name": "model.bnen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/db113524-7197-4323-b573-6224b883fa07.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/db113524-7197-4323-b573-6224b883fa07.zst",
      "size": 12434508,
      "hash": "sha256:1857c67d2afd5f60afbab144dca9d6fd85eaed70e69f334c370438534db84b5c",
      "unpackedSize": 17141051,
@@ -193,7 +193,7 @@
     },
     "lex": {
      "name": "lex.50.50.bnen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/2ac1c880-2bb6-47c7-8842-516d21f93f19.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/2ac1c880-2bb6-47c7-8842-516d21f93f19.zst",
      "size": 1641621,
      "hash": "sha256:876da62d66503fcffbe5ec88f7f94278b859acec40daa677d4a63ca4c8b87439",
      "unpackedSize": 4793596,
@@ -208,7 +208,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.caen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/946cc7eb-d2fe-4170-ab8f-ccce07663a7a.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/946cc7eb-d2fe-4170-ab8f-ccce07663a7a.zst",
      "size": 1667664,
      "hash": "sha256:470b9f9951a51f1ab1e4267a9d41bcfc436ada9f10578a8a7a29f5f2bf84d10e",
      "unpackedSize": 4359552,
@@ -216,7 +216,7 @@
     },
     "vocab": {
      "name": "vocab.caen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/25d8affa-0c00-43d0-a507-2751e3275e51.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/25d8affa-0c00-43d0-a507-2751e3275e51.zst",
      "size": 349163,
      "hash": "sha256:e4b7830b44a4188599d10a2726c309dc5ed4d5658e4fde5f672f47829bc64cba",
      "unpackedSize": 810273,
@@ -224,7 +224,7 @@
     },
     "model": {
      "name": "model.caen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/908bd013-ac93-4a2d-9dbf-639d42d4a6b6.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/908bd013-ac93-4a2d-9dbf-639d42d4a6b6.zst",
      "size": 22168642,
      "hash": "sha256:c02a864c4cb792b563a02067e6a2e6f220ac450ed3de60d849998df7007064e0",
      "unpackedSize": 31561787,
@@ -239,7 +239,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.csen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/279d0bdb-1a73-4fb9-a0f8-3b8287159336.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/279d0bdb-1a73-4fb9-a0f8-3b8287159336.zst",
      "size": 1817446,
      "hash": "sha256:589ccd8040ee6072e72d82f3ace02062491c26a61afd41ddd94089bc54fed3ce",
      "unpackedSize": 4990588,
@@ -247,7 +247,7 @@
     },
     "model": {
      "name": "model.csen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/859d2cbf-a174-4747-84cf-73740298ac9f.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/859d2cbf-a174-4747-84cf-73740298ac9f.zst",
      "size": 22287863,
      "hash": "sha256:68317506ddfb9c6b0ca38aaa47da82837a20764de83de54e9fe14f5a6c215f46",
      "unpackedSize": 31561787,
@@ -255,7 +255,7 @@
     },
     "vocab": {
      "name": "vocab.csen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/64090225-9ac6-458f-95a4-96ffdd7e6ba8.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/64090225-9ac6-458f-95a4-96ffdd7e6ba8.zst",
      "size": 350374,
      "hash": "sha256:f9955569c41ac41578c5f9923bb7d7dbe62ed343f6475cf31078608bd9f753d4",
      "unpackedSize": 815154,
@@ -270,7 +270,7 @@
    "files": {
     "model": {
      "name": "model.daen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/bd167d56-57e8-44b7-9385-11a273000643.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/bd167d56-57e8-44b7-9385-11a273000643.zst",
      "size": 12260276,
      "hash": "sha256:27614baedc0ad5c58476b7c650fe9d5731a6dbb637e8579ee452a75d46208ef4",
      "unpackedSize": 17141051,
@@ -278,7 +278,7 @@
     },
     "vocab": {
      "name": "vocab.daen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/1d47ef65-20ad-4ab2-9905-ca1faa7e09dd.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/1d47ef65-20ad-4ab2-9905-ca1faa7e09dd.zst",
      "size": 338888,
      "hash": "sha256:592588858bb4984163231f781f7952c1ad47e536800548e8e879cc0a534f3409",
      "unpackedSize": 796018,
@@ -286,7 +286,7 @@
     },
     "lex": {
      "name": "lex.50.50.daen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/c8f1ec7a-2451-40d9-abfd-950dfdb81bf1.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/c8f1ec7a-2451-40d9-abfd-950dfdb81bf1.zst",
      "size": 1608890,
      "hash": "sha256:717a476410a74001ab7cc9b55c659ddf50dcdd5c12c1f8310e3be1bede80e2fb",
      "unpackedSize": 4489412,
@@ -301,7 +301,7 @@
    "files": {
     "vocab": {
      "name": "vocab.deen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/3187809f-ec68-4da1-8149-f9c4b0f36644.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/3187809f-ec68-4da1-8149-f9c4b0f36644.zst",
      "size": 352776,
      "hash": "sha256:688bd61fce9ff1a1f93b81f0f039f9a850a3f345b0a82e044a743ff48b71ffbc",
      "unpackedSize": 810073,
@@ -309,7 +309,7 @@
     },
     "lex": {
      "name": "lex.50.50.deen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/87ba9213-f69e-4e31-9251-aa2e297d1f26.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/87ba9213-f69e-4e31-9251-aa2e297d1f26.zst",
      "size": 1953706,
      "hash": "sha256:a308bd1cae2bf372a352d2e37b9ba286616d2cf386d14bdf848b54f8eb1d7408",
      "unpackedSize": 4945796,
@@ -317,7 +317,7 @@
     },
     "model": {
      "name": "model.deen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/172680a0-ffd1-4c00-8b35-216898c4f462.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/172680a0-ffd1-4c00-8b35-216898c4f462.zst",
      "size": 21611407,
      "hash": "sha256:1a1d3db174f2e555a2d5d11abc303cc839a84dace2de1dcc46d65e3a217d3a7c",
      "unpackedSize": 31561787,
@@ -332,7 +332,7 @@
    "files": {
     "vocab": {
      "name": "vocab.elen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/53623f92-6485-4edd-ae6f-bb05dc2d002c.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/53623f92-6485-4edd-ae6f-bb05dc2d002c.zst",
      "size": 347452,
      "hash": "sha256:73d30af1a6337f143bb42bc524b0b7edab17fdfc5934854caf26e4a44179ac3b",
      "unpackedSize": 894960,
@@ -340,7 +340,7 @@
     },
     "model": {
      "name": "model.elen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/17323a6c-24c0-41de-84ab-58643b4fb635.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/17323a6c-24c0-41de-84ab-58643b4fb635.zst",
      "size": 12486138,
      "hash": "sha256:4681858a46f90c22fc02d89fc97c26a9301ac68f2ba21363c265fd0e846e9a4f",
      "unpackedSize": 17141051,
@@ -348,7 +348,7 @@
     },
     "lex": {
      "name": "lex.50.50.elen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/41fb8a5c-6652-4c09-a3a4-8a2b81d73bde.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/41fb8a5c-6652-4c09-a3a4-8a2b81d73bde.zst",
      "size": 1361262,
      "hash": "sha256:82779368ff54c53cdaee7fedd47f6afd28cfb156ae34bf413f53c1731c789b07",
      "unpackedSize": 4295860,
@@ -363,7 +363,7 @@
    "files": {
     "vocab": {
      "name": "vocab.enaf.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260831143408--871ff7f3-87f1-4471-903f-63edba1236dd--9deaf994-86e2-46c4-9a5b-91a53cfef0dd.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260831143408--871ff7f3-87f1-4471-903f-63edba1236dd--9deaf994-86e2-46c4-9a5b-91a53cfef0dd.zst",
      "size": 349100,
      "hash": "sha256:0ff7040c877eaa7554f71443cf44d96ab59600cbe54214d567379e3b05ad7464",
      "unpackedSize": 809195,
@@ -371,7 +371,7 @@
     },
     "model": {
      "name": "model.enaf.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260831143407--4c05e1b0-bf9b-47b8-8681-9767a169b2b5--acc48f49-c23e-41f8-9273-aa6816b8a163.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260831143407--4c05e1b0-bf9b-47b8-8681-9767a169b2b5--acc48f49-c23e-41f8-9273-aa6816b8a163.zst",
      "size": 23216574,
      "hash": "sha256:0945a2b6d54bf8652f08b8bac6cd01a7ecc7625b5711198e4b7367ab544d210e",
      "unpackedSize": 31561787,
@@ -379,7 +379,7 @@
     },
     "lex": {
      "name": "lex.50.50.enaf.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260831143402--dcc610a5-c68a-4fd5-8d99-23ee25cd6448--ce807602-5c8c-4967-aa9c-b99c6a8f2613.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260831143402--dcc610a5-c68a-4fd5-8d99-23ee25cd6448--ce807602-5c8c-4967-aa9c-b99c6a8f2613.zst",
      "size": 1274517,
      "hash": "sha256:28f1ed4022f0455c94841fd4c3012f5615f41abb6f1b64d144f4e7c09f5691cd",
      "unpackedSize": 3193340,
@@ -394,7 +394,7 @@
    "files": {
     "vocab": {
      "name": "vocab.enar.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/371728a2-8c02-4528-bd76-4cd1c4e8f05e.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/371728a2-8c02-4528-bd76-4cd1c4e8f05e.zst",
      "size": 351089,
      "hash": "sha256:9f68a65a64d4c64ea41d94024160e1443ff51b6c7ba0a2f93e7702beaa0b1d25",
      "unpackedSize": 863591,
@@ -402,7 +402,7 @@
     },
     "model": {
      "name": "model.enar.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/0d56ac93-c0ac-4854-b48e-09e38d51dace.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/0d56ac93-c0ac-4854-b48e-09e38d51dace.zst",
      "size": 22272394,
      "hash": "sha256:41dc919c1110508ad7f03ee53bbb28a54abd61d1b15bbc3fe51c5df5c9331016",
      "unpackedSize": 31561787,
@@ -410,7 +410,7 @@
     },
     "lex": {
      "name": "lex.50.50.enar.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/6b7c1061-729a-44e3-858d-409a7061a704.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/6b7c1061-729a-44e3-858d-409a7061a704.zst",
      "size": 1204697,
      "hash": "sha256:f5fe1d8d145e38b4c6fd9f7a35d0d5779388fa135743561e1d25e982d7191222",
      "unpackedSize": 3139692,
@@ -425,7 +425,7 @@
    "files": {
     "vocab": {
      "name": "vocab.enaz.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203255--6b0c61e8-7316-4b62-b819-c34254eadf4d--36d348e5-9d98-4cc2-b785-f42e64745244.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203255--6b0c61e8-7316-4b62-b819-c34254eadf4d--36d348e5-9d98-4cc2-b785-f42e64745244.zst",
      "size": 356843,
      "hash": "sha256:91e9c36e7a2179410aaac03b877cd0895888099979954f20cd749f3ef26f9a5f",
      "unpackedSize": 840767,
@@ -433,7 +433,7 @@
     },
     "lex": {
      "name": "lex.50.50.enaz.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203256--945a9faf-487e-4736-8a3b-3996e2613881--825f8132-c611-4d50-bccc-6f81f670eed4.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203256--945a9faf-487e-4736-8a3b-3996e2613881--825f8132-c611-4d50-bccc-6f81f670eed4.zst",
      "size": 1231393,
      "hash": "sha256:e65500e0cd2b921d90e30e14ad9b438db1f2899c04042c43f74c98677f0771a4",
      "unpackedSize": 3166552,
@@ -441,7 +441,7 @@
     },
     "model": {
      "name": "model.enaz.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203253--1fcde4cd-7206-4bde-9e99-8faffee68757--f11c4455-0d20-4fbc-a6cf-a915538a1de2.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203253--1fcde4cd-7206-4bde-9e99-8faffee68757--f11c4455-0d20-4fbc-a6cf-a915538a1de2.zst",
      "size": 22508721,
      "hash": "sha256:1b9afa8d56267a864d07923117eda992b393c02e6ac5757ec936c87a74983f3b",
      "unpackedSize": 31561787,
@@ -456,7 +456,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.enbe.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203718--131492f6-af64-425f-8b4c-ae4a3f68e394--bd20b613-3267-4700-a1c9-f412b1216b2b.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203718--131492f6-af64-425f-8b4c-ae4a3f68e394--bd20b613-3267-4700-a1c9-f412b1216b2b.zst",
      "size": 988914,
      "hash": "sha256:2acfd556a20426eda64d01576cb35dc849dbb152dec2a2692fab288442a67a41",
      "unpackedSize": 2623776,
@@ -464,7 +464,7 @@
     },
     "model": {
      "name": "model.enbe.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203716--8a46bc57-d850-4fa7-9ce9-85395a867e77--e2982dc4-a025-4c32-9d70-0e5ca6e7731c.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203716--8a46bc57-d850-4fa7-9ce9-85395a867e77--e2982dc4-a025-4c32-9d70-0e5ca6e7731c.zst",
      "size": 22256350,
      "hash": "sha256:9dc139121253c67bd356da909e57e08026a4dbbe6908e13eca80f2035666a687",
      "unpackedSize": 31561787,
@@ -472,7 +472,7 @@
     },
     "vocab": {
      "name": "vocab.enbe.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203707--1f40e944-62de-4f06-8144-d25f7d83c60f--727166b9-818f-4642-aeea-1a2622e9c281.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203707--1f40e944-62de-4f06-8144-d25f7d83c60f--727166b9-818f-4642-aeea-1a2622e9c281.zst",
      "size": 362288,
      "hash": "sha256:1d44a18697cc8111aaebf63cee99c4299c2cc412b1463e1b8da293a121ea17df",
      "unpackedSize": 941727,
@@ -487,7 +487,7 @@
    "files": {
     "model": {
      "name": "model.enbg.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/8e69c3ee-573f-4382-8eaa-45926a54e016.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/8e69c3ee-573f-4382-8eaa-45926a54e016.zst",
      "size": 23004373,
      "hash": "sha256:53612f6fccd4be0c62a9a325a91094ac130301c976202425d8c8184967ebcb0a",
      "unpackedSize": 31561787,
@@ -495,7 +495,7 @@
     },
     "lex": {
      "name": "lex.50.50.enbg.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/89d43f4b-ab82-4a14-824b-f2080f97dd08.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/89d43f4b-ab82-4a14-824b-f2080f97dd08.zst",
      "size": 1150376,
      "hash": "sha256:e49b8c60c3f3ad94a76d97d94d46a7278cc27023e2299dba8d4826c2adda4748",
      "unpackedSize": 3075948,
@@ -503,7 +503,7 @@
     },
     "vocab": {
      "name": "vocab.enbg.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/be4b55af-bea2-42fc-a9bd-1683688511d3.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/be4b55af-bea2-42fc-a9bd-1683688511d3.zst",
      "size": 362233,
      "hash": "sha256:9bb4902078de81ad820b8254950685f89be9d1510e6de90220bb994450742c6b",
      "unpackedSize": 922482,
@@ -518,7 +518,7 @@
    "files": {
     "model": {
      "name": "model.enbn.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/792fd106-c380-4f42-98f0-37bb13c71d24.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/792fd106-c380-4f42-98f0-37bb13c71d24.zst",
      "size": 12655073,
      "hash": "sha256:ba19afbbfb38a4c61e73cb0b8ab85de38addfba4d8f331a4ca916b2efb732206",
      "unpackedSize": 17141051,
@@ -526,7 +526,7 @@
     },
     "vocab": {
      "name": "vocab.enbn.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/d76fcdf8-383b-4b5c-ac5d-d0d7fa8956a8.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/d76fcdf8-383b-4b5c-ac5d-d0d7fa8956a8.zst",
      "size": 363901,
      "hash": "sha256:a172f408877c11dfc19117d88e263ee4e556a7eb6a232128ae12b862ee004886",
      "unpackedSize": 981226,
@@ -534,7 +534,7 @@
     },
     "lex": {
      "name": "lex.50.50.enbn.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/d0b05eeb-92f3-46e8-8c32-93225dcf09d1.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/d0b05eeb-92f3-46e8-8c32-93225dcf09d1.zst",
      "size": 1169028,
      "hash": "sha256:b5f9c50602f303ae4896c9aa5b02d0659fe919ba11ca987366f78fc62dcc6466",
      "unpackedSize": 3207488,
@@ -549,7 +549,7 @@
    "files": {
     "model": {
      "name": "model.enca.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/0824541f-1569-41c1-9cef-89e15ae1ae23.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/0824541f-1569-41c1-9cef-89e15ae1ae23.zst",
      "size": 22714103,
      "hash": "sha256:e226f70dc0f72727d56107dc871ab0074f47eda1ba2c88fee013e60d2cf81f22",
      "unpackedSize": 31561787,
@@ -557,7 +557,7 @@
     },
     "lex": {
      "name": "lex.50.50.enca.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/6c1acc5c-0e63-4d59-85f1-7750e111d587.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/6c1acc5c-0e63-4d59-85f1-7750e111d587.zst",
      "size": 1538773,
      "hash": "sha256:21af04d762eb5e1c0eef53953f95230974d068442178dbb4ca9eb8951f9e071e",
      "unpackedSize": 4344092,
@@ -565,7 +565,7 @@
     },
     "vocab": {
      "name": "vocab.enca.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/528ab11c-7a99-453b-94e5-297354f5e254.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/528ab11c-7a99-453b-94e5-297354f5e254.zst",
      "size": 349175,
      "hash": "sha256:4d5e882e7278133539e6b899e3c6a2d501ee09ac1af7f2c955e4855b74fb3132",
      "unpackedSize": 810653,
@@ -580,7 +580,7 @@
    "files": {
     "model": {
      "name": "model.encs.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/1b7dfd02-c40e-4ca7-8a34-fc50daa42fbf.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/1b7dfd02-c40e-4ca7-8a34-fc50daa42fbf.zst",
      "size": 22714358,
      "hash": "sha256:7a83ea3580b2d4f8fc490b38b74d7638e8eb488f2860f1ae66e0d5e7f75ba38d",
      "unpackedSize": 31561787,
@@ -588,7 +588,7 @@
     },
     "lex": {
      "name": "lex.50.50.encs.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/093fce8e-5584-433a-b278-baad59426a2a.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/093fce8e-5584-433a-b278-baad59426a2a.zst",
      "size": 1399382,
      "hash": "sha256:d08adc371880efb2685ba5f36d466027993b9788272ad8a37ccac63ee940ef54",
      "unpackedSize": 3572436,
@@ -596,7 +596,7 @@
     },
     "vocab": {
      "name": "vocab.encs.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/3cc5bdb9-d6a4-4d3b-a394-ed1141d650df.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/3cc5bdb9-d6a4-4d3b-a394-ed1141d650df.zst",
      "size": 350374,
      "hash": "sha256:f9955569c41ac41578c5f9923bb7d7dbe62ed343f6475cf31078608bd9f753d4",
      "unpackedSize": 815154,
@@ -611,7 +611,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.enda.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/a8044261-fab7-4d80-8e46-c1bdb2440e8d.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/a8044261-fab7-4d80-8e46-c1bdb2440e8d.zst",
      "size": 1174610,
      "hash": "sha256:281fc7a8ab661f6b072c272480197ecc12c17ef6154d3bc08fa981c7ba21177f",
      "unpackedSize": 3864788,
@@ -619,7 +619,7 @@
     },
     "vocab": {
      "name": "vocab.enda.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/4429389a-f14b-46b7-8251-7be239711ac7.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/4429389a-f14b-46b7-8251-7be239711ac7.zst",
      "size": 338250,
      "hash": "sha256:73acd70be9ea03b68104b3fa79d5bdb5b99ea2f649e6966416dbc3553252e85d",
      "unpackedSize": 795349,
@@ -627,7 +627,7 @@
     },
     "model": {
      "name": "model.enda.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/74828a13-b519-45f8-a0c7-335768e761ff.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/74828a13-b519-45f8-a0c7-335768e761ff.zst",
      "size": 12527620,
      "hash": "sha256:ac94192579925728aa5d07466d82687ec98c1a1830c23f504cdf8602b1bbc28d",
      "unpackedSize": 17141051,
@@ -642,7 +642,7 @@
    "files": {
     "vocab": {
      "name": "vocab.ende.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/a850d21e-c220-45ea-b978-a826a9248e64.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/a850d21e-c220-45ea-b978-a826a9248e64.zst",
      "size": 352776,
      "hash": "sha256:688bd61fce9ff1a1f93b81f0f039f9a850a3f345b0a82e044a743ff48b71ffbc",
      "unpackedSize": 810073,
@@ -650,7 +650,7 @@
     },
     "model": {
      "name": "model.ende.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/210d5dea-12cc-4960-9f6a-aa21740c6735.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/210d5dea-12cc-4960-9f6a-aa21740c6735.zst",
      "size": 22461496,
      "hash": "sha256:db0fa25f3767efdf913ad7d213adf51702a87fb9b07f5e6c64fc4dc13c2eb2cf",
      "unpackedSize": 31561787,
@@ -658,7 +658,7 @@
     },
     "lex": {
      "name": "lex.50.50.ende.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/7b8929f7-c5c2-4869-9193-12821a86354d.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/7b8929f7-c5c2-4869-9193-12821a86354d.zst",
      "size": 1696246,
      "hash": "sha256:a483b34d541dc8d4097cbfafbb188d68ee54d68368b96ed2e3d1e16bcfad40aa",
      "unpackedSize": 4347672,
@@ -673,7 +673,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.enel.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/03485485-e37a-4b2c-88bb-53e37e828508.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/03485485-e37a-4b2c-88bb-53e37e828508.zst",
      "size": 1006196,
      "hash": "sha256:eee99925c6d67c17c8af08918984fefb998d2a925bd7d0868fc2646e55799ad7",
      "unpackedSize": 2856724,
@@ -681,7 +681,7 @@
     },
     "model": {
      "name": "model.enel.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/05e6a0fa-c403-43e1-b012-bd58971d930f.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/05e6a0fa-c403-43e1-b012-bd58971d930f.zst",
      "size": 12631381,
      "hash": "sha256:dee8f401002be92abb9948033a0dc07dbe1ed6ce854d9f0d9871cf3fcde533e7",
      "unpackedSize": 17141051,
@@ -689,7 +689,7 @@
     },
     "vocab": {
      "name": "vocab.enel.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/c8c3bd90-f1c7-472f-beb6-53b32e1db1a4.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/c8c3bd90-f1c7-472f-beb6-53b32e1db1a4.zst",
      "size": 347210,
      "hash": "sha256:594e53fdcb585fab1f03472180239da32a30b40c0783dc59ee1de84f3d02ab4e",
      "unpackedSize": 896168,
@@ -704,7 +704,7 @@
    "files": {
     "model": {
      "name": "model.enes.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/1d705201-9be0-40c4-a0b4-18d1e3973777.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/1d705201-9be0-40c4-a0b4-18d1e3973777.zst",
      "size": 22085725,
      "hash": "sha256:ce7ba731d3352d7e595d96ed4fac513744568eaf9a271daf90b5fa8fa33b195d",
      "unpackedSize": 31561787,
@@ -712,7 +712,7 @@
     },
     "vocab": {
      "name": "vocab.enes.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/b2b5907b-8759-4cc8-a721-89c283e6e45b.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/b2b5907b-8759-4cc8-a721-89c283e6e45b.zst",
      "size": 348996,
      "hash": "sha256:76b9ef220b22cec379f097852ca6312cabf065d5ddfb05149d5af31aa050ec22",
      "unpackedSize": 816054,
@@ -720,7 +720,7 @@
     },
     "lex": {
      "name": "lex.50.50.enes.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/51318160-1249-451f-80fb-12e61f8c1def.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/51318160-1249-451f-80fb-12e61f8c1def.zst",
      "size": 1687731,
      "hash": "sha256:0dd2945dc8a5bbccad6fb1e1dfce137d363de839f4492cab717f60f1f38c09e6",
      "unpackedSize": 4198436,
@@ -735,7 +735,7 @@
    "files": {
     "vocab": {
      "name": "vocab.enet.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/13ef5e54-0255-4847-846f-0ed2208097b5.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/13ef5e54-0255-4847-846f-0ed2208097b5.zst",
      "size": 351938,
      "hash": "sha256:41ad1d1b1b37a99d379251d3194a06a33bb5160761156275c849c05c3c32770b",
      "unpackedSize": 817574,
@@ -743,7 +743,7 @@
     },
     "lex": {
      "name": "lex.50.50.enet.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/d3bab544-243b-44f4-a407-135dd21c7974.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/d3bab544-243b-44f4-a407-135dd21c7974.zst",
      "size": 1368909,
      "hash": "sha256:5e5da5e1aaa48148a11df2155a67c5a1d49e673e47ff6ebd3d2dd554478cd137",
      "unpackedSize": 3488368,
@@ -751,7 +751,7 @@
     },
     "model": {
      "name": "model.enet.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/4be2c694-cfc9-48f9-8c92-fa26e911f6cc.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/4be2c694-cfc9-48f9-8c92-fa26e911f6cc.zst",
      "size": 22407140,
      "hash": "sha256:dfd5fe02fec145b2352056ce128eb4b1e515b2c8704e3130b4ca9280dec2c199",
      "unpackedSize": 31561787,
@@ -766,7 +766,7 @@
    "files": {
     "model": {
      "name": "model.enfa.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/bbe5d3b3-dfce-4b51-beb0-af4f8cac6fc9.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/bbe5d3b3-dfce-4b51-beb0-af4f8cac6fc9.zst",
      "size": 12958002,
      "hash": "sha256:aff2d085ca57d30c76b83ec3426fec2669a96b43189c9b7856616e3a4691adb0",
      "unpackedSize": 17141051,
@@ -774,7 +774,7 @@
     },
     "lex": {
      "name": "lex.50.50.enfa.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/cfddd606-3826-4e61-bdea-261e3311b691.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/cfddd606-3826-4e61-bdea-261e3311b691.zst",
      "size": 1281822,
      "hash": "sha256:ba2d2ed4a40f2d9d41362326b5b105194acabee346e4e758adcd420130e580b5",
      "unpackedSize": 3631332,
@@ -782,7 +782,7 @@
     },
     "vocab": {
      "name": "vocab.enfa.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/fb0077d0-c6ea-426d-8345-3299252fe687.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/fb0077d0-c6ea-426d-8345-3299252fe687.zst",
      "size": 351852,
      "hash": "sha256:fc10d2180a1308667f711ebc959c3fc37805d5a91c5f5e321fd24834e6cea6f3",
      "unpackedSize": 843133,
@@ -797,7 +797,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.enfi.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/bcfb49bb-3cfc-4fb8-8811-0c4ef54b720c.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/bcfb49bb-3cfc-4fb8-8811-0c4ef54b720c.zst",
      "size": 1374448,
      "hash": "sha256:70b2a204c787ffa496e88458347cb3d2bb4438e12541a1cbf9fc78ef972a9077",
      "unpackedSize": 3490092,
@@ -805,7 +805,7 @@
     },
     "model": {
      "name": "model.enfi.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/67993263-7c4b-4ffe-a618-957f1b49ac6b.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/67993263-7c4b-4ffe-a618-957f1b49ac6b.zst",
      "size": 21904925,
      "hash": "sha256:8c772d71e6ac5eda7beaf484702a856c90bf826e5e20bfe3b447018d2173f5a4",
      "unpackedSize": 31561787,
@@ -813,7 +813,7 @@
     },
     "vocab": {
      "name": "vocab.enfi.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/077a390a-75cd-49f7-8bc0-249934d29212.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/077a390a-75cd-49f7-8bc0-249934d29212.zst",
      "size": 352840,
      "hash": "sha256:18158b030337d5774e251174227999737fcafa5b277ed1b56bc35e2b2d984e3f",
      "unpackedSize": 818770,
@@ -828,7 +828,7 @@
    "files": {
     "model": {
      "name": "model.enfr.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/570d07a3-d360-430f-bbb4-37d89715bcfb.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/570d07a3-d360-430f-bbb4-37d89715bcfb.zst",
      "size": 22542574,
      "hash": "sha256:98c229b4f356565fec4cd9ba9374b1fa0216965addeef7ca250d4a3ed4a396eb",
      "unpackedSize": 31561787,
@@ -836,7 +836,7 @@
     },
     "lex": {
      "name": "lex.50.50.enfr.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/bff0d10a-d07a-4873-a5a7-a6b7af42bf86.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/bff0d10a-d07a-4873-a5a7-a6b7af42bf86.zst",
      "size": 1703263,
      "hash": "sha256:371c84ca05d528013638c4c19c24fb12a15cbe9208239e599498539467a0436e",
      "unpackedSize": 4372936,
@@ -844,7 +844,7 @@
     },
     "vocab": {
      "name": "vocab.enfr.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/faa168f7-1b8d-4d29-9267-cc5e1bac3c73.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/faa168f7-1b8d-4d29-9267-cc5e1bac3c73.zst",
      "size": 348946,
      "hash": "sha256:61c982758a3e7dc880a8dbc11aaf0fb04a1e4f5d2d7a36ee11bc419323f2ca80",
      "unpackedSize": 814404,
@@ -859,7 +859,7 @@
    "files": {
     "vocab": {
      "name": "vocab.engu.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/55bab1e7-b810-4c2c-a9bd-334b21733ade.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/55bab1e7-b810-4c2c-a9bd-334b21733ade.zst",
      "size": 363604,
      "hash": "sha256:9d875622845b625bfab45ef94b804fd8489f86dc7ee72e801607bf832cc7b5cd",
      "unpackedSize": 965095,
@@ -867,7 +867,7 @@
     },
     "lex": {
      "name": "lex.50.50.engu.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/fc75be71-4284-4cb9-8fbc-7abea9167410.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/fc75be71-4284-4cb9-8fbc-7abea9167410.zst",
      "size": 1128071,
      "hash": "sha256:d99a542abca3bb78d7e6572f45aa881e6a7c0a0519b2f93a62da9fc40619a2ca",
      "unpackedSize": 3179500,
@@ -875,7 +875,7 @@
     },
     "model": {
      "name": "model.engu.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/d07feaec-8bed-4002-9cc7-2ef124aa94ec.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/d07feaec-8bed-4002-9cc7-2ef124aa94ec.zst",
      "size": 12444018,
      "hash": "sha256:2023687a904cd4b891f26ea921c589de082968a5e9a7111b000fddde321433bd",
      "unpackedSize": 17141051,
@@ -890,7 +890,7 @@
    "files": {
     "vocab": {
      "name": "vocab.enhe.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/89bed6a0-0bf2-403f-8051-5d6922026de2.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/89bed6a0-0bf2-403f-8051-5d6922026de2.zst",
      "size": 345511,
      "hash": "sha256:2cec83359118511ac7c4f7aa071bc356feaecfa3f76d49bd3bf5263b08266b46",
      "unpackedSize": 845017,
@@ -898,7 +898,7 @@
     },
     "model": {
      "name": "model.enhe.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/04adcf34-584a-4b8f-8395-f719cc2a9a20.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/04adcf34-584a-4b8f-8395-f719cc2a9a20.zst",
      "size": 12858768,
      "hash": "sha256:70496c922992741917ce4c72961e7466331eab6fe0826adb18d55f1a2e729636",
      "unpackedSize": 17141051,
@@ -906,7 +906,7 @@
     },
     "lex": {
      "name": "lex.50.50.enhe.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/ad03f0bb-fe66-4f5e-86b9-9b540ff56825.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/ad03f0bb-fe66-4f5e-86b9-9b540ff56825.zst",
      "size": 1150241,
      "hash": "sha256:fe93f068a50b8721a972e50e633a0c6017f8b25c961ec19b854a31498131c812",
      "unpackedSize": 3066048,
@@ -921,7 +921,7 @@
    "files": {
     "model": {
      "name": "model.enhi.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/76be957c-5fc4-4fc1-8fd3-08e5eb1d69b7.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/76be957c-5fc4-4fc1-8fd3-08e5eb1d69b7.zst",
      "size": 12548777,
      "hash": "sha256:4d2cdcbd26a976bd9b1aa9173651544a075700d3f55e638fa88ae4d0f9d53b01",
      "unpackedSize": 17141051,
@@ -929,7 +929,7 @@
     },
     "lex": {
      "name": "lex.50.50.enhi.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/f8ac474a-201d-4bb5-873f-2afe2e166c15.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/f8ac474a-201d-4bb5-873f-2afe2e166c15.zst",
      "size": 1264527,
      "hash": "sha256:b617f6ab1f16cd730f413e0ceba4f67717db552e6b9d85b38fa132a9e6ed64d2",
      "unpackedSize": 3504820,
@@ -937,7 +937,7 @@
     },
     "vocab": {
      "name": "vocab.enhi.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/e025c1a4-22a0-47e9-83bd-a765425cc569.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/e025c1a4-22a0-47e9-83bd-a765425cc569.zst",
      "size": 360925,
      "hash": "sha256:927b885d1e2fc2cc1d5fee6cafd024511a04d5cb0b7da80e45989b5f17ded22e",
      "unpackedSize": 925360,
@@ -952,7 +952,7 @@
    "files": {
     "model": {
      "name": "model.enhr.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/e2f83f97-f9bc-4c44-92e8-67b0a27d08e2.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/e2f83f97-f9bc-4c44-92e8-67b0a27d08e2.zst",
      "size": 22160499,
      "hash": "sha256:a596ac8dd542a955630acfe587dab5ab6b7520b19479cf58ba8fa5573b5c098b",
      "unpackedSize": 31561787,
@@ -960,7 +960,7 @@
     },
     "vocab": {
      "name": "vocab.enhr.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/dc1cfb29-e157-4383-8355-10821a6f4b8f.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/dc1cfb29-e157-4383-8355-10821a6f4b8f.zst",
      "size": 349542,
      "hash": "sha256:a3c4cc9ca240bdc609af8479887775b2261ffb38e2975871e0f6565f0ad7908d",
      "unpackedSize": 820766,
@@ -968,7 +968,7 @@
     },
     "lex": {
      "name": "lex.50.50.enhr.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/d38479e1-0836-41d3-b733-b1b251c546a3.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/d38479e1-0836-41d3-b733-b1b251c546a3.zst",
      "size": 1264869,
      "hash": "sha256:93d00791cc010e0e060627d9a19506b9f642f4f1ebe5322706a0c94d5f8cf613",
      "unpackedSize": 3232644,
@@ -983,7 +983,7 @@
    "files": {
     "vocab": {
      "name": "vocab.enhu.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260831143613--4d460b35-c13c-4210-a871-6cdf83625794--6b877304-0b43-472c-9f76-e2e8461a537a.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260831143613--4d460b35-c13c-4210-a871-6cdf83625794--6b877304-0b43-472c-9f76-e2e8461a537a.zst",
      "size": 356604,
      "hash": "sha256:e804ed8a9690a918fecb485329dc3ab2a10390c898c2139601668b461ee527fd",
      "unpackedSize": 832855,
@@ -991,7 +991,7 @@
     },
     "lex": {
      "name": "lex.50.50.enhu.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260831143619--4456befb-3d33-4703-b315-07f6816b8e86--b2d1094b-63b1-4050-a6d7-f133ef513da8.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260831143619--4456befb-3d33-4703-b315-07f6816b8e86--b2d1094b-63b1-4050-a6d7-f133ef513da8.zst",
      "size": 1333194,
      "hash": "sha256:554f0ca655806d598e33e538babfb5f66a71b16eb03a12e6341e1d5e986deb0e",
      "unpackedSize": 3419024,
@@ -999,7 +999,7 @@
     },
     "model": {
      "name": "model.enhu.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260831143617--87f2ed1f-47ef-4bf5-a4e4-3fa836e527d7--465f8aa5-4c11-4093-a28f-674a239b013e.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260831143617--87f2ed1f-47ef-4bf5-a4e4-3fa836e527d7--465f8aa5-4c11-4093-a28f-674a239b013e.zst",
      "size": 22320728,
      "hash": "sha256:529ec6559d1fa1785f6b1f183f4f74e46e825a014a62c622b33da9d1d62ccf96",
      "unpackedSize": 31561787,
@@ -1014,7 +1014,7 @@
    "files": {
     "model": {
      "name": "model.enid.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/0bc8fdea-7823-4d69-aaae-da0b34fd7085.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/0bc8fdea-7823-4d69-aaae-da0b34fd7085.zst",
      "size": 12242465,
      "hash": "sha256:97e2b207f9df9c52c20839acbe46b5506b4e7092653a608c0d0c20835efe2f9e",
      "unpackedSize": 17141051,
@@ -1022,7 +1022,7 @@
     },
     "vocab": {
      "name": "vocab.enid.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/44ddec87-6ddf-49d9-b1ae-572085b3eeb9.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/44ddec87-6ddf-49d9-b1ae-572085b3eeb9.zst",
      "size": 320862,
      "hash": "sha256:21b455ee1042533ad8fa9b48802102aff531fbd48d44652876311a0becd37eef",
      "unpackedSize": 773211,
@@ -1030,7 +1030,7 @@
     },
     "lex": {
      "name": "lex.50.50.enid.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/eed6989c-3f66-4a29-a402-6fa0b499c599.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/eed6989c-3f66-4a29-a402-6fa0b499c599.zst",
      "size": 1308163,
      "hash": "sha256:85cef72156015dd99347a415d393b1e7cc3d9914b2f71a888bc7f538fd987837",
      "unpackedSize": 3515428,
@@ -1045,7 +1045,7 @@
    "files": {
     "model": {
      "name": "model.enit.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/3869680e-cedc-4af2-9167-bee368caa4be.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/3869680e-cedc-4af2-9167-bee368caa4be.zst",
      "size": 23600729,
      "hash": "sha256:ed0580da44b91afd665956959d893c02e16e27240542799a524a3041c523ca17",
      "unpackedSize": 31561787,
@@ -1053,7 +1053,7 @@
     },
     "vocab": {
      "name": "vocab.enit.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/6779446e-354e-44ec-a0d1-f3435c340b86.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/6779446e-354e-44ec-a0d1-f3435c340b86.zst",
      "size": 346942,
      "hash": "sha256:ad75fd13305e6dc6ec6cc95e43fbb3cb2fe8b7ea60332f195785541325555db8",
      "unpackedSize": 812724,
@@ -1061,7 +1061,7 @@
     },
     "lex": {
      "name": "lex.50.50.enit.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/598d567f-4a7e-4ae8-b9b2-0c4edbc01aa6.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/598d567f-4a7e-4ae8-b9b2-0c4edbc01aa6.zst",
      "size": 1646871,
      "hash": "sha256:a97b81e39392c07084f3e8340f119e31ae10529634dd0ad6bad1f945d94bb4c7",
      "unpackedSize": 4133192,
@@ -1076,7 +1076,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.enja.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/83e22dc9-40c4-4ac1-8c25-5d3877b5f628.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/83e22dc9-40c4-4ac1-8c25-5d3877b5f628.zst",
      "size": 1751977,
      "hash": "sha256:8954d5b63432366992b22ad2aaa11895e2643014835049fe677655540a705915",
      "unpackedSize": 4128360,
@@ -1084,7 +1084,7 @@
     },
     "trgvocab": {
      "name": "trgvocab.enja.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/e54d177c-1131-4fbf-90ea-6741a98d6675.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/e54d177c-1131-4fbf-90ea-6741a98d6675.zst",
      "size": 361180,
      "hash": "sha256:5384abf34f0e1298f795bd14909a577272059041e60f91a5eb10500e35d0ee98",
      "unpackedSize": 827144,
@@ -1092,7 +1092,7 @@
     },
     "srcvocab": {
      "name": "srcvocab.enja.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/d10e4482-b9ba-4565-ab44-5ba3cebcf94b.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/d10e4482-b9ba-4565-ab44-5ba3cebcf94b.zst",
      "size": 345747,
      "hash": "sha256:dd1e93d625d9a8d8a42f75255343f302ea37527933eda1a490652b66a7408a64",
      "unpackedSize": 796275,
@@ -1100,7 +1100,7 @@
     },
     "model": {
      "name": "model.enja.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/a01a5318-41c7-4266-8fe1-66c105d6d711.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/a01a5318-41c7-4266-8fe1-66c105d6d711.zst",
      "size": 32431590,
      "hash": "sha256:f92259b9904812350b71f440c3328f3e2e856f31c1a3ab6002756380dd908e00",
      "unpackedSize": 43849787,
@@ -1115,7 +1115,7 @@
    "files": {
     "vocab": {
      "name": "vocab.enkn.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/e2f05c89-a5b3-46b4-a787-1cb643fcd505.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/e2f05c89-a5b3-46b4-a787-1cb643fcd505.zst",
      "size": 372208,
      "hash": "sha256:001beeac3001f64ee1c5b0e0bc49d6c4c001f62d0081f7bebc468745c11a43e4",
      "unpackedSize": 1065180,
@@ -1123,7 +1123,7 @@
     },
     "model": {
      "name": "model.enkn.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/6287e708-1aa6-48f5-9841-90277e9d69bb.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/6287e708-1aa6-48f5-9841-90277e9d69bb.zst",
      "size": 12891088,
      "hash": "sha256:8de6dd7464e2b309ce0a066aedfbfc112100f76287abb318c46666f568b9eea2",
      "unpackedSize": 17141051,
@@ -1131,7 +1131,7 @@
     },
     "lex": {
      "name": "lex.50.50.enkn.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/9bd8525a-6017-4c6f-a8b5-693d390572b4.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/9bd8525a-6017-4c6f-a8b5-693d390572b4.zst",
      "size": 1043956,
      "hash": "sha256:f8eb793b9a2549a1e90db69f3e16958de61a3261903c1b4e0ff49bea0c568a09",
      "unpackedSize": 2808304,
@@ -1146,7 +1146,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.enlt.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/3706a1a9-e629-45e7-8506-780af4d1231f.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/3706a1a9-e629-45e7-8506-780af4d1231f.zst",
      "size": 1293319,
      "hash": "sha256:2c5c4bf6430208d41982f6af77b04652ffa9e66750d6068d55c22731b0f9f79f",
      "unpackedSize": 3421640,
@@ -1154,7 +1154,7 @@
     },
     "model": {
      "name": "model.enlt.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/1d30200d-a399-4603-8d8b-b9046ad781ab.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/1d30200d-a399-4603-8d8b-b9046ad781ab.zst",
      "size": 22311787,
      "hash": "sha256:86aa3577cbcb5743900f01fd062e03c9480007d9e5824ae5a0741fc18389efb0",
      "unpackedSize": 31561787,
@@ -1162,7 +1162,7 @@
     },
     "vocab": {
      "name": "vocab.enlt.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/e79b6651-7e15-4d48-8088-bd2b3f34ac1c.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/e79b6651-7e15-4d48-8088-bd2b3f34ac1c.zst",
      "size": 340144,
      "hash": "sha256:77bd9e1fe272e80e18032d609b387b39e75cffea72a15d961dc006bd2310060e",
      "unpackedSize": 806827,
@@ -1177,7 +1177,7 @@
    "files": {
     "vocab": {
      "name": "vocab.enlv.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/ba99fa09-4c28-4a50-9624-28d8bf3015bd.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/ba99fa09-4c28-4a50-9624-28d8bf3015bd.zst",
      "size": 343181,
      "hash": "sha256:d6fd97c19cb9e8f6215445d53e5850cc1f626501278fd0a85e0d7b3885920e8c",
      "unpackedSize": 816287,
@@ -1185,7 +1185,7 @@
     },
     "lex": {
      "name": "lex.50.50.enlv.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/6d4b6947-a999-4d90-8c5c-a54329c2163e.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/6d4b6947-a999-4d90-8c5c-a54329c2163e.zst",
      "size": 1268276,
      "hash": "sha256:fc8e637965da42be3a606585df3cc56df35b7e27046d20a0ccf665bcd818841a",
      "unpackedSize": 3359096,
@@ -1193,7 +1193,7 @@
     },
     "model": {
      "name": "model.enlv.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/5d523b02-e5f8-44b6-8fbf-958a8ec823f6.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/5d523b02-e5f8-44b6-8fbf-958a8ec823f6.zst",
      "size": 23399525,
      "hash": "sha256:67bd9e660b505c36245a6887fd63ceebdc56b1ef12d419616ff05909b85cb1a2",
      "unpackedSize": 31561787,
@@ -1208,7 +1208,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.enml.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/14c0df49-95d0-4b40-9f5a-d6594a3e35b5.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/14c0df49-95d0-4b40-9f5a-d6594a3e35b5.zst",
      "size": 920892,
      "hash": "sha256:88f9a97bc34b974579f7c72d782ca27290df53c69965ffd4818b375fd0733c44",
      "unpackedSize": 2532960,
@@ -1216,7 +1216,7 @@
     },
     "model": {
      "name": "model.enml.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/7b125d3f-04cc-499a-b771-1ab295e86fb2.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/7b125d3f-04cc-499a-b771-1ab295e86fb2.zst",
      "size": 12313061,
      "hash": "sha256:6d6f0cd1f0b6db78c2210f53e89611504beaabb32b4c3ddb92804ba81988618e",
      "unpackedSize": 17141051,
@@ -1224,7 +1224,7 @@
     },
     "vocab": {
      "name": "vocab.enml.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/c5e0df34-80a4-4447-a6e1-74fe605e2012.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/c5e0df34-80a4-4447-a6e1-74fe605e2012.zst",
      "size": 373531,
      "hash": "sha256:40129d4f0ef430b88c9ed9e5fed311279886bb419f40615620e72168e3468fab",
      "unpackedSize": 1109000,
@@ -1239,7 +1239,7 @@
    "files": {
     "vocab": {
      "name": "vocab.enmr.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260824134746--ec30e59e-9ddf-4104-bde4-b489878c2bd0--13440ba1-119d-4834-8755-0e1bbfc84e42.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260824134746--ec30e59e-9ddf-4104-bde4-b489878c2bd0--13440ba1-119d-4834-8755-0e1bbfc84e42.zst",
      "size": 365715,
      "hash": "sha256:0b9c7b675b6dbb2e59aaa4a0ab0f5a71b6a1daaf62a19068bef56388baafeb19",
      "unpackedSize": 1009700,
@@ -1247,7 +1247,7 @@
     },
     "lex": {
      "name": "lex.50.50.enmr.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260824134752--3579b00a-f94e-486e-b58c-ecc1baaee3eb--2b605949-a985-4d4c-a624-f02631947520.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260824134752--3579b00a-f94e-486e-b58c-ecc1baaee3eb--2b605949-a985-4d4c-a624-f02631947520.zst",
      "size": 1045865,
      "hash": "sha256:c66f24533a2eb9bf9f317af12f4aace5448ce315e1cea376315fd24856e1f5dc",
      "unpackedSize": 2731352,
@@ -1255,7 +1255,7 @@
     },
     "model": {
      "name": "model.enmr.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260824134750--5198372c-29b1-40dc-9669-95532a330617--6e3e0812-ecba-44fd-ac94-95d8fbfd34c9.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260824134750--5198372c-29b1-40dc-9669-95532a330617--6e3e0812-ecba-44fd-ac94-95d8fbfd34c9.zst",
      "size": 22354301,
      "hash": "sha256:0c949d058ef68cd0186c00bdaf8adbc85799e8905b31116b786920fb014e955a",
      "unpackedSize": 31561787,
@@ -1270,7 +1270,7 @@
    "files": {
     "model": {
      "name": "model.ennb.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/ce0f0054-4011-4407-a6cc-76c8b1c2dd91.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/ce0f0054-4011-4407-a6cc-76c8b1c2dd91.zst",
      "size": 12516084,
      "hash": "sha256:c633509c97e3407a78c1ac3f678eb60cbb618a2360685080f346c1c87f23843b",
      "unpackedSize": 17141051,
@@ -1278,7 +1278,7 @@
     },
     "lex": {
      "name": "lex.50.50.ennb.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/0407aee6-1da5-4a4b-bcce-327677e58a0c.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/0407aee6-1da5-4a4b-bcce-327677e58a0c.zst",
      "size": 1637100,
      "hash": "sha256:54d37a85096d959aae21f3f570a9265ea7134762e19aa82481a248e70f9b5e72",
      "unpackedSize": 4234572,
@@ -1286,7 +1286,7 @@
     },
     "vocab": {
      "name": "vocab.ennb.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/19f08f68-1d01-4fb5-bb4a-47ea260f22d6.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/19f08f68-1d01-4fb5-bb4a-47ea260f22d6.zst",
      "size": 349272,
      "hash": "sha256:87d0d242105aae47d8321e91dd826cb72830eb1803bb8cee5d9bdcce83455f90",
      "unpackedSize": 802190,
@@ -1301,7 +1301,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.ennl.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/7fb33be6-a706-4178-a8c5-39a36bf99d4e.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/7fb33be6-a706-4178-a8c5-39a36bf99d4e.zst",
      "size": 1614605,
      "hash": "sha256:6ed3bcd2e369a873452c0948597d5bc1c2e08878277635afab3385bb425798d2",
      "unpackedSize": 4030624,
@@ -1309,7 +1309,7 @@
     },
     "vocab": {
      "name": "vocab.ennl.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/86f8efc7-7ee3-4b86-861a-999ab313d492.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/86f8efc7-7ee3-4b86-861a-999ab313d492.zst",
      "size": 349477,
      "hash": "sha256:4e9d279e681372a4dd9b81a737a5a06692d08ed1ecad3b58067e0576e838e5cc",
      "unpackedSize": 807708,
@@ -1317,7 +1317,7 @@
     },
     "model": {
      "name": "model.ennl.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/08e82901-8409-4eb0-b3ca-5299f4225ba3.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/08e82901-8409-4eb0-b3ca-5299f4225ba3.zst",
      "size": 22991428,
      "hash": "sha256:bccfa93a22ec77e86dfa839dc49c1a11602b1918bb08dbdc8636b0fb8f5dcee1",
      "unpackedSize": 31561787,
@@ -1332,7 +1332,7 @@
    "files": {
     "model": {
      "name": "model.enpl.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/251fa2ec-4d4e-4c44-8520-8c5c35d967a0.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/251fa2ec-4d4e-4c44-8520-8c5c35d967a0.zst",
      "size": 21869196,
      "hash": "sha256:4c3e2a71b7f801eeb81394b3b4a66189b4ee850cf7202855157776c7fa55bf0b",
      "unpackedSize": 31561787,
@@ -1340,7 +1340,7 @@
     },
     "vocab": {
      "name": "vocab.enpl.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/900a6ffd-7ef3-4e05-8a2b-236d4ef616d3.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/900a6ffd-7ef3-4e05-8a2b-236d4ef616d3.zst",
      "size": 351738,
      "hash": "sha256:7926a0be1849310fe58241d9b9539fe65f796dffcc7a8c52daa4a78234ebb2c0",
      "unpackedSize": 821612,
@@ -1348,7 +1348,7 @@
     },
     "lex": {
      "name": "lex.50.50.enpl.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/0c4c3c04-92c0-495d-9216-5ee715575bc1.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/0c4c3c04-92c0-495d-9216-5ee715575bc1.zst",
      "size": 1379394,
      "hash": "sha256:9934637772a0408e97b767b87580bd56678bbde6a1b9f73afd503aad174cba60",
      "unpackedSize": 3540052,
@@ -1363,7 +1363,7 @@
    "files": {
     "vocab": {
      "name": "vocab.enpt.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/1ae15c1a-90b6-4c32-8dfa-50dbb710904c.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/1ae15c1a-90b6-4c32-8dfa-50dbb710904c.zst",
      "size": 348792,
      "hash": "sha256:5b2ef32ade5c06aa3503186dc8c73e0ff21374e097a071f04d73f8bb1ab0e052",
      "unpackedSize": 816726,
@@ -1371,7 +1371,7 @@
     },
     "model": {
      "name": "model.enpt.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/90cb3b8f-d3bd-4584-9b49-f3072a952582.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/90cb3b8f-d3bd-4584-9b49-f3072a952582.zst",
      "size": 22901341,
      "hash": "sha256:b6ae4dfe27a5fd5bfaaeb4d84c4297e69c83a329e7eb26ae6ceefafe5ab541c9",
      "unpackedSize": 31561787,
@@ -1379,7 +1379,7 @@
     },
     "lex": {
      "name": "lex.50.50.enpt.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/94532a3d-b009-4b56-9ffb-213a052c22fe.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/94532a3d-b009-4b56-9ffb-213a052c22fe.zst",
      "size": 1588521,
      "hash": "sha256:c51d8fa1524a4fd70ac32dc6ef8df2a7683ec8da1b7888ef0b82dc1fcbafd14b",
      "unpackedSize": 3970340,
@@ -1394,7 +1394,7 @@
    "files": {
     "model": {
      "name": "model.enro.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/8da98363-934f-49cd-ae8e-c6c531a5d563.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/8da98363-934f-49cd-ae8e-c6c531a5d563.zst",
      "size": 11836949,
      "hash": "sha256:acacf72be3a0860c45ba8e37e36356aa264418f43fe08492cad4e34800da472e",
      "unpackedSize": 17141051,
@@ -1402,7 +1402,7 @@
     },
     "lex": {
      "name": "lex.50.50.enro.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/9973d8be-2dbe-412a-87b3-06268b16c333.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/9973d8be-2dbe-412a-87b3-06268b16c333.zst",
      "size": 1357161,
      "hash": "sha256:83dd2508a9eff3ae0b401e08cb17073678c2ad1977b5d09e8efeab0ad7648a05",
      "unpackedSize": 3739880,
@@ -1410,7 +1410,7 @@
     },
     "vocab": {
      "name": "vocab.enro.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/c7c06805-a9f2-44d9-b906-c9e48a136c55.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/c7c06805-a9f2-44d9-b906-c9e48a136c55.zst",
      "size": 336827,
      "hash": "sha256:05354daf8fb0ba776492b531d4a10f616c27df9e6ba9d0d16d995fc477614458",
      "unpackedSize": 801522,
@@ -1425,7 +1425,7 @@
    "files": {
     "model": {
      "name": "model.ensk.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/289dec6a-cbd3-42a8-8f2e-98feb5d363aa.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/289dec6a-cbd3-42a8-8f2e-98feb5d363aa.zst",
      "size": 22359789,
      "hash": "sha256:9765cf79693796e6031f42892d50697898dd82044ff48f9a2319572597c3ffe9",
      "unpackedSize": 31561787,
@@ -1433,7 +1433,7 @@
     },
     "lex": {
      "name": "lex.50.50.ensk.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/09ad7811-f925-423a-9602-4d7e6950c46a.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/09ad7811-f925-423a-9602-4d7e6950c46a.zst",
      "size": 1247884,
      "hash": "sha256:66dcee968a7466846e0e9924b9b9814e429ccd134177c4a4366055c4efd07c81",
      "unpackedSize": 3356348,
@@ -1441,7 +1441,7 @@
     },
     "vocab": {
      "name": "vocab.ensk.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/30e326e9-18d1-44fa-9e08-ba8917fddd54.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/30e326e9-18d1-44fa-9e08-ba8917fddd54.zst",
      "size": 341557,
      "hash": "sha256:49f63165c0c04a461a83b148caa2364b47ca3aa513d1411be473b01b4d558319",
      "unpackedSize": 808888,
@@ -1456,7 +1456,7 @@
    "files": {
     "model": {
      "name": "model.ensl.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/c1302918-496a-4088-a303-3648d7b1afb4.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/c1302918-496a-4088-a303-3648d7b1afb4.zst",
      "size": 22036195,
      "hash": "sha256:c7aa9d806a9a6971ed00ba7565f88f9eea7f82a4afccb8eef9f5ad2d7e319718",
      "unpackedSize": 31561787,
@@ -1464,7 +1464,7 @@
     },
     "lex": {
      "name": "lex.50.50.ensl.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/bf434266-a13c-436e-8ce6-a7aa181fe394.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/bf434266-a13c-436e-8ce6-a7aa181fe394.zst",
      "size": 1266300,
      "hash": "sha256:78794bb2fbc2b11c656e03c21608d4b85c1a2a58a0981e17054b16d101aae350",
      "unpackedSize": 3428300,
@@ -1472,7 +1472,7 @@
     },
     "vocab": {
      "name": "vocab.ensl.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/ba6a290f-f9f6-4bee-8047-20c8ad6e435e.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/ba6a290f-f9f6-4bee-8047-20c8ad6e435e.zst",
      "size": 337127,
      "hash": "sha256:4fcec69e165d39b061acdb861652e3601e26ea0bdff2bc8723555828496f395d",
      "unpackedSize": 803212,
@@ -1487,7 +1487,7 @@
    "files": {
     "model": {
      "name": "model.ensr.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/6c944d09-abc8-429d-97a3-191768f74f8e.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/6c944d09-abc8-429d-97a3-191768f74f8e.zst",
      "size": 22502199,
      "hash": "sha256:34467c4c67b210f798ca8b15e26a285d357585133d9f244c6b1eff9a221e74af",
      "unpackedSize": 31561787,
@@ -1495,7 +1495,7 @@
     },
     "lex": {
      "name": "lex.50.50.ensr.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/1a2ee4d7-3fd5-4c81-a229-cfa408c3d7fb.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/1a2ee4d7-3fd5-4c81-a229-cfa408c3d7fb.zst",
      "size": 956170,
      "hash": "sha256:01c211de37ecf83bcff19da0949e9879e7c55c21936c3c12f5af3b5744ec9c0b",
      "unpackedSize": 2542096,
@@ -1503,7 +1503,7 @@
     },
     "vocab": {
      "name": "vocab.ensr.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/527fe333-fe48-473a-9746-d47d7641953a.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/527fe333-fe48-473a-9746-d47d7641953a.zst",
      "size": 360481,
      "hash": "sha256:a86654ebeb15e78ece526d24576907675239f477dba4ea70e914be6daa5c3197",
      "unpackedSize": 922599,
@@ -1518,7 +1518,7 @@
    "files": {
     "model": {
      "name": "model.ensv.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/33e8502a-fe20-4dc6-bd8e-dc69f57b5e6f.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/33e8502a-fe20-4dc6-bd8e-dc69f57b5e6f.zst",
      "size": 12574883,
      "hash": "sha256:423cd4672db902728c5c493db36397d1ae3d4a534998bc457ad31dcd63fe7e99",
      "unpackedSize": 17141051,
@@ -1526,7 +1526,7 @@
     },
     "vocab": {
      "name": "vocab.ensv.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/29a749da-1118-47f3-b3ef-cbb4d5ee6c80.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/29a749da-1118-47f3-b3ef-cbb4d5ee6c80.zst",
      "size": 337453,
      "hash": "sha256:bd66b6acac72ae771dd96445fc799f611880b1e695ea444da0535437710b8082",
      "unpackedSize": 793868,
@@ -1534,7 +1534,7 @@
     },
     "lex": {
      "name": "lex.50.50.ensv.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/e202f095-a223-4753-bf70-8844409a702a.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/e202f095-a223-4753-bf70-8844409a702a.zst",
      "size": 1427048,
      "hash": "sha256:afd09be8c4d3ef162b45423f2608d23672a6bb55222b99f0f6ff14ec0ab37851",
      "unpackedSize": 3948180,
@@ -1549,7 +1549,7 @@
    "files": {
     "model": {
      "name": "model.enta.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260715140559--365beab7-e160-4f36-b192-33a8d43a92d0--fb6709e3-2ebd-4638-9615-bd1a9a7ca2bf.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260715140559--365beab7-e160-4f36-b192-33a8d43a92d0--fb6709e3-2ebd-4638-9615-bd1a9a7ca2bf.zst",
      "size": 22781995,
      "hash": "sha256:9b5b5caa2b82365fceb64352d3c80f2fe3f891e537324267eb6b84823c406f83",
      "unpackedSize": 31561787,
@@ -1557,7 +1557,7 @@
     },
     "vocab": {
      "name": "vocab.enta.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260715140552--76b1f964-664b-466f-b200-22ba520e1f9d--40e4bf19-0888-4d80-88e0-ec492cd17092.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260715140552--76b1f964-664b-466f-b200-22ba520e1f9d--40e4bf19-0888-4d80-88e0-ec492cd17092.zst",
      "size": 372451,
      "hash": "sha256:dd8a074cc4a67b6a343f78658f1eb643e99e3ddd431ff7c50010bd4a64ca740d",
      "unpackedSize": 1097357,
@@ -1565,7 +1565,7 @@
     },
     "lex": {
      "name": "lex.50.50.enta.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260715140551--84fdbd66-f788-4dbf-8fe1-ddd67c829bf7--9906075d-b09b-4ee0-9451-a9ebfc92c9e9.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260715140551--84fdbd66-f788-4dbf-8fe1-ddd67c829bf7--9906075d-b09b-4ee0-9451-a9ebfc92c9e9.zst",
      "size": 1068923,
      "hash": "sha256:b898393600ec4acbc0017ee12887d08a13dd7bebe8cb2850021c906324989420",
      "unpackedSize": 2746824,
@@ -1580,7 +1580,7 @@
    "files": {
     "vocab": {
      "name": "vocab.ente.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/61d86b41-2de0-4a04-a02f-c9e0cb6c1794.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/61d86b41-2de0-4a04-a02f-c9e0cb6c1794.zst",
      "size": 370401,
      "hash": "sha256:7b49c4c9c0fa165367ffaa472fb8cf5bf4e4fda2957e9cd6596f26a01cfe9337",
      "unpackedSize": 1056424,
@@ -1588,7 +1588,7 @@
     },
     "model": {
      "name": "model.ente.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/f31029a0-1894-4613-a320-d82a7f1088f1.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/f31029a0-1894-4613-a320-d82a7f1088f1.zst",
      "size": 12340904,
      "hash": "sha256:d0e60810d1c3a94edc8ba65d85a2b6e228f5fc30efe07c1a05d7bc232f5c8cae",
      "unpackedSize": 17141051,
@@ -1596,7 +1596,7 @@
     },
     "lex": {
      "name": "lex.50.50.ente.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/366312e5-af5a-4c85-940b-a69acfafa490.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/366312e5-af5a-4c85-940b-a69acfafa490.zst",
      "size": 1046424,
      "hash": "sha256:aa3ecfebf2db7d0c1df550e181e6d428730021a43e0184d4d3474a9f62cf2a28",
      "unpackedSize": 2832156,
@@ -1611,7 +1611,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.enth.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/cb5e4e88-8cda-4202-afbc-a701c978c115.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/cb5e4e88-8cda-4202-afbc-a701c978c115.zst",
      "size": 1202033,
      "hash": "sha256:6214e1e62f26be63366c4f405cc9ca1c78f272e9005a5f8a650acb71ae16bf23",
      "unpackedSize": 3016612,
@@ -1619,7 +1619,7 @@
     },
     "model": {
      "name": "model.enth.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/68f6f6ce-7583-4b98-96d6-dd0e72f35073.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/68f6f6ce-7583-4b98-96d6-dd0e72f35073.zst",
      "size": 22466990,
      "hash": "sha256:64245d72caec9c3e05573ae7bf39f8eb1f07285214a4e6f88b27b78df05b7cb7",
      "unpackedSize": 31561787,
@@ -1627,7 +1627,7 @@
     },
     "vocab": {
      "name": "vocab.enth.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/68945752-9714-4b84-bb03-6c475953c15c.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/68945752-9714-4b84-bb03-6c475953c15c.zst",
      "size": 372200,
      "hash": "sha256:59a73a98188bbb03d8c9ab8bd02f72058c23d7671cc0c7980df79e4850718a53",
      "unpackedSize": 993517,
@@ -1642,7 +1642,7 @@
    "files": {
     "model": {
      "name": "model.entl.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203418--07de45f7-c774-4fef-9b7f-ad1959744bfd--2be0be7b-1b4b-4ba5-8b41-ca024e6298cd.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203418--07de45f7-c774-4fef-9b7f-ad1959744bfd--2be0be7b-1b4b-4ba5-8b41-ca024e6298cd.zst",
      "size": 23129685,
      "hash": "sha256:5766f025d7d7240f054dd31e0f79af56104f78e8f692294ff40e1e0a3cedfdff",
      "unpackedSize": 31561787,
@@ -1650,7 +1650,7 @@
     },
     "lex": {
      "name": "lex.50.50.entl.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203413--374f25e8-0f8c-4cb8-bca1-40cbd1808b7b--784b8052-ca32-4966-948c-d58d5477d034.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203413--374f25e8-0f8c-4cb8-bca1-40cbd1808b7b--784b8052-ca32-4966-948c-d58d5477d034.zst",
      "size": 1066146,
      "hash": "sha256:e002c774dad901731babc5bee6788cd7562520a41e0f7bca09e2eaf2f916bc52",
      "unpackedSize": 2782328,
@@ -1658,7 +1658,7 @@
     },
     "vocab": {
      "name": "vocab.entl.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203419--07700d27-f816-4af0-b1af-26ceecae1fcc--ab68276d-80a1-4d1b-8430-7fc1453b5d72.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203419--07700d27-f816-4af0-b1af-26ceecae1fcc--ab68276d-80a1-4d1b-8430-7fc1453b5d72.zst",
      "size": 346548,
      "hash": "sha256:b265e216424b3da205802e3257f7c2894dd29f19e2346d3641ae4310b41dad83",
      "unpackedSize": 812108,
@@ -1673,7 +1673,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.entr.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/4eeb0e3d-4c49-443c-9c14-910e73c8327c.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/4eeb0e3d-4c49-443c-9c14-910e73c8327c.zst",
      "size": 1142021,
      "hash": "sha256:788b3ef3a65fc604354942cccd9492ffb80472d0680bb9f2a47fd707a02e5801",
      "unpackedSize": 3261300,
@@ -1681,7 +1681,7 @@
     },
     "model": {
      "name": "model.entr.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/b62e0867-6109-42e0-8712-d776a41a8773.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/b62e0867-6109-42e0-8712-d776a41a8773.zst",
      "size": 13065518,
      "hash": "sha256:c76db256457a62adfcc138e0e506901ad5e2c7000fd3c7e2cfa6a19f022eb1af",
      "unpackedSize": 17141051,
@@ -1689,7 +1689,7 @@
     },
     "vocab": {
      "name": "vocab.entr.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/a7764c47-aaa1-4642-a9b9-c7f9dadb1bde.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/a7764c47-aaa1-4642-a9b9-c7f9dadb1bde.zst",
      "size": 335980,
      "hash": "sha256:263c27a85922e52099a0c6e12ff3599d72ce870d2255b0af1a693a1213802497",
      "unpackedSize": 798793,
@@ -1704,7 +1704,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.enuk.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/dc8eb360-c8ce-48e0-adfa-76c3d202fe2b.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/dc8eb360-c8ce-48e0-adfa-76c3d202fe2b.zst",
      "size": 1140141,
      "hash": "sha256:0996c9dab7edb0ea89acd854dcc5346647945a220436b454c5cd477068ae7048",
      "unpackedSize": 3054364,
@@ -1712,7 +1712,7 @@
     },
     "vocab": {
      "name": "vocab.enuk.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/3220a17f-a05d-4a90-8b31-6be582725582.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/3220a17f-a05d-4a90-8b31-6be582725582.zst",
      "size": 363469,
      "hash": "sha256:888881477ce96954928a993c7df7d942a712b668a701dea01a0b5e76a46773f8",
      "unpackedSize": 922077,
@@ -1720,7 +1720,7 @@
     },
     "model": {
      "name": "model.enuk.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/ef729bdb-748a-4a9a-9587-7d4209abf966.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/ef729bdb-748a-4a9a-9587-7d4209abf966.zst",
      "size": 22275099,
      "hash": "sha256:ff694d02907bdb7036b291d24e32600ee3c415aca70ffde5346bd6e130ba110b",
      "unpackedSize": 31561787,
@@ -1735,7 +1735,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.enur.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260824134635--555adb17-2ef7-43b5-80d9-1bdc201ed7a0--17c08d66-7b17-49e3-bd0e-dac458c859e2.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260824134635--555adb17-2ef7-43b5-80d9-1bdc201ed7a0--17c08d66-7b17-49e3-bd0e-dac458c859e2.zst",
      "size": 1141449,
      "hash": "sha256:66fbfabe2fb3abf468bd70cd8223783c64e712664b8dd52e7c0bec3c442075cf",
      "unpackedSize": 3067772,
@@ -1743,7 +1743,7 @@
     },
     "vocab": {
      "name": "vocab.enur.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260824134633--f09873d5-8d48-4e5d-b306-95b8dfedcf3a--8b42135a-3acb-420b-bf03-77edf1eb21d5.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260824134633--f09873d5-8d48-4e5d-b306-95b8dfedcf3a--8b42135a-3acb-420b-bf03-77edf1eb21d5.zst",
      "size": 353598,
      "hash": "sha256:05d4fd47b2d1d17f44184651549906661a1f5c293fdd85f5e0f300aeae6de94e",
      "unpackedSize": 842549,
@@ -1751,7 +1751,7 @@
     },
     "model": {
      "name": "model.enur.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260824134631--69816602-799c-48a1-abf0-48e5d760f931--1ad199d7-41dd-4f6d-b51b-c8c87db47d9d.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260824134631--69816602-799c-48a1-abf0-48e5d760f931--1ad199d7-41dd-4f6d-b51b-c8c87db47d9d.zst",
      "size": 22014691,
      "hash": "sha256:fe094099d85e18794c75ee9573587c3f067c181bf4f786bf9755b63c59ce747e",
      "unpackedSize": 31561787,
@@ -1766,7 +1766,7 @@
    "files": {
     "vocab": {
      "name": "vocab.envi.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/068c956e-df98-4a92-afd3-c9558a5112c0.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/068c956e-df98-4a92-afd3-c9558a5112c0.zst",
      "size": 342504,
      "hash": "sha256:f92b1bc63a78b5d6df7393bcd82116300adfc281f6dfc2b404f60f343828300f",
      "unpackedSize": 785200,
@@ -1774,7 +1774,7 @@
     },
     "lex": {
      "name": "lex.50.50.envi.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/8c1496df-6214-415f-8fff-fc909b09f2d8.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/8c1496df-6214-415f-8fff-fc909b09f2d8.zst",
      "size": 1708810,
      "hash": "sha256:bbd8db580c380045eec351fd6a20ad0205853418fff56dbd2cc45c4c70bf4b95",
      "unpackedSize": 4597684,
@@ -1782,7 +1782,7 @@
     },
     "model": {
      "name": "model.envi.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/b2fdb03b-d12f-47ad-b433-6a226e79e06d.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/b2fdb03b-d12f-47ad-b433-6a226e79e06d.zst",
      "size": 24034236,
      "hash": "sha256:4a48edf88d1c31af324f610c5d58540e231c6eb724ba77be77b9772d8dd969cc",
      "unpackedSize": 31561787,
@@ -1797,7 +1797,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.enzh.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/900beaed-2dba-4a88-ad7c-852ec9e73f6a.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/900beaed-2dba-4a88-ad7c-852ec9e73f6a.zst",
      "size": 2499275,
      "hash": "sha256:c7e4b2ee202e6cf526d07f9c5a47b759ba32b0b42a5353d3db4ee1ff3bfb5217",
      "unpackedSize": 6506248,
@@ -1805,7 +1805,7 @@
     },
     "srcvocab": {
      "name": "srcvocab.enzh.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/83278466-fec4-4944-a99d-c2372fa9de88.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/83278466-fec4-4944-a99d-c2372fa9de88.zst",
      "size": 348078,
      "hash": "sha256:ec495ad8f0c80ba4eae5ac3b9a8e2ccb4a3a7becb1992efcfea5f4653ffdece1",
      "unpackedSize": 806952,
@@ -1813,7 +1813,7 @@
     },
     "trgvocab": {
      "name": "trgvocab.enzh.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/84236654-1b66-42fc-9ba2-74c37f27e5eb.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/84236654-1b66-42fc-9ba2-74c37f27e5eb.zst",
      "size": 354994,
      "hash": "sha256:25c6c984a7556cb6478b9f1748ff68d8fd433c0e7d472bfdbd4d64a2dffa21f1",
      "unpackedSize": 772004,
@@ -1821,7 +1821,7 @@
     },
     "model": {
      "name": "model.enzh.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/321191b6-2c42-4bca-84ec-b7b074b67bd6.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/321191b6-2c42-4bca-84ec-b7b074b67bd6.zst",
      "size": 32923790,
      "hash": "sha256:f0c96e546b0af7c1fe84647d450b1eba0b0591c167e1ead135b334e4b54f6e08",
      "unpackedSize": 43849787,
@@ -1836,7 +1836,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.esen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/64f16997-3cf3-4cc8-a069-b143760b1173.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/64f16997-3cf3-4cc8-a069-b143760b1173.zst",
      "size": 1880457,
      "hash": "sha256:5c3aae52d8fddeb2e09098171cdecf059ea453474633edcebc77375b04cbcaee",
      "unpackedSize": 4636248,
@@ -1844,7 +1844,7 @@
     },
     "vocab": {
      "name": "vocab.esen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/2239f64b-dfc4-41c1-9e06-d532dce7b246.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/2239f64b-dfc4-41c1-9e06-d532dce7b246.zst",
      "size": 348996,
      "hash": "sha256:76b9ef220b22cec379f097852ca6312cabf065d5ddfb05149d5af31aa050ec22",
      "unpackedSize": 816054,
@@ -1852,7 +1852,7 @@
     },
     "model": {
      "name": "model.esen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/fccccf6a-6d29-407d-82a5-0cf73b23d892.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/fccccf6a-6d29-407d-82a5-0cf73b23d892.zst",
      "size": 22849210,
      "hash": "sha256:7d1a512f3d3c420a0d87e52dccf6c83bf7eba7f4c54608824d3f86b757993a3e",
      "unpackedSize": 31561787,
@@ -1867,7 +1867,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.eten.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/cbce5b8e-9b64-4592-971c-1baf0f7d454c.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/cbce5b8e-9b64-4592-971c-1baf0f7d454c.zst",
      "size": 1683808,
      "hash": "sha256:109854ff9fb13acc068fbb5b0cadd9f11f2ebe092e3302a0dab80eacc28a9562",
      "unpackedSize": 4625968,
@@ -1875,7 +1875,7 @@
     },
     "vocab": {
      "name": "vocab.eten.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/d16aa408-557b-4dd5-afbd-14fef8c23732.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/d16aa408-557b-4dd5-afbd-14fef8c23732.zst",
      "size": 351938,
      "hash": "sha256:41ad1d1b1b37a99d379251d3194a06a33bb5160761156275c849c05c3c32770b",
      "unpackedSize": 817574,
@@ -1883,7 +1883,7 @@
     },
     "model": {
      "name": "model.eten.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/6d30da5f-b47f-45be-9ac6-aa77f7991442.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/6d30da5f-b47f-45be-9ac6-aa77f7991442.zst",
      "size": 22209211,
      "hash": "sha256:fff9da74420cee845d6f163f9516244b768ee50d92e39378343b9fee85646b76",
      "unpackedSize": 31561787,
@@ -1898,7 +1898,7 @@
    "files": {
     "vocab": {
      "name": "vocab.faen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/9bb40a66-b98e-438f-b485-e96501cb485c.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/9bb40a66-b98e-438f-b485-e96501cb485c.zst",
      "size": 351802,
      "hash": "sha256:0f8abe5391e52a1a0ae1184bad81e450db32580087f2e0e0f6f770b50197f8af",
      "unpackedSize": 843153,
@@ -1906,7 +1906,7 @@
     },
     "model": {
      "name": "model.faen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/a1a29db2-5a65-41e2-9435-5940f53baf95.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/a1a29db2-5a65-41e2-9435-5940f53baf95.zst",
      "size": 12962638,
      "hash": "sha256:1706534d8ffa2c40b9c65180dd18a162ecccc0542afbc6aab64deff04210afff",
      "unpackedSize": 17141051,
@@ -1914,7 +1914,7 @@
     },
     "lex": {
      "name": "lex.50.50.faen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/33d3faa4-20f8-4733-975b-1db925cd737d.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/33d3faa4-20f8-4733-975b-1db925cd737d.zst",
      "size": 1427008,
      "hash": "sha256:d166fc08650b5f322bb6b8a742820525cd0d6ec7f9804395bfa81e99e8cac45d",
      "unpackedSize": 3896420,
@@ -1929,7 +1929,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.fien.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/272b125f-2638-40e7-b69a-ed0eba5fd04d.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/272b125f-2638-40e7-b69a-ed0eba5fd04d.zst",
      "size": 1858085,
      "hash": "sha256:e942f0004bb2f4bc32a551097c6d26a3ce78fb5acaca76a899096dc47b5e4ad3",
      "unpackedSize": 5195132,
@@ -1937,7 +1937,7 @@
     },
     "model": {
      "name": "model.fien.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/6effeb07-6e36-486c-ac11-8cc162366001.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/6effeb07-6e36-486c-ac11-8cc162366001.zst",
      "size": 22410920,
      "hash": "sha256:2b80cd9797707ae096e7c167b827ed37b973aa41f1ac104351b5f4a2c454638d",
      "unpackedSize": 31561787,
@@ -1945,7 +1945,7 @@
     },
     "vocab": {
      "name": "vocab.fien.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/41aa5107-53e3-44b5-b701-8bd3ae65debd.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/41aa5107-53e3-44b5-b701-8bd3ae65debd.zst",
      "size": 352840,
      "hash": "sha256:18158b030337d5774e251174227999737fcafa5b277ed1b56bc35e2b2d984e3f",
      "unpackedSize": 818770,
@@ -1960,7 +1960,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.fren.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/7238348a-b118-40f8-9e17-327fb54b2dc8.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/7238348a-b118-40f8-9e17-327fb54b2dc8.zst",
      "size": 1959170,
      "hash": "sha256:97d54df5179b2c7909eb075367765829f6a17ac2304ba3dba28accff09fe26e2",
      "unpackedSize": 4824120,
@@ -1968,7 +1968,7 @@
     },
     "model": {
      "name": "model.fren.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/3a84a714-bfc7-4e52-81a1-b08d5d9421d2.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/3a84a714-bfc7-4e52-81a1-b08d5d9421d2.zst",
      "size": 22712124,
      "hash": "sha256:aba908645fa802706cf9ab0bcbf95a6b1ff1281e65402c9225893c923bd73f9a",
      "unpackedSize": 31561787,
@@ -1976,7 +1976,7 @@
     },
     "vocab": {
      "name": "vocab.fren.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/671f09a0-12a2-436e-94d8-2575a4594c2a.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/671f09a0-12a2-436e-94d8-2575a4594c2a.zst",
      "size": 348946,
      "hash": "sha256:61c982758a3e7dc880a8dbc11aaf0fb04a1e4f5d2d7a36ee11bc419323f2ca80",
      "unpackedSize": 814404,
@@ -1991,7 +1991,7 @@
    "files": {
     "vocab": {
      "name": "vocab.guen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/9530ff01-d1ae-45f4-bf8a-fce836c16514.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/9530ff01-d1ae-45f4-bf8a-fce836c16514.zst",
      "size": 363740,
      "hash": "sha256:cc3a608559facff08c704d0809782df7a6971b58f626c029ee5cb0c63eda3db2",
      "unpackedSize": 965143,
@@ -1999,7 +1999,7 @@
     },
     "lex": {
      "name": "lex.50.50.guen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/943151b1-6a9c-4fc3-b03b-f733078be8f3.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/943151b1-6a9c-4fc3-b03b-f733078be8f3.zst",
      "size": 1484004,
      "hash": "sha256:de59be8f4b6dddab064a6944bb75732ec9703edd2e6901432a67ce36788e65ea",
      "unpackedSize": 4197836,
@@ -2007,7 +2007,7 @@
     },
     "model": {
      "name": "model.guen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/1e587495-ee23-4214-b183-761b7bf732c1.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/1e587495-ee23-4214-b183-761b7bf732c1.zst",
      "size": 12765502,
      "hash": "sha256:a0f2407adafd36067dfe046e3d4dc6ce487ce899e9c2afedecddd3a03683758a",
      "unpackedSize": 17141051,
@@ -2022,7 +2022,7 @@
    "files": {
     "vocab": {
      "name": "vocab.heen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/d24e9e55-3797-4da5-83ad-c12588261c43.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/d24e9e55-3797-4da5-83ad-c12588261c43.zst",
      "size": 345626,
      "hash": "sha256:ac6008951d0a19504e3c2e7c13934d125879e855609d9cee0064bf36211de7eb",
      "unpackedSize": 845177,
@@ -2030,7 +2030,7 @@
     },
     "lex": {
      "name": "lex.50.50.heen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/982a2c37-ca81-4610-bdea-96eff0f21165.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/982a2c37-ca81-4610-bdea-96eff0f21165.zst",
      "size": 1611935,
      "hash": "sha256:4c598bb60f68a22313c246b714e89c8ede5eb7789078f66b985fa38444588f57",
      "unpackedSize": 4636028,
@@ -2038,7 +2038,7 @@
     },
     "model": {
      "name": "model.heen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/806b0184-868b-48ee-b58c-42d4ae9ba67d.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/806b0184-868b-48ee-b58c-42d4ae9ba67d.zst",
      "size": 12874532,
      "hash": "sha256:673f5c4954c452775c90f087ffbbe603ffe1daca8b13009a64331b59bea7111e",
      "unpackedSize": 17141051,
@@ -2053,7 +2053,7 @@
    "files": {
     "vocab": {
      "name": "vocab.hien.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/56bd41a2-bb65-4751-89ec-47c88c144034.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/56bd41a2-bb65-4751-89ec-47c88c144034.zst",
      "size": 361002,
      "hash": "sha256:11197b63e7063d17b01f2199c6c402a203b2a950551e72cde590774aa2f37dbf",
      "unpackedSize": 925436,
@@ -2061,7 +2061,7 @@
     },
     "lex": {
      "name": "lex.50.50.hien.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/c42c6e9f-bc79-404b-acf7-6a38b66fb436.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/c42c6e9f-bc79-404b-acf7-6a38b66fb436.zst",
      "size": 1716252,
      "hash": "sha256:631ad58faa9674014dc386afe60c4a9ab9cda9fc706f1a86d92bd31195898c12",
      "unpackedSize": 4605984,
@@ -2069,7 +2069,7 @@
     },
     "model": {
      "name": "model.hien.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/4d5cef3e-98c8-449b-817b-01c4352e1708.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/4d5cef3e-98c8-449b-817b-01c4352e1708.zst",
      "size": 12553326,
      "hash": "sha256:7a5d9ba3fb726e7b06c091598b7862c7c961108fc17a340bd88b897c031351c3",
      "unpackedSize": 17141051,
@@ -2084,7 +2084,7 @@
    "files": {
     "model": {
      "name": "model.hren.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/d986c5c6-6477-4062-bdc0-4b4a659b1757.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/d986c5c6-6477-4062-bdc0-4b4a659b1757.zst",
      "size": 22423975,
      "hash": "sha256:58463c12f2b96b42d8415438c378780f83109f5ff66380db825737f6349e2bfb",
      "unpackedSize": 31561787,
@@ -2092,7 +2092,7 @@
     },
     "lex": {
      "name": "lex.50.50.hren.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/b9f68ac3-d2f6-4ff2-92e9-ffe38b53e55c.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/b9f68ac3-d2f6-4ff2-92e9-ffe38b53e55c.zst",
      "size": 1852684,
      "hash": "sha256:06a3d99378cca3688149431ecc1371d927a201c28634db96161d626257220026",
      "unpackedSize": 5155408,
@@ -2100,7 +2100,7 @@
     },
     "vocab": {
      "name": "vocab.hren.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/c6e6b29b-e90c-4588-acc1-ab98e4f3452d.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/c6e6b29b-e90c-4588-acc1-ab98e4f3452d.zst",
      "size": 347424,
      "hash": "sha256:d1c9ba8eb54eb2c3801f7afca08916c8e49f1f8bce765723032932dffba97935",
      "unpackedSize": 817335,
@@ -2115,7 +2115,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.huen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260831143536--2e68233a-d62f-4b4d-a69b-2bfd4a08b6d1--3c7aa9a0-427f-4a39-8fe2-5d4f39bb407e.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260831143536--2e68233a-d62f-4b4d-a69b-2bfd4a08b6d1--3c7aa9a0-427f-4a39-8fe2-5d4f39bb407e.zst",
      "size": 1784387,
      "hash": "sha256:6178f498ed31b7f2924c23ab916a477dd4e351c9a8037399d8da0a4f4891f19e",
      "unpackedSize": 4847184,
@@ -2123,7 +2123,7 @@
     },
     "model": {
      "name": "model.huen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260831143534--da8870e1-3111-41b6-9f5b-869f3f2b9618--63ba64f5-d5be-489d-8b85-e5d04eff6b71.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260831143534--da8870e1-3111-41b6-9f5b-869f3f2b9618--63ba64f5-d5be-489d-8b85-e5d04eff6b71.zst",
      "size": 21915103,
      "hash": "sha256:9b6b7d5eeeee07c90894ff52d4d2b0fed8113770efead842145e67a697006a36",
      "unpackedSize": 31561787,
@@ -2131,7 +2131,7 @@
     },
     "vocab": {
      "name": "vocab.huen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260831143529--43311e0c-5f47-40b9-9489-63d5173a7f84--ff0449fc-231b-40a4-9761-a59bdbc48287.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260831143529--43311e0c-5f47-40b9-9489-63d5173a7f84--ff0449fc-231b-40a4-9761-a59bdbc48287.zst",
      "size": 356994,
      "hash": "sha256:d6700550fdceab06afab2933057989014beada5b98db553d614299e41115a36d",
      "unpackedSize": 832895,
@@ -2146,7 +2146,7 @@
    "files": {
     "vocab": {
      "name": "vocab.iden.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/f07e5bf9-0061-451f-b28e-35e12a5ddbde.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/f07e5bf9-0061-451f-b28e-35e12a5ddbde.zst",
      "size": 320841,
      "hash": "sha256:2d4efe0a4791974e9377de5d63e9f5ac5f35c559cc8600481ec0dc9555b4cfd6",
      "unpackedSize": 772941,
@@ -2154,7 +2154,7 @@
     },
     "lex": {
      "name": "lex.50.50.iden.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/368f948b-0144-48a6-a0e5-996d2ec6ded1.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/368f948b-0144-48a6-a0e5-996d2ec6ded1.zst",
      "size": 1348373,
      "hash": "sha256:6df9cd1e2d5708666002c6b310e853a769772741e516b2b47839ea0dced6ae03",
      "unpackedSize": 4050348,
@@ -2162,7 +2162,7 @@
     },
     "model": {
      "name": "model.iden.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/a3f88fe4-3c98-4f73-bc79-91840786da56.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/a3f88fe4-3c98-4f73-bc79-91840786da56.zst",
      "size": 12864875,
      "hash": "sha256:d194f9019a65a121ff31d8ace97162a453afa646f233b54700564af9635edafc",
      "unpackedSize": 17141051,
@@ -2177,7 +2177,7 @@
    "files": {
     "model": {
      "name": "model.iten.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/24527d9a-7ab8-40e3-a240-f894e0244371.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/24527d9a-7ab8-40e3-a240-f894e0244371.zst",
      "size": 22858815,
      "hash": "sha256:5d3d5a8c463cd9f3a35d99d72165281f66c4637d5297c15418fe1e7cda49856a",
      "unpackedSize": 31561787,
@@ -2185,7 +2185,7 @@
     },
     "vocab": {
      "name": "vocab.iten.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/352a4445-9c4b-43df-a292-c76cb040f428.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/352a4445-9c4b-43df-a292-c76cb040f428.zst",
      "size": 346942,
      "hash": "sha256:ad75fd13305e6dc6ec6cc95e43fbb3cb2fe8b7ea60332f195785541325555db8",
      "unpackedSize": 812724,
@@ -2193,7 +2193,7 @@
     },
     "lex": {
      "name": "lex.50.50.iten.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/6a146710-1ffc-415e-995e-18588e56f40d.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/6a146710-1ffc-415e-995e-18588e56f40d.zst",
      "size": 1878098,
      "hash": "sha256:b5855a724527cb0a41dbe0b83de9682a389dab2300904ab84c2a12f4e9056c2e",
      "unpackedSize": 4713616,
@@ -2208,7 +2208,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.knen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/bc07668b-3d77-401c-a2b2-589947bb0ffd.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/bc07668b-3d77-401c-a2b2-589947bb0ffd.zst",
      "size": 1525360,
      "hash": "sha256:0c09047e71d1067fc1ae9f1466d8612837fd3d5a6c9413e3487b4be1a71e2cd6",
      "unpackedSize": 4655776,
@@ -2216,7 +2216,7 @@
     },
     "vocab": {
      "name": "vocab.knen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/27b42037-2558-4720-8fa0-34f243b2e606.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/27b42037-2558-4720-8fa0-34f243b2e606.zst",
      "size": 372652,
      "hash": "sha256:3de7f62da9cb9566a6a29082da8c06ad30d29c546f32d7247b69b7b2596a67e4",
      "unpackedSize": 1065636,
@@ -2224,7 +2224,7 @@
     },
     "model": {
      "name": "model.knen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/958f7dd0-f453-4d3a-a45b-1c931f9a63da.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/958f7dd0-f453-4d3a-a45b-1c931f9a63da.zst",
      "size": 12964143,
      "hash": "sha256:bc0e05f2022fbc3d8bde97bc3e21eaa5d3bff0e3813b4249e34698d9707a2e00",
      "unpackedSize": 17141051,
@@ -2239,7 +2239,7 @@
    "files": {
     "vocab": {
      "name": "vocab.lten.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/32a927ee-caaa-4bcf-a074-541af9d38622.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/32a927ee-caaa-4bcf-a074-541af9d38622.zst",
      "size": 341090,
      "hash": "sha256:133507a5c1d35a280580430598653a7901b62679230c176e29e968ea57640d3f",
      "unpackedSize": 807623,
@@ -2247,7 +2247,7 @@
     },
     "lex": {
      "name": "lex.50.50.lten.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/fce2b215-adc9-4dd1-a2a0-1a5484bffee3.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/fce2b215-adc9-4dd1-a2a0-1a5484bffee3.zst",
      "size": 1669645,
      "hash": "sha256:8eb0012dfda9fc69170be85c3c5c99ffc742b1b4f39e2c05c693244d3f1adeb5",
      "unpackedSize": 4724124,
@@ -2255,7 +2255,7 @@
     },
     "model": {
      "name": "model.lten.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/26a8d82e-8711-4cf2-a597-ee9be83bb00c.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/26a8d82e-8711-4cf2-a597-ee9be83bb00c.zst",
      "size": 12344957,
      "hash": "sha256:46b8bd76f10c46e1ffc4ec294a270b44899d49f111018a7110061de550026250",
      "unpackedSize": 17141051,
@@ -2270,7 +2270,7 @@
    "files": {
     "model": {
      "name": "model.lven.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/2c29b798-844c-4fe0-b789-ce082f57066a.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/2c29b798-844c-4fe0-b789-ce082f57066a.zst",
      "size": 12482619,
      "hash": "sha256:0f22b0bdfde1d48da68379ca5e949ff2808005e9e1be515bbfe84944c142ecd6",
      "unpackedSize": 17141051,
@@ -2278,7 +2278,7 @@
     },
     "vocab": {
      "name": "vocab.lven.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/d083a321-1e07-4e85-8c1b-096274dca109.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/d083a321-1e07-4e85-8c1b-096274dca109.zst",
      "size": 343290,
      "hash": "sha256:4adff5ab4f94a0425fad8dae73689cb077fcc6e21330034a1f6fbe7ab1abf235",
      "unpackedSize": 815278,
@@ -2286,7 +2286,7 @@
     },
     "lex": {
      "name": "lex.50.50.lven.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/e63aaa92-f7f0-4957-90b4-c208b351a640.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/e63aaa92-f7f0-4957-90b4-c208b351a640.zst",
      "size": 1569767,
      "hash": "sha256:155a24e8ffb4b0bf17616bfc7f14f52e929d3141abe5c32f8779da5ae4b1ccd6",
      "unpackedSize": 4214476,
@@ -2301,7 +2301,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.mlen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/4206161f-035f-49a4-9779-03c98815199c.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/4206161f-035f-49a4-9779-03c98815199c.zst",
      "size": 1613229,
      "hash": "sha256:11074a8d06430332055c022c4e2856b068df58c1884623ea6000a7b48ce0d836",
      "unpackedSize": 5017972,
@@ -2309,7 +2309,7 @@
     },
     "model": {
      "name": "model.mlen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/0389a3ec-850e-441d-8717-270b154fe876.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/0389a3ec-850e-441d-8717-270b154fe876.zst",
      "size": 12614713,
      "hash": "sha256:b4fac0211c90c753adcad7ce63b6fe4fc009e8db12498c09d411b8d34b2345fa",
      "unpackedSize": 17141051,
@@ -2317,7 +2317,7 @@
     },
     "vocab": {
      "name": "vocab.mlen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/a9e4c01c-203e-42e6-8006-08be56602354.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/a9e4c01c-203e-42e6-8006-08be56602354.zst",
      "size": 373671,
      "hash": "sha256:1477407d425d51569541cc327e8b65075fa473e5812938ff2bc1ef972bf60421",
      "unpackedSize": 1109047,
@@ -2332,7 +2332,7 @@
    "files": {
     "model": {
      "name": "model.mren.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260824134714--864f133d-ac1e-429a-8f70-a8488e937dbf--1619f861-d1e1-4038-82b2-8ff9fafb7adf.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260824134714--864f133d-ac1e-429a-8f70-a8488e937dbf--1619f861-d1e1-4038-82b2-8ff9fafb7adf.zst",
      "size": 21419446,
      "hash": "sha256:c181cfc4e25a3b7d9095fdd1fecc684a0f2e2a3aeb8f0a70f355acaf830246f7",
      "unpackedSize": 31561787,
@@ -2340,7 +2340,7 @@
     },
     "lex": {
      "name": "lex.50.50.mren.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260824134716--2aa3976a-b0bc-4281-b5f5-b410ca169169--a177332c-0053-4df3-aad5-7924f858b382.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260824134716--2aa3976a-b0bc-4281-b5f5-b410ca169169--a177332c-0053-4df3-aad5-7924f858b382.zst",
      "size": 1702820,
      "hash": "sha256:47811853a78928858e97c38430c39ee417a1a12d7800fff11e39c5754ae7b3bd",
      "unpackedSize": 4534544,
@@ -2348,7 +2348,7 @@
     },
     "vocab": {
      "name": "vocab.mren.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260824134709--b6707560-abaf-4840-83de-788e4fc98bde--5f698a92-06cd-4721-b7b2-ba0a6604993f.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260824134709--b6707560-abaf-4840-83de-788e4fc98bde--5f698a92-06cd-4721-b7b2-ba0a6604993f.zst",
      "size": 365634,
      "hash": "sha256:94e5d399e82b728216d03818e31decd0571e93a8885eefcfd42cf34bd21cd0c8",
      "unpackedSize": 1009482,
@@ -2363,7 +2363,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.nben.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/54172369-5879-4cf1-b6c0-7e793790380f.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/54172369-5879-4cf1-b6c0-7e793790380f.zst",
      "size": 1724476,
      "hash": "sha256:086620aa9803fe4579e0ddfcb40e4ebf8c01c8ca95d66c1169bca81a6b1b6bb6",
      "unpackedSize": 4517876,
@@ -2371,7 +2371,7 @@
     },
     "model": {
      "name": "model.nben.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/497be2cd-07a0-4e08-ab8a-3414ae498339.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/497be2cd-07a0-4e08-ab8a-3414ae498339.zst",
      "size": 13090198,
      "hash": "sha256:6734335d0611856d5db5fd8bb9d08db3172474e50748c6a218b323c11460acd7",
      "unpackedSize": 17141051,
@@ -2379,7 +2379,7 @@
     },
     "vocab": {
      "name": "vocab.nben.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/14c53ebe-09be-40c9-ae87-b43ac3ecd1a9.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/14c53ebe-09be-40c9-ae87-b43ac3ecd1a9.zst",
      "size": 349287,
      "hash": "sha256:a29cf0f36cb88319c081c4392e1079d2c240cc472499499428723ddc3c4a9262",
      "unpackedSize": 802367,
@@ -2394,7 +2394,7 @@
    "files": {
     "model": {
      "name": "model.nlen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/930af1f1-d3de-4e83-852c-81ffe530b8f1.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/930af1f1-d3de-4e83-852c-81ffe530b8f1.zst",
      "size": 22001741,
      "hash": "sha256:4337cb340c250f93360af3449e32cbfe059d9ba655ac1f2226d16180b93e8bac",
      "unpackedSize": 31561787,
@@ -2402,7 +2402,7 @@
     },
     "lex": {
      "name": "lex.50.50.nlen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/a74e89d6-f632-4f28-8218-450968b2e35c.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/a74e89d6-f632-4f28-8218-450968b2e35c.zst",
      "size": 1974176,
      "hash": "sha256:1d739818fbc6bc2afeea12ecd382bfd22c5ec9847e26910080ef759ef5e047ce",
      "unpackedSize": 4862412,
@@ -2410,7 +2410,7 @@
     },
     "vocab": {
      "name": "vocab.nlen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/42020f06-3938-4cc4-952d-94acc032e5f0.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/42020f06-3938-4cc4-952d-94acc032e5f0.zst",
      "size": 349477,
      "hash": "sha256:4e9d279e681372a4dd9b81a737a5a06692d08ed1ecad3b58067e0576e838e5cc",
      "unpackedSize": 807708,
@@ -2425,7 +2425,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.plen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/bf697ced-51fc-43c9-8600-51d7e2109505.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/bf697ced-51fc-43c9-8600-51d7e2109505.zst",
      "size": 1809189,
      "hash": "sha256:9ba237b1684337cd937e20205d2947fec2db65c08fa17b555e52236e87a41b09",
      "unpackedSize": 4964208,
@@ -2433,7 +2433,7 @@
     },
     "vocab": {
      "name": "vocab.plen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/a28acc03-8d4b-468e-a781-67f395ce66c6.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/a28acc03-8d4b-468e-a781-67f395ce66c6.zst",
      "size": 351738,
      "hash": "sha256:7926a0be1849310fe58241d9b9539fe65f796dffcc7a8c52daa4a78234ebb2c0",
      "unpackedSize": 821612,
@@ -2441,7 +2441,7 @@
     },
     "model": {
      "name": "model.plen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/5e139d66-ff65-435b-8b43-3602b0b492cf.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/5e139d66-ff65-435b-8b43-3602b0b492cf.zst",
      "size": 21997629,
      "hash": "sha256:bac2aaa11d0dd40aae999929702b3e97dd4c6e8780920a55edb58b40705593e5",
      "unpackedSize": 31561787,
@@ -2456,7 +2456,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.pten.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/35d7b065-8aca-4f7e-82dd-9b2cc287a7f6.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/35d7b065-8aca-4f7e-82dd-9b2cc287a7f6.zst",
      "size": 1850036,
      "hash": "sha256:30d224e25a2e1bdc3aa31af7398f4e317d96d71d463efe3284d4aef230f951c7",
      "unpackedSize": 4634492,
@@ -2464,7 +2464,7 @@
     },
     "model": {
      "name": "model.pten.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/193c17c2-1c17-4fd3-b810-7de7d376a4ea.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/193c17c2-1c17-4fd3-b810-7de7d376a4ea.zst",
      "size": 22030075,
      "hash": "sha256:f2543035eb4e0cf7814d373e7ae69a10d6b48bdcb47121b372ae7b796bbdf9e6",
      "unpackedSize": 31561787,
@@ -2472,7 +2472,7 @@
     },
     "vocab": {
      "name": "vocab.pten.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/ae51a6b3-800f-4198-8b27-c805216f1979.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/ae51a6b3-800f-4198-8b27-c805216f1979.zst",
      "size": 348792,
      "hash": "sha256:5b2ef32ade5c06aa3503186dc8c73e0ff21374e097a071f04d73f8bb1ab0e052",
      "unpackedSize": 816726,
@@ -2487,7 +2487,7 @@
    "files": {
     "vocab": {
      "name": "vocab.roen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/45addfe7-9c60-4124-abb9-f493c412b09c.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/45addfe7-9c60-4124-abb9-f493c412b09c.zst",
      "size": 336276,
      "hash": "sha256:73c670866bbc24a46d1afe3f27514d4699e6714741659a642b22a498f0df1734",
      "unpackedSize": 800832,
@@ -2495,7 +2495,7 @@
     },
     "lex": {
      "name": "lex.50.50.roen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/60cfe659-d12a-42b4-9749-d2b0493e1239.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/60cfe659-d12a-42b4-9749-d2b0493e1239.zst",
      "size": 1559590,
      "hash": "sha256:650cbc194a71ea4bc5e7f90980802d226cf17137f8aa6d22249221a4c29550f2",
      "unpackedSize": 4691708,
@@ -2503,7 +2503,7 @@
     },
     "model": {
      "name": "model.roen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/81d8e67d-e982-47c3-bf18-678070003fb6.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/81d8e67d-e982-47c3-bf18-678070003fb6.zst",
      "size": 12526822,
      "hash": "sha256:65b9ab7471535d8a542e8bd059fa442caa3a2fba548026dd7bc06a989cb9b34a",
      "unpackedSize": 17141051,
@@ -2518,7 +2518,7 @@
    "files": {
     "vocab": {
      "name": "vocab.ruen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260901210122--ae25ce40-fafe-4007-b46e-a6102be02380--869477ea-0384-4cda-be95-823dfc66f128.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260901210122--ae25ce40-fafe-4007-b46e-a6102be02380--869477ea-0384-4cda-be95-823dfc66f128.zst",
      "size": 366313,
      "hash": "sha256:db7d5931908ba7597ec12fcbab9109c5e254c582b1fe515e7d76ab2cd36388c6",
      "unpackedSize": 952371,
@@ -2526,7 +2526,7 @@
     },
     "lex": {
      "name": "lex.50.50.ruen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260901210123--a88cb304-587e-4b4f-8ae2-14c56187aa8d--7ca1a627-9daa-4458-b7a1-d06b83fd952b.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260901210123--a88cb304-587e-4b4f-8ae2-14c56187aa8d--7ca1a627-9daa-4458-b7a1-d06b83fd952b.zst",
      "size": 1553356,
      "hash": "sha256:e22557093855eb6e81170ffd91512fa49eac4bd17ffb1159eedc4339c6638aca",
      "unpackedSize": 4397908,
@@ -2534,7 +2534,7 @@
     },
     "model": {
      "name": "model.ruen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260901210120--f62bc4c8-4ab7-4393-ba90-c6424e407eed--df7c8cfe-6ab9-457c-940a-d4436ed73b9f.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260901210120--f62bc4c8-4ab7-4393-ba90-c6424e407eed--df7c8cfe-6ab9-457c-940a-d4436ed73b9f.zst",
      "size": 22222762,
      "hash": "sha256:7ea801682242498cb1ab3fcd7c17ed78d27849608cb9277781d27fe963b0c8bc",
      "unpackedSize": 31561787,
@@ -2549,7 +2549,7 @@
    "files": {
     "vocab": {
      "name": "vocab.sken.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/238df453-7af9-427f-88a4-3fe5bec03748.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/238df453-7af9-427f-88a4-3fe5bec03748.zst",
      "size": 341427,
      "hash": "sha256:73812cd813bd2e503a1cd5811c06e1f1f9284b873586ce2cf5ccc7f694340530",
      "unpackedSize": 808082,
@@ -2557,7 +2557,7 @@
     },
     "lex": {
      "name": "lex.50.50.sken.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/43a87259-7bc8-4c67-84d2-1a4e3732cd49.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/43a87259-7bc8-4c67-84d2-1a4e3732cd49.zst",
      "size": 1699601,
      "hash": "sha256:235a55203e3a84e0f39a5b0e8606857f2944f8aff0ad20d41af46ce4b3b8e33b",
      "unpackedSize": 4913324,
@@ -2565,7 +2565,7 @@
     },
     "model": {
      "name": "model.sken.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/72fddf49-57e8-493b-9de4-6bfe3d05590b.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/72fddf49-57e8-493b-9de4-6bfe3d05590b.zst",
      "size": 12641384,
      "hash": "sha256:3ff0a7572b1b2c319b8de7825c263e502dbe9fadb44e5dc3d029774a1e20de72",
      "unpackedSize": 17141051,
@@ -2580,7 +2580,7 @@
    "files": {
     "vocab": {
      "name": "vocab.slen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/b7741d7d-f9c8-440b-b38c-748ad81549ce.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/b7741d7d-f9c8-440b-b38c-748ad81549ce.zst",
      "size": 336950,
      "hash": "sha256:2e265dd39128d39044459f2942067527f32d696c082e2e6d0ad4c9ccd64f911b",
      "unpackedSize": 803078,
@@ -2588,7 +2588,7 @@
     },
     "lex": {
      "name": "lex.50.50.slen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/63d726cb-53f3-4ffc-b84e-29f4a931f671.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/63d726cb-53f3-4ffc-b84e-29f4a931f671.zst",
      "size": 1545228,
      "hash": "sha256:73d8b5d54ca7fca81bbe1624a1566e79b2b7a768788a7ec77c0cc17cedee77d7",
      "unpackedSize": 4320484,
@@ -2596,7 +2596,7 @@
     },
     "model": {
      "name": "model.slen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/136f4425-db72-46c4-9604-9158d1f9af0d.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/136f4425-db72-46c4-9604-9158d1f9af0d.zst",
      "size": 23428321,
      "hash": "sha256:e6799be2554f24b67c5fafce2ca105ee52dd76c1c83f75113f580d01c1b03378",
      "unpackedSize": 31561787,
@@ -2611,7 +2611,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.sren.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/3b8f6978-a46c-4cf7-a81b-20f6823c8bc0.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/3b8f6978-a46c-4cf7-a81b-20f6823c8bc0.zst",
      "size": 1852684,
      "hash": "sha256:06a3d99378cca3688149431ecc1371d927a201c28634db96161d626257220026",
      "unpackedSize": 5155408,
@@ -2619,7 +2619,7 @@
     },
     "model": {
      "name": "model.sren.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/927effa8-f9d2-438d-a24c-35b53ea8d5a4.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/927effa8-f9d2-438d-a24c-35b53ea8d5a4.zst",
      "size": 22423975,
      "hash": "sha256:58463c12f2b96b42d8415438c378780f83109f5ff66380db825737f6349e2bfb",
      "unpackedSize": 31561787,
@@ -2627,7 +2627,7 @@
     },
     "vocab": {
      "name": "vocab.sren.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/e927340c-b45a-4417-9c8a-e8cc64179aee.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/e927340c-b45a-4417-9c8a-e8cc64179aee.zst",
      "size": 347424,
      "hash": "sha256:d1c9ba8eb54eb2c3801f7afca08916c8e49f1f8bce765723032932dffba97935",
      "unpackedSize": 817335,
@@ -2642,7 +2642,7 @@
    "files": {
     "vocab": {
      "name": "vocab.sven.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/703e4a10-1fa6-427b-b167-30a9ca897b2e.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/703e4a10-1fa6-427b-b167-30a9ca897b2e.zst",
      "size": 337469,
      "hash": "sha256:1ba884da79738377c300bd84d7c7b06ce9c7ade7eb1447a4fb22f9e3b2fb8510",
      "unpackedSize": 793049,
@@ -2650,7 +2650,7 @@
     },
     "model": {
      "name": "model.sven.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/ddf23afb-4563-40ee-82b8-ae3b393c5540.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/ddf23afb-4563-40ee-82b8-ae3b393c5540.zst",
      "size": 12667710,
      "hash": "sha256:729fe5d1804d099655244ccb36c4c141f85ab5915bfc565f65ac9ba9cf577eb1",
      "unpackedSize": 17141051,
@@ -2658,7 +2658,7 @@
     },
     "lex": {
      "name": "lex.50.50.sven.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/d88dadc1-efb7-4523-9c3b-6007a4a1bca7.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/d88dadc1-efb7-4523-9c3b-6007a4a1bca7.zst",
      "size": 1602459,
      "hash": "sha256:1642fe7f66f47337ad7d9915022be622f761e73a1c4eadc55c1a2c8633ab99da",
      "unpackedSize": 4645680,
@@ -2673,7 +2673,7 @@
    "files": {
     "model": {
      "name": "model.taen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260715140643--9e3dc4f4-454b-4943-a311-943182289526--0a8d67c9-ac53-494d-af9a-8262866b8a96.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260715140643--9e3dc4f4-454b-4943-a311-943182289526--0a8d67c9-ac53-494d-af9a-8262866b8a96.zst",
      "size": 23151000,
      "hash": "sha256:4cf6935d0e2389f620339832e19f52ee09d5c8abd00ec90f20b6228809b35aa1",
      "unpackedSize": 31561787,
@@ -2681,7 +2681,7 @@
     },
     "vocab": {
      "name": "vocab.taen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260715140639--d488b9e1-165b-41ff-bf5d-90f34b77a6c5--851ed786-73b8-49be-88ab-80774e392956.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260715140639--d488b9e1-165b-41ff-bf5d-90f34b77a6c5--851ed786-73b8-49be-88ab-80774e392956.zst",
      "size": 373002,
      "hash": "sha256:f84c1b8e554cb5f20f43d489a08f3e52ab127ea25f872603944d32d77941e4bc",
      "unpackedSize": 1104678,
@@ -2689,7 +2689,7 @@
     },
     "lex": {
      "name": "lex.50.50.taen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260715140645--409163ce-ea58-460d-912a-ea8411fd3b7a--53b3d647-1234-4b25-8131-4f1a059c7b88.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260715140645--409163ce-ea58-460d-912a-ea8411fd3b7a--53b3d647-1234-4b25-8131-4f1a059c7b88.zst",
      "size": 1725316,
      "hash": "sha256:e6625b02a9447a6edab565bb9905ac3fe844273fcd6dd9f51b54bfad2c33ad80",
      "unpackedSize": 4940884,
@@ -2704,7 +2704,7 @@
    "files": {
     "vocab": {
      "name": "vocab.teen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/e90880fb-e971-4735-a2cc-34d0d3374d3f.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/e90880fb-e971-4735-a2cc-34d0d3374d3f.zst",
      "size": 370694,
      "hash": "sha256:50975a013fb16c2c9c027b18f894066da6a4a5df5d81b6ee78074d4b4b3fb004",
      "unpackedSize": 1056197,
@@ -2712,7 +2712,7 @@
     },
     "lex": {
      "name": "lex.50.50.teen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/b2da035e-d401-4d4e-a142-0a3b71634404.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/b2da035e-d401-4d4e-a142-0a3b71634404.zst",
      "size": 1577578,
      "hash": "sha256:1dfb9c2bbb45bc6847b1dadb639e586fcdfe8136f6ec3e7feefd6feafa24b6b2",
      "unpackedSize": 4815756,
@@ -2720,7 +2720,7 @@
     },
     "model": {
      "name": "model.teen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/e73820eb-61d8-4cf6-9322-40754365e584.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/e73820eb-61d8-4cf6-9322-40754365e584.zst",
      "size": 13103685,
      "hash": "sha256:87fa473b00978edcd2c55a1a88593897343d31073d68b7b98553bab68904ad9a",
      "unpackedSize": 17141051,
@@ -2735,7 +2735,7 @@
    "files": {
     "vocab": {
      "name": "vocab.then.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/dc20c451-7d9f-451d-8164-c0b5fd2ef42f.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/dc20c451-7d9f-451d-8164-c0b5fd2ef42f.zst",
      "size": 372594,
      "hash": "sha256:d4ed7d2c170c75e9e08bc9e012b80d889018fb1d79f9945edb73907de58c5bc5",
      "unpackedSize": 995429,
@@ -2743,7 +2743,7 @@
     },
     "lex": {
      "name": "lex.50.50.then.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/505ecdab-e15c-4c3a-8bb3-d8e81520e0e1.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/505ecdab-e15c-4c3a-8bb3-d8e81520e0e1.zst",
      "size": 1646914,
      "hash": "sha256:5dd4e3082a661fe63f4f279f091be69a6ca21d5496849dbc9f270cab51dd14e4",
      "unpackedSize": 4487056,
@@ -2751,7 +2751,7 @@
     },
     "model": {
      "name": "model.then.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/21bd4fc2-ddd2-406c-a6fe-ae65381baff8.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/21bd4fc2-ddd2-406c-a6fe-ae65381baff8.zst",
      "size": 22425194,
      "hash": "sha256:27c4f9cc9d2ade0cfaaf3734c667342033a6687b7831051bd8eda48e3ba272c7",
      "unpackedSize": 31561787,
@@ -2766,7 +2766,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.tlen.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203333--35e22fca-af65-424c-a439-ee0c230df382--df8b6ac0-0621-457b-ab08-752254d0180f.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203333--35e22fca-af65-424c-a439-ee0c230df382--df8b6ac0-0621-457b-ab08-752254d0180f.zst",
      "size": 1856732,
      "hash": "sha256:9af820d35a96676487162fe7d6a364a85403e11b5e008f4dc0d066eddee23774",
      "unpackedSize": 4952652,
@@ -2774,7 +2774,7 @@
     },
     "vocab": {
      "name": "vocab.tlen.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203331--357528da-dd89-425c-986b-affb5ead52b7--6a213290-eb1e-4361-ae67-39904063a973.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203331--357528da-dd89-425c-986b-affb5ead52b7--6a213290-eb1e-4361-ae67-39904063a973.zst",
      "size": 348109,
      "hash": "sha256:41810b4ccd330eb78fbda64a694d5f483313b735e82212c3db43c8b57ff77949",
      "unpackedSize": 814564,
@@ -2782,7 +2782,7 @@
     },
     "model": {
      "name": "model.tlen.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20261006203338--47bfc959-c63b-4555-bd22-ad390a8834a5--8d1dd565-ee6f-4bf9-813e-fbfd56b82a0d.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20261006203338--47bfc959-c63b-4555-bd22-ad390a8834a5--8d1dd565-ee6f-4bf9-813e-fbfd56b82a0d.zst",
      "size": 22606980,
      "hash": "sha256:ffabd0dd0761f75e67cd20dbb43339d656ee35336bfb945594b122ab204369b2",
      "unpackedSize": 31561787,
@@ -2797,7 +2797,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.tren.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/f3f6dfe9-476d-4d7b-a66e-37180d0164c1.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/f3f6dfe9-476d-4d7b-a66e-37180d0164c1.zst",
      "size": 1817316,
      "hash": "sha256:e86a893872b19a02286b260b189c1c98c602b09eea2e05e8eb0af8d389bb7844",
      "unpackedSize": 4662492,
@@ -2805,7 +2805,7 @@
     },
     "model": {
      "name": "model.tren.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/89d75d11-df6a-4974-ae4a-0e3fb549ff80.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/89d75d11-df6a-4974-ae4a-0e3fb549ff80.zst",
      "size": 11959737,
      "hash": "sha256:7797f95b4b44a62de8ff4233530e7b752e62d90aa17622a63631e7e706891be1",
      "unpackedSize": 17140836,
@@ -2813,7 +2813,7 @@
     },
     "vocab": {
      "name": "vocab.tren.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/7179995b-36d8-4a3d-bf3c-4cf8afb554cc.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/7179995b-36d8-4a3d-bf3c-4cf8afb554cc.zst",
      "size": 349554,
      "hash": "sha256:e3b7133eb69572fc04634c0d0ec5926657fa5eb36d31d715781fe3413abed368",
      "unpackedSize": 811353,
@@ -2828,7 +2828,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.uken.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/f2f178de-95be-447e-8c1c-18a8c52b7972.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/f2f178de-95be-447e-8c1c-18a8c52b7972.zst",
      "size": 1326961,
      "hash": "sha256:3e4c7f4c847aba15f6bf190eea994a02faabef63ff5bc46a860045d6bfebaa30",
      "unpackedSize": 3914120,
@@ -2836,7 +2836,7 @@
     },
     "model": {
      "name": "model.uken.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/9d2ac72f-05c7-4054-b960-ee1835831e6c.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/9d2ac72f-05c7-4054-b960-ee1835831e6c.zst",
      "size": 12465964,
      "hash": "sha256:e396481ae9e04d359a46772ec222a164738dc2f5eac7cdb7df380940a2194df4",
      "unpackedSize": 17141051,
@@ -2844,7 +2844,7 @@
     },
     "vocab": {
      "name": "vocab.uken.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/38730585-56ad-4a6a-a1a0-f3bc638ab0a6.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/38730585-56ad-4a6a-a1a0-f3bc638ab0a6.zst",
      "size": 344405,
      "hash": "sha256:4e901bd72e6b8ea9cb4d772bf599bb961cbb950458bd8db915f9a367c58db85b",
      "unpackedSize": 886410,
@@ -2859,7 +2859,7 @@
    "files": {
     "model": {
      "name": "model.uren.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260831143701--718ce6fb-d513-430f-9abe-414c105cee41--292bd439-c3e8-49f7-baf9-bfd73d271815.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260831143701--718ce6fb-d513-430f-9abe-414c105cee41--292bd439-c3e8-49f7-baf9-bfd73d271815.zst",
      "size": 22297469,
      "hash": "sha256:13bc7d0fcb6b46984fb0351d77a7d45ca26ce742963fb92b95ec86ea7cb52d91",
      "unpackedSize": 31561787,
@@ -2867,7 +2867,7 @@
     },
     "lex": {
      "name": "lex.50.50.uren.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260831143657--dd78a025-83f9-4d9e-8b00-db994219c0c9--740d8a23-f91f-4242-8c8c-f56100df57ba.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260831143657--dd78a025-83f9-4d9e-8b00-db994219c0c9--740d8a23-f91f-4242-8c8c-f56100df57ba.zst",
      "size": 1391007,
      "hash": "sha256:8a67ab5d903a3d9f50b2aa0f6ac3d40ee43f1b2f31fcc2e2def2d1ab322edf35",
      "unpackedSize": 3518528,
@@ -2875,7 +2875,7 @@
     },
     "vocab": {
      "name": "vocab.uren.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/20260831143703--ae102fef-8831-4744-95cc-fd09c1ffc640--347e4964-bd3c-4034-96ba-13f1f8cee835.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/20260831143703--ae102fef-8831-4744-95cc-fd09c1ffc640--347e4964-bd3c-4034-96ba-13f1f8cee835.zst",
      "size": 353623,
      "hash": "sha256:2703e79397e2fad4ee1d0f6bb0c61581d9484a2d898a4bcd8c90b476891eb2bb",
      "unpackedSize": 843115,
@@ -2890,7 +2890,7 @@
    "files": {
     "lex": {
      "name": "lex.50.50.vien.s2t.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/21949f07-8131-4ccb-8b47-3c8ad47371cf.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/21949f07-8131-4ccb-8b47-3c8ad47371cf.zst",
      "size": 1420635,
      "hash": "sha256:58e1e76d4c74e19ada9e24a571104090b09df3cc785cfabbbb20f878bfe4bd56",
      "unpackedSize": 3910184,
@@ -2898,7 +2898,7 @@
     },
     "model": {
      "name": "model.vien.intgemm.alphas.bin",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/39fe7f77-a90a-4954-b9d3-801e9a7e2049.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/39fe7f77-a90a-4954-b9d3-801e9a7e2049.zst",
      "size": 12760071,
      "hash": "sha256:eb86a2f722748313dc709baf74f8fdbcf75c1cd772d2d463d0f63d370addd495",
      "unpackedSize": 17141051,
@@ -2906,7 +2906,7 @@
     },
     "vocab": {
      "name": "vocab.vien.spm",
-     "url": "https://github.com/Circuit-Biscuit/renegade-packs/releases/download/translate-models-20261204/58727ad3-0e4c-4eec-ad0e-26a0f6e3c6f0.zst",
+     "url": "https://github.com/flamacore/renegade-packs/releases/download/translate-models-20261204/58727ad3-0e4c-4eec-ad0e-26a0f6e3c6f0.zst",
      "size": 318635,
      "hash": "sha256:5d23256e5834fa7dbab6ad4c6a33f7482a4c3431b08e4ba10c3d9b79368cd9cb",
      "unpackedSize": 757250,

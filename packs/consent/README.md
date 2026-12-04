@@ -1,6 +1,6 @@
 # consent pack (seed copy)
 
-Cookie Monster's rules and tables (docs/specs/shield.md, "Cookie Monster"; ARCHITECTURE §11). The seed copy built into the app. The pack itself, and its new versions, are in the packs repository (`Circuit-Biscuit/renegade-packs`, docs/specs/updater.md, Packs): change both.
+Cookie Monster's rules and tables (docs/specs/shield.md, "Cookie Monster"; ARCHITECTURE §11). The seed copy built into the app. The pack itself, and its new versions, are in the packs repository (`flamacore/renegade-packs`, docs/specs/updater.md, Packs): change both.
 
 | File | What | From |
 |---|---|---|

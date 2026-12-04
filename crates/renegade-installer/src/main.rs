@@ -169,7 +169,7 @@ fn main() {
                 }
                 "licence" => {
                     let _ = Command::new("explorer")
-                        .arg("https://github.com/Circuit-Biscuit/renegade/blob/main/LICENSE")
+                        .arg("https://github.com/flamacore/renegade/blob/main/LICENSE")
                         .spawn();
                 }
                 "launch" => {

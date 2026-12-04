@@ -26,7 +26,7 @@ pub const UPDATES: Setting<bool> = Setting::new("packs.updates");
 /// (`<name>/manifest.json`, its `.sig` and its files), as ARCHITECTURE §12's row names it (D168).
 /// `--packs-source=<URL>` points a run elsewhere: a local server, for a check.
 pub const SOURCE: Option<&str> =
-    Some("https://raw.githubusercontent.com/Circuit-Biscuit/renegade-packs/main/");
+    Some("https://raw.githubusercontent.com/flamacore/renegade-packs/main/");
 
 /// The pack signing key's public half (SECURITY.md), compiled in.
 const KEY: &str = include_str!("../../../packaging/signing/pack-signing.pub.pem");

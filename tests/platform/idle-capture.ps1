@@ -102,7 +102,7 @@ What to expect (ARCHITECTURE section 12):
                           Shield's filter lists, downloaded once for the new profile, and
                           Windows seeing their HTTPS connections until they close.
                           Off: Settings > Shield. Not again on the restart: they are fresh.
-  https://github.com/Circuit-Biscuit/renegade/releases/latest/download/manifest.json(.sig)
+  https://github.com/flamacore/renegade/releases/latest/download/manifest.json(.sig)
                           Renegade's own update check (D169), at each start, redirected to
                           release-assets.githubusercontent.com. Off: Settings > Updates.
   wpad:80                 Windows' proxy auto-detection ("Automatically detect settings"),

@@ -1,6 +1,6 @@
 # shield-core pack (seed copy)
 
-Shield's own data (docs/specs/shield.md, ARCHITECTURE §11). The seed copy built into the app. The pack itself, and its new versions, are in the packs repository (`Circuit-Biscuit/renegade-packs`, docs/specs/updater.md, Packs): change both. `scriptlets.json` is not in the packs repository: the renderer reads this copy (D28).
+Shield's own data (docs/specs/shield.md, ARCHITECTURE §11). The seed copy built into the app. The pack itself, and its new versions, are in the packs repository (`flamacore/renegade-packs`, docs/specs/updater.md, Packs): change both. `scriptlets.json` is not in the packs repository: the renderer reads this copy (D28).
 
 | File | What | From |
 |---|---|---|

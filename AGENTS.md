@@ -24,6 +24,8 @@ Most of the plan is built. Milestones M0 to M10 are done (M8 short of the owner'
 ### 1. This repository will be public
 Never commit: private keys, certificates with private keys (`.pfx`, `.p12`, `.key`, `.pem`), API keys, tokens, passwords, `.env` files, personal names, e-mail addresses, machine names, or absolute local paths. Signing keys live outside the repository; see [SECURITY.md](SECURITY.md). If you find a secret in the history, stop and tell the owner; do not try to rewrite history yourself.
 
+One exception: the owner's name, postal address and e-mail appear where the law requires them, in `site/impressum.html` (§ 5 DDG, § 18 MStV) and `site/privacy.html` (Art. 13 GDPR), and the name alone as the copyright holder, the installer's publisher and the code-signing certificate's subject (D180). Nowhere else.
+
 ### 2. Docs change with the code, in the same commit
 - Behaviour changed → update the spec in `docs/specs/`.
 - A feature's state changed → update the **Feature status** table in `README.md`. The README must always describe the app as it is today.

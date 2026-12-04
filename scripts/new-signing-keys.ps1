@@ -1,4 +1,4 @@
-# Creates Renegade's signing keys. Safe to re-run: existing keys are kept.
+﻿# Creates Renegade's signing keys. Safe to re-run: existing keys are kept.
 #
 #   1. A self-signed Authenticode certificate. The private key stays in the
 #      current user's certificate store. Nothing is added to any trusted store.
@@ -16,7 +16,9 @@ param(
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
 $pubDir = Join-Path $repo 'packaging\signing'
-$subject = 'CN=Renegade Self-Signed, O=Circuit Biscuit'
+# The owner's name is what Windows shows as the publisher (D180). This file has a UTF-8 BOM so
+# that Windows PowerShell 5.1 reads the name right.
+$subject = 'CN=Çağlayan Karagözler'
 
 $openssl = (Get-Command openssl -ErrorAction SilentlyContinue).Source
 if (-not $openssl) { $openssl = Join-Path $env:ProgramFiles 'Git\usr\bin\openssl.exe' }
