@@ -6,6 +6,8 @@ A release's section in this file becomes its release notes.
 
 ## [Unreleased]
 
+## [0.1.7] - 2026-12-04
+
 - "Translate this page?": a page in a language that is not yours gets the offer in the top bar, with Not now, Never for the language and Never for the site. With Settings › Languages › Translate with AI on, your AI translates the page in place, text the page adds later too, and Show original puts it back. Your languages, and what is never offered, are in Settings › Languages. The translator that runs on this computer without AI comes next (D177).
 - Pages are translated on this computer by default: Bergamot, the translator Firefox uses, with each language's model downloaded once the first time a page needs it, checked, and kept. Nothing of the page leaves the computer. Settings › Languages › Translate on this computer turns it off, and shows and deletes the downloaded models (D177).
 

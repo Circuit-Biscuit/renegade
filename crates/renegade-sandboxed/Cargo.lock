@@ -65,6 +65,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "allocator-api2"
+version = "0.2.22"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
+
+[[package]]
 name = "ammonia"
 version = "4.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -684,6 +690,12 @@ dependencies = [
 
 [[package]]
 name = "foldhash"
+version = "0.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2"
+
+[[package]]
+name = "foldhash"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
@@ -764,11 +776,22 @@ dependencies = [
 
 [[package]]
 name = "hashbrown"
+version = "0.15.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1"
+dependencies = [
+ "allocator-api2",
+ "equivalent",
+ "foldhash 0.1.5",
+]
+
+[[package]]
+name = "hashbrown"
 version = "0.17.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
 dependencies = [
- "foldhash",
+ "foldhash 0.2.0",
 ]
 
 [[package]]
@@ -777,7 +800,7 @@ version = "0.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a596f1b20ed2cc5ecac41a164aaebc7258057060f06c0cf7a2ba3991ee7990fb"
 dependencies = [
- "hashbrown",
+ "hashbrown 0.17.2",
 ]
 
 [[package]]
@@ -933,7 +956,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
 dependencies = [
  "equivalent",
- "hashbrown",
+ "hashbrown 0.17.2",
 ]
 
 [[package]]
@@ -1425,7 +1448,7 @@ checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "renegade-ai"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "renegade-engine",
  "ring",
@@ -1439,7 +1462,7 @@ dependencies = [
 
 [[package]]
 name = "renegade-app"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "aes",
  "anyhow",
@@ -1460,23 +1483,25 @@ dependencies = [
  "renegade-vault",
  "ring",
  "rusqlite",
+ "ruzstd",
  "serde",
  "serde_json",
  "url",
+ "whatlang",
  "windows-sys 0.61.2",
  "zeroize",
 ]
 
 [[package]]
 name = "renegade-engine"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "zeroize",
 ]
 
 [[package]]
 name = "renegade-engine-cef"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "cef",
  "log",
@@ -1488,7 +1513,7 @@ dependencies = [
 
 [[package]]
 name = "renegade-nav"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "icu_normalizer",
  "memchr",
@@ -1500,7 +1525,7 @@ dependencies = [
 
 [[package]]
 name = "renegade-personas"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "regex",
  "renegade-store",
@@ -1512,7 +1537,7 @@ dependencies = [
 
 [[package]]
 name = "renegade-recipes"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "adblock",
  "ammonia",
@@ -1525,14 +1550,14 @@ dependencies = [
 
 [[package]]
 name = "renegade-sandboxed"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "renegade-app",
 ]
 
 [[package]]
 name = "renegade-shield"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "adblock",
  "base64",
@@ -1548,7 +1573,7 @@ dependencies = [
 
 [[package]]
 name = "renegade-store"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "log",
  "rusqlite",
@@ -1557,7 +1582,7 @@ dependencies = [
 
 [[package]]
 name = "renegade-updater"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "base64",
  "ring",
@@ -1569,7 +1594,7 @@ dependencies = [
 
 [[package]]
 name = "renegade-vault"
-version = "0.1.6"
+version = "0.1.7"
 dependencies = [
  "argon2",
  "renegade-store",
@@ -1687,6 +1712,12 @@ name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+
+[[package]]
+name = "ruzstd"
+version = "0.9.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "69e4ce4a039f42bf25920b95667e4d789e98749ab11bbb8d2c2936f788421bb5"
 
 [[package]]
 name = "scopeguard"
@@ -2229,6 +2260,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297"
 dependencies = [
  "rustls-pki-types",
+]
+
+[[package]]
+name = "whatlang"
+version = "0.18.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f5e8f38b596e2a359b755342473520a99421e43658548c79489ee221b728c107"
+dependencies = [
+ "hashbrown 0.15.5",
 ]
 
 [[package]]

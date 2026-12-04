@@ -5,7 +5,7 @@
 [package]
 name = "renegade-sandboxed"
 description = "renegade.dll: the app with CEF's sandbox, loaded by CEF's bootstrap executable."
-version = "0.1.6"
+version = "0.1.7"
 edition = "2024"
 publish = false
 license = "AGPL-3.0-or-later"
