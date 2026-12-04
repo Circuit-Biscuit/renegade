@@ -6,6 +6,8 @@ A release's section in this file becomes its release notes.
 
 ## [Unreleased]
 
+## [0.1.8] - 2026-12-04
+
 - Translating on this computer works now: the language models download from Renegade's own copy of Mozilla's files on GitHub, since Mozilla's server refuses Chromium-based browsers. The files are checked against Mozilla's hashes (D178).
 - Logins and subscriptions are left alone: on a page that marks its content for subscribers or signed-in users, Renegade doesn't rebuild the page, the AI writes no fix for it, and Shield's own fixes don't hide its sign-in or subscription prompt. Anti-adblock walls are still refused (D179).
 - Site fixes can no longer fill a page from data the page itself doesn't show (the `reveal-json` step is gone); a saved fix that used it stops applying (D179).

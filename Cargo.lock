@@ -2645,7 +2645,7 @@ checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "renegade-ai"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "renegade-engine",
  "ring",
@@ -2659,7 +2659,7 @@ dependencies = [
 
 [[package]]
 name = "renegade-app"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "aes",
  "anyhow",
@@ -2691,14 +2691,14 @@ dependencies = [
 
 [[package]]
 name = "renegade-engine"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "zeroize",
 ]
 
 [[package]]
 name = "renegade-engine-cef"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "cef",
  "log",
@@ -2710,7 +2710,7 @@ dependencies = [
 
 [[package]]
 name = "renegade-ffi"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "adblock",
  "renegade-engine",
@@ -2728,7 +2728,7 @@ dependencies = [
 
 [[package]]
 name = "renegade-installer"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "rfd",
  "tao",
@@ -2737,14 +2737,14 @@ dependencies = [
 
 [[package]]
 name = "renegade-launcher"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "renegade-updater",
 ]
 
 [[package]]
 name = "renegade-nav"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "icu_normalizer",
  "memchr",
@@ -2756,7 +2756,7 @@ dependencies = [
 
 [[package]]
 name = "renegade-personas"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "regex",
  "renegade-store",
@@ -2768,7 +2768,7 @@ dependencies = [
 
 [[package]]
 name = "renegade-recipes"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "adblock",
  "ammonia",
@@ -2781,7 +2781,7 @@ dependencies = [
 
 [[package]]
 name = "renegade-shield"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "adblock",
  "base64",
@@ -2797,7 +2797,7 @@ dependencies = [
 
 [[package]]
 name = "renegade-store"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "log",
  "rusqlite",
@@ -2806,7 +2806,7 @@ dependencies = [
 
 [[package]]
 name = "renegade-updater"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "base64",
  "ring",
@@ -2818,7 +2818,7 @@ dependencies = [
 
 [[package]]
 name = "renegade-vault"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "argon2",
  "renegade-store",
