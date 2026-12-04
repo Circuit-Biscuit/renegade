@@ -25,7 +25,7 @@ The files download the first time a page needs them, through the engine's networ
 
 The engine runs in a worker of each window's shell (`renegade://shell/translate-worker.js`, the one page that may run WebAssembly: `script-src 'self' 'wasm-unsafe-eval'`), so the browser's UI thread never waits on it. The worker reads the glue and the files from `renegade://shell/translate/`, which serves only the files the pack names, only once they are here, and only to the shell. The app sends each batch to the worker of the tab's window (`renegade.translator`); the worker loads the engine and a pair's model once, translates plain text (Bergamot's HTML mode stays off) and answers `{id, texts}` or `{id, error}`, which the shell passes back (`translated`). The answer is checked exactly as the AI's is (below) before it reaches the page.
 
-⚠ Mozilla's attachments host (`firefox-settings-attachments.cdn.mozilla.net`) answers 406 to a Chromium user agent, which the engine's network sends: the files the pack names do not download from there (O24). Where they come from is open; the code takes the addresses the pack gives.
+The files download from Renegade's copy of them, a release of the packs repository (`translate-models-<date>`, D178): Mozilla's attachments host answers 406 to a Chromium user agent, which the engine's network sends. The hashes are Mozilla's. `scripts/translate-models.py --download=<dir>` writes the copy's files; the code takes the addresses the pack gives.
 
 ## Detecting the language
 
@@ -74,7 +74,7 @@ A translated page has a line in its ledger (the Shield panel): "Translate: from 
 | Where | What |
 |---|---|
 | `translate.config` (a setting) | the offer's switch, the user's languages, *Translate on this computer*, *Translate with AI*, the languages and sites never offered. No migration |
-| `translate` pack (version 2) | `translate.json`, the languages: BCP 47 code, the detector's ISO 639-3 code, English and native names; `models.json`, the on-device engine and models; `bergamot-translator.js`, the engine's glue |
+| `translate` pack (version 3) | `translate.json`, the languages: BCP 47 code, the detector's ISO 639-3 code, English and native names; `models.json`, the on-device engine and models; `bergamot-translator.js`, the engine's glue |
 | `<profile>/translate` | the on-device translator's engine and models, unpacked, as downloaded |
 | in memory | each tab's offered or translated page, and the language each tab translated last |
 
@@ -89,5 +89,5 @@ Nothing of a page's text is kept.
 - The tab's next page in the same language is translated without asking. (Test.)
 - With *Translate with AI* off or the AI not allowed to read pages, and in a burner's tab, the AI is not asked; with no translator at all, nothing is asked of the page and nothing is offered. (Test.)
 - On this computer: the first batch downloads the pair's files and the engine (the pane shows how far), each checked and unpacked; a file whose download or unpacked bytes are not the pack's is refused. Then the batch goes to the shell's worker; the next needs no download. Its answer is checked like the AI's; an answer to no batch goes nowhere. Only the shell gets the files, only those the pack names, once they are here. Settings shows their size and deletes them. (Tests: `bergamot::tests`, `browser::translate::tests`.)
-- In the running app: the worker runs Bergamot in `renegade://shell` and a German page turns English in place (checked 2026-12-04 with the files placed by hand, O24).
+- In the running app: the worker runs Bergamot in `renegade://shell` and a German page turns English in place (checked 2026-12-04 with the files placed by hand; the download from the copy is the owner's check).
 - In the running app: a German news site is translated in place, links and buttons keep working, an endless feed's new items are translated as they come, Show original restores every text. (tests/hand-check.md §10.)

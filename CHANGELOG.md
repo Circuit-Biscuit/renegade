@@ -6,6 +6,8 @@ A release's section in this file becomes its release notes.
 
 ## [Unreleased]
 
+- Translating on this computer works now: the language models download from Renegade's own copy of Mozilla's files on GitHub, since Mozilla's server refuses Chromium-based browsers. The files are checked against Mozilla's hashes (D178).
+
 ## [0.1.7] - 2026-12-04
 
 - "Translate this page?": a page in a language that is not yours gets the offer in the top bar, with Not now, Never for the language and Never for the site. With Settings › Languages › Translate with AI on, your AI translates the page in place, text the page adds later too, and Show original puts it back. Your languages, and what is never offered, are in Settings › Languages. The translator that runs on this computer without AI comes next (D177).
