@@ -6,6 +6,8 @@ A release's section in this file becomes its release notes.
 
 ## [Unreleased]
 
+- The address bar puts a site you use whose address starts with what you typed first: "play" finds play.google.com, ahead of busier sites that only have "play" in a page title or address.
+
 ## [0.1.9] - 2026-12-04
 
 - Renegade is now a personal project of Çağlayan Karagözler: the repositories, releases and website moved to `github.com/flamacore/renegade` and `flamacore.github.io/renegade`. Installed copies keep updating, through GitHub's redirect from the old address (D180).

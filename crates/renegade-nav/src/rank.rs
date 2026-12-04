@@ -84,15 +84,20 @@ pub(crate) fn bare(input: &str) -> &str {
     input.strip_prefix("www.").unwrap_or(input)
 }
 
-/// Where `word` matches in a destination's `text`: 2.0 at the start of its host (without `www.`)
-/// or of its name, 1.5 at the start of a word anywhere, 1.0 inside a word. Bounded by 2, so a
-/// perfect match on a place visited once never beats a looser one on a place visited daily.
-fn bonus(text: &str, word: &str) -> f64 {
+/// Whether `word` starts a destination's host (without `www.`) or its name.
+fn names(text: &str, word: &str) -> bool {
     let mut lines = text.split('\n');
     let name = lines.next().unwrap_or_default();
     let host = lines.next().unwrap_or_default().split('/').next();
     let bare = word.strip_prefix("www.").unwrap_or(word);
-    if host.unwrap_or_default().starts_with(bare) || name.starts_with(bare) {
+    host.unwrap_or_default().starts_with(bare) || name.starts_with(bare)
+}
+
+/// Where `word` matches in a destination's `text`: 2.0 at the start of its host (without `www.`)
+/// or of its name, 1.5 at the start of a word anywhere, 1.0 inside a word. Bounded by 2, so a
+/// perfect match on a place visited once never beats a looser one on a place visited daily.
+fn bonus(text: &str, word: &str) -> f64 {
+    if names(text, word) {
         return 2.0;
     }
     let word_start = memmem::find_iter(text.as_bytes(), word).any(|at| {
@@ -104,8 +109,11 @@ fn bonus(text: &str, word: &str) -> f64 {
 
 impl History {
     /// The `limit` destinations `input` most likely means, best first. Every word of the input
-    /// must be in the destination's text; a destination passed over three times for this input
-    /// (or one it starts with) goes after the others. ponytail: the match bonus is the first
+    /// must be in the destination's text. A habitual destination (two counted visits or a learned
+    /// pick) whose host or name starts with the input goes before the others, however much more
+    /// they are used: "play" means play.google.com, not a busy site with "play" somewhere in a
+    /// page's title or address. A destination passed over three times for this input (or one it
+    /// starts with) goes after all others. ponytail: the match bonus is the first
     /// word's; the list's composition (two rows a site, tabs, bookmarks) is the address bar's.
     pub fn rank(&self, input: &str, now: i64, limit: usize) -> Vec<Row> {
         let typed = fold(input.trim());
@@ -126,7 +134,8 @@ impl History {
             .map(|((_, destination), _)| *destination)
             .collect();
         let finders: Vec<Finder> = words.iter().map(Finder::new).collect();
-        let mut rows: Vec<(bool, Row)> = Vec::new();
+        // (demoted, not named by the input, row): sorted in that order, then by score.
+        let mut rows: Vec<(bool, bool, Row)> = Vec::new();
         for (index, (destination, text)) in self.destinations.iter().zip(&self.texts).enumerate() {
             // A place forgotten or expired stays in memory, with no visits: it is not listed. Nor is
             // one whose visits so far counted for nothing (a tab open there shows as a tab row).
@@ -146,10 +155,13 @@ impl History {
                 score: habit * bonus(text, first),
                 inline: None,
             };
-            rows.push((demoted.contains(&index), row));
+            let habitual = destination.visits >= 2 || learned[index] > 0.0;
+            let named = habitual && names(text, first);
+            rows.push((demoted.contains(&index), !named, row));
         }
-        let order = |(a_demoted, a): &(bool, Row), (b_demoted, b): &(bool, Row)| {
-            let order = a_demoted.cmp(b_demoted);
+        type Ranked = (bool, bool, Row);
+        let order = |(a_demoted, a_loose, a): &Ranked, (b_demoted, b_loose, b): &Ranked| {
+            let order = a_demoted.cmp(b_demoted).then(a_loose.cmp(b_loose));
             let order = order.then(b.score.total_cmp(&a.score));
             order.then(a.destination.cmp(&b.destination))
         };
@@ -159,7 +171,7 @@ impl History {
         }
         rows.truncate(limit);
         rows.sort_by(order);
-        let mut rows: Vec<Row> = rows.into_iter().map(|(_, row)| row).collect();
+        let mut rows: Vec<Row> = rows.into_iter().map(|(_, _, row)| row).collect();
         if let Some(row) = rows.first_mut() {
             let destination = &self.destinations[row.destination];
             let habitual = destination.visits >= 2 || learned[row.destination] > 0.0;

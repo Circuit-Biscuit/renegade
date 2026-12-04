@@ -565,7 +565,7 @@ fn every_word_must_match_but_the_text_only_decides_who_is_eligible() {
 fn a_match_bonus_never_beats_a_habit() {
     let mut h = history();
     let now = T0 + 30 * DAY;
-    // Daily: matched inside a word of a title. Twice, a month ago: the host starts with the input.
+    // Daily: matched inside a word of a title. Once, a month ago: the host starts with the input.
     for n in 0..30 {
         h.navigated(
             1,
@@ -580,13 +580,6 @@ fn a_match_bonus_never_beats_a_habit() {
         h.closed(1, T0 + n * DAY + 40 * SECOND);
     }
     visit(&mut h, "https://roundup.example/", Kind::Chosen, T0, 60);
-    visit(
-        &mut h,
-        "https://roundup.example/again",
-        Kind::Chosen,
-        T0,
-        60,
-    );
     assert_eq!(
         ranked(&h, "roundup", now),
         ["daily.example", "roundup.example"]
@@ -601,6 +594,26 @@ fn a_match_bonus_never_beats_a_habit() {
         ranked(&h, "roundup", now),
         ["roundup.example", "myroundup.example"]
     );
+}
+
+#[test]
+fn a_habitual_place_the_input_names_beats_a_busier_loose_match() {
+    let mut h = history();
+    let now = T0 + 30 * DAY;
+    // Daily, with "play" in a page's address; twice, the host starts with "play".
+    for n in 0..30 {
+        let url = format!("https://videos.example/playlist?list={n}");
+        visit(&mut h, &url, Kind::Link, T0 + n * DAY, 40);
+    }
+    visit(&mut h, "https://play.example/console", Kind::Link, T0, 40);
+    visit(
+        &mut h,
+        "https://play.example/console/app",
+        Kind::Link,
+        T0,
+        40,
+    );
+    assert_eq!(ranked(&h, "play", now), ["play.example", "videos.example"]);
 }
 
 #[test]
