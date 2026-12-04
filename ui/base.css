@@ -1,0 +1,177 @@
+/* Renegade's design tokens and shared components (docs/specs/experience.md › Look, D120).
+   Imported first by the shell (shell.css, list.css) and the renegade:// pages (page.css).
+   Dark anthracite surfaces, one orange accent, red for danger and blocked. Contrast on --bg:
+   --text 15.7:1, --muted 7.2:1, --dim 6.4:1, --accent 7.1:1, --danger 6.4:1, --control 3.8:1;
+   every text colour stays at 4.5:1 or more up to --selected (D113). The light values are in
+   light.css; each page links /theme.css after this, which carries them when Settings asks (D114). */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces, darkest first: the window, a panel, a raised control or card, hover. */
+  --bg: #131315;
+  --surface: #1a1a1d;
+  --raised: #222226;
+  --hover: #2a2a2f;
+  --selected: #303036;
+  /* Hairlines: a step lighter than the surface; --line-strong for inputs; --control for the
+     edge of a control that has nothing else to show it (a toggle that is off, a checkbox). */
+  --line: #2e2e34;
+  --line-strong: #3d3d45;
+  --control: #707079;
+
+  --text: #ececee;
+  --muted: #a1a1aa;
+  --dim: #97979f;
+
+  /* Orange to red. --accent: primary actions, focus, selection. --danger: danger and blocked.
+     --accent-mid between them, for states and counts. Text on an accent fill is --on-accent. */
+  --accent: #ff7a1a;
+  --accent-hover: #ff8f40;
+  --accent-mid: #ff6838;
+  --danger: #f86b60;
+  --on-accent: #131315;
+  --accent-soft: rgb(255 122 26 / 0.14);
+  --danger-soft: rgb(248 107 96 / 0.14);
+  --selection: rgb(255 122 26 / 0.35);
+  /* Behind a dialog. */
+  --scrim: rgb(0 0 0 / 0.55);
+  /* Tab group colours (D159): marks, not text, so 3:1 on the surfaces they sit on. */
+  --group-red: #f2555a;
+  --group-coral: #ff9a7a;
+  --group-orange: #ff7a1a;
+  --group-yellow: #f5c518;
+  --group-green: #4ccf6a;
+  --group-teal: #2ec4b6;
+  --group-blue: #4c9aff;
+  --group-indigo: #8c8cff;
+  --group-purple: #c77dff;
+  --group-pink: #f472b6;
+  --group-grey: #707079;
+  --group-light: #a1a1aa;
+
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-lg: 15px;
+  --text-xl: 20px;
+
+  --radius: 6px;
+  --radius-lg: 8px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 120ms;
+  --slow: 180ms;
+  --shadow: 0 8px 28px rgb(0 0 0 / 0.45), 0 0 0 1px var(--line);
+
+  font: var(--text-md)/1.45 var(--font);
+  accent-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --fast: 0ms; --slow: 0ms; }
+  *, *::before, *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; }
+}
+
+/* High contrast (Windows' contrast themes): the system's colours win; a toggle drawn by hand
+   goes back to the plain checkbox it is, and icons drawn as masks take the button text colour. */
+@media (forced-colors: active) {
+  input.switch, input[role="switch"] { appearance: auto; width: auto; height: auto; }
+  input.switch::after, input[role="switch"]::after { content: none; }
+  button::before { forced-color-adjust: none; background-color: ButtonText !important; }
+}
+
+* { box-sizing: border-box; }
+/* Read by screen readers, not shown. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* `hidden` always hides, whatever `display` a rule gives the element. */
+[hidden] { display: none !important; }
+::selection { background: var(--selection); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border: 3px solid transparent; border-radius: 10px; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--control); }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+
+/* Buttons (.btn, and every button on a renegade:// page; the shell's body has class "shell"
+   and styles its own). Plain: a quiet outline. .primary: the accent fill, once per view. .danger: red text,
+   red fill on hover. .ghost: no edge until hovered. */
+:is(.btn, body:not(.shell) button) {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  height: 30px; padding: 0 var(--s3);
+  font: 500 var(--text-md) var(--font); color: var(--text); white-space: nowrap;
+  background: var(--raised); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  cursor: default;
+  transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+:is(.btn, body:not(.shell) button):hover:not(:disabled) { background: var(--hover); }
+:is(.btn, body:not(.shell) button):disabled { opacity: 0.45; }
+:is(.btn, body:not(.shell) button).primary { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+:is(.btn, body:not(.shell) button).primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+:is(.btn, body:not(.shell) button).danger { color: var(--danger); }
+:is(.btn, body:not(.shell) button).danger:hover:not(:disabled) { color: var(--on-accent); background: var(--danger); border-color: var(--danger); }
+:is(.btn, body:not(.shell) button).ghost { background: transparent; border-color: transparent; }
+:is(.btn, body:not(.shell) button).ghost:hover:not(:disabled) { background: var(--hover); }
+
+/* Text fields and lists to choose from (.input, and those on a renegade:// page). */
+:is(.input, body:not(.shell) :is(input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="color"]), select, textarea)) {
+  height: 30px; padding: 0 var(--s2); min-width: 0;
+  font: var(--text-md) var(--font); color: var(--text);
+  background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+:is(.input, body:not(.shell) :is(input, select, textarea)):hover:not(:disabled, [type="checkbox"], [type="radio"]) { border-color: var(--control); }
+:is(.input, body:not(.shell) :is(input, select, textarea)):focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+body:not(.shell) textarea { height: auto; padding: var(--s2); font: var(--text-sm)/1.5 var(--mono); }
+input::placeholder, textarea::placeholder { color: var(--dim); }
+select option { background: var(--surface); color: var(--text); }
+
+/* A key, as shown next to a command. */
+kbd, .kbd {
+  display: inline-block; min-width: 18px; padding: 0 5px;
+  font: var(--text-xs)/18px var(--mono); color: var(--muted); text-align: center;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 4px;
+}
+
+/* A badge: a count or a state. .accent and .danger tint it. */
+.badge {
+  display: inline-flex; align-items: center; height: 18px; padding: 0 6px;
+  font: 600 var(--text-xs) var(--font); color: var(--muted); font-variant-numeric: tabular-nums;
+  background: var(--raised); border: 1px solid var(--line); border-radius: 9px;
+}
+.badge.accent { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+.badge.danger { color: var(--danger); background: var(--danger-soft); border-color: transparent; }
+
+/* A toggle: a checkbox with class "switch" (or role="switch"); keeps the checkbox's semantics. */
+input.switch, input[role="switch"] {
+  appearance: none; flex: none; position: relative; margin: 0;
+  width: 32px; height: 18px; border-radius: 9px;
+  background: var(--raised); border: 1px solid var(--control);
+  transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+input.switch::after, input[role="switch"]::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--muted); transition: transform var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+input.switch:checked, input[role="switch"]:checked { background: var(--accent); border-color: var(--accent); }
+input.switch:checked::after, input[role="switch"]:checked::after { transform: translateX(14px); background: var(--on-accent); }
+input.switch:disabled, input[role="switch"]:disabled { opacity: 0.45; }
+
+/* A menu or popover: a raised list with a soft shadow. */
+.menu {
+  min-width: 180px; padding: var(--s1); color: var(--text);
+  background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow);
+}
+.menu > * { display: flex; align-items: center; gap: var(--s2); width: 100%; height: 30px; padding: 0 var(--s2); border-radius: var(--radius); text-align: left; }
+.menu > :hover, .menu > .selected { background: var(--hover); }
+.menu kbd { margin-left: auto; }
+
+/* An empty state: one dim line. */
+.empty { margin: 0; padding: var(--s3) 0; color: var(--dim); font-size: var(--text-sm); }

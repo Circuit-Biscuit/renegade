@@ -1,0 +1,5 @@
+{
+  "accounts": [
+    { "site": "github.com", "pattern": "<meta name=\"user-login\" content=\"([^\"]+)\"" }
+  ]
+}

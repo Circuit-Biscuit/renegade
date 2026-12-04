@@ -1,0 +1,5 @@
+# CEF binaries are downloaded once into <repo>/.cef (git-ignored) instead of into each
+# target/<profile>/build/cef-dll-sys-*/out directory, so `cargo clean` and a second
+# profile do not download them again.
+[env]
+CEF_PATH = { value = "../.cef", relative = true }

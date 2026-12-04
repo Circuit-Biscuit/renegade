@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.cer binary
+*.exe binary
+*.png binary
+*.gif binary
+*.ico binary
+# CHANGELOG lines from parallel pull requests are kept, both sides, when branches merge.
+CHANGELOG.md merge=union
+# A fixture with Windows line ends, as Firefox writes its export: kept as it is.
+tests/fixtures/vault/firefox.csv -text

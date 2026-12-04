@@ -1,0 +1,125 @@
+# A release (docs/specs/updater.md, "Release pipeline", D131): the sandboxed release build, the
+# launcher and the installer signed (D130), the portable zip, and the release tool's update tree
+# (full files, patches from the last three releases, the signed manifest), as a draft GitHub
+# release of the tag. Start it on a tag scripts/bump.ps1 made: gh workflow run release.yml --ref v0.2.0
+#
+# By hand only, even now the repository is public (D168): this runner builds on stock CEF, which
+# has no H.264, AAC or HEVC, and Renegade's public releases ship our own engine build with them
+# (D149), built and packaged locally: scripts/build-engine.ps1, then with CEF_PATH on it
+# scripts/package.ps1 -Release -Sign.
+# Once that engine build is cached where a runner can reach it, add `push: tags: ['v*']`.
+# Secrets: UPDATE_SIGNING_KEY (the update key's private half, PEM), AUTHENTICODE_PFX (the
+# certificate with its private key, base64) and AUTHENTICODE_PASSWORD. Without them it stops.
+#
+# The update tree is attached flat, one asset per file (D169): the release tool names each
+# file of the tree so, and installed copies fetch them from the tag's release once published.
+name: Release
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Version and tag
+        id: version
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          if ($env:GITHUB_REF -ne "refs/tags/v$version") { throw "Start this on the tag v$version (scripts/bump.ps1), not $env:GITHUB_REF." }
+          foreach ($secret in 'UPDATE_SIGNING_KEY', 'AUTHENTICODE_PFX', 'AUTHENTICODE_PASSWORD') {
+            if (-not [Environment]::GetEnvironmentVariable($secret)) { throw "The secret $secret is not set." }
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+          AUTHENTICODE_PFX: ${{ secrets.AUTHENTICODE_PFX }}
+          AUTHENTICODE_PASSWORD: ${{ secrets.AUTHENTICODE_PASSWORD }}
+      - run: choco install ninja innosetup --no-progress -y
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cef
+          key: cef-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: cef-${{ runner.os }}-
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            . -> target
+            crates/renegade-sandboxed -> ../../target/sandboxed
+      - name: Keys
+        shell: pwsh
+        run: |
+          $keys = Join-Path $env:RUNNER_TEMP 'keys'
+          New-Item -ItemType Directory -Force $keys | Out-Null
+          [IO.File]::WriteAllBytes("$keys\signing.pfx", [Convert]::FromBase64String($env:AUTHENTICODE_PFX))
+          [IO.File]::WriteAllText("$keys\update.key.pem", $env:UPDATE_SIGNING_KEY)
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+          AUTHENTICODE_PFX: ${{ secrets.AUTHENTICODE_PFX }}
+      - name: Package and sign
+        shell: pwsh
+        run: |
+          & scripts/package.ps1 -Release -Sign -Pfx "$env:RUNNER_TEMP\keys\signing.pfx"
+        env:
+          RENEGADE_SIGNING_PASSWORD: ${{ secrets.AUTHENTICODE_PASSWORD }}
+      # The last three releases' builds, from their portable zips: what patches start from.
+      - name: Previous releases
+        shell: pwsh
+        run: |
+          $previous = Join-Path $env:RUNNER_TEMP 'previous'
+          New-Item -ItemType Directory -Force $previous | Out-Null
+          $tags = gh release list --exclude-drafts --limit 3 --json tagName --jq '.[].tagName'
+          foreach ($tag in $tags) {
+            $version = $tag.TrimStart('v')
+            gh release download $tag --pattern "renegade-$version-windows-x64-portable.zip" --dir $previous
+            if ($LASTEXITCODE -ne 0) { Write-Warning "$tag has no portable zip: no patches from it."; continue }
+            Expand-Archive "$previous\renegade-$version-windows-x64-portable.zip" "$previous\$version"
+            "--previous=$previous\$version\Renegade\versions\$version" >> "$previous\args.txt"
+          }
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Update tree
+        shell: pwsh
+        run: |
+          $version = '${{ steps.version.outputs.version }}'
+          $previous = Join-Path $env:RUNNER_TEMP 'previous\args.txt'
+          $more = if (Test-Path $previous) { @(Get-Content $previous) } else { @() }
+          $released = (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss'Z'")
+          cargo run --release -p renegade-updater --bin release -- `
+            "--build=target\package\Renegade\versions\$version" `
+            "--installer=target\package\renegade-$version-windows-x64-setup.exe" `
+            "--key=$env:RUNNER_TEMP\keys\update.key.pem" `
+            "--version=$version" "--released=$released" `
+            "--notes-url=https://github.com/${{ github.repository }}/releases/tag/v$version" `
+            "--out=target\update" @more
+          if ($LASTEXITCODE -ne 0) { throw "The release tool failed ($LASTEXITCODE)" }
+      - name: Keys removed
+        if: always()
+        shell: pwsh
+        run: Remove-Item -Recurse -Force "$env:RUNNER_TEMP\keys" -ErrorAction SilentlyContinue
+      - name: Draft release
+        shell: pwsh
+        run: |
+          $version = '${{ steps.version.outputs.version }}'
+          $notes = [regex]::Match((Get-Content CHANGELOG.md -Raw), "(?ms)^## \[$([regex]::Escape($version))\][^\n]*\n(.*?)(?=^## \[|\z)").Groups[1].Value.Trim()
+          Set-Content -Path "$env:RUNNER_TEMP\notes.md" -Value $notes -Encoding utf8
+          gh release create "v$version" --draft --title "Renegade $version" --notes-file "$env:RUNNER_TEMP\notes.md" `
+            "target\package\renegade-$version-windows-x64-portable.zip" `
+            @((Get-ChildItem target\update -File).FullName)
+          if ($LASTEXITCODE -ne 0) { throw "gh release create failed ($LASTEXITCODE)" }
+        env:
+          GH_TOKEN: ${{ github.token }}

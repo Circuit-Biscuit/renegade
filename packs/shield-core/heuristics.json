@@ -1,0 +1,52 @@
+{
+  "about": "Seed copy of the shield-core pack's list-free heuristics (docs/specs/shield.md, layer 2): for ads no filter list names yet. They only hide, never block, and the page ledger marks them as heuristics so that the verifier shows them first if a page breaks. Off where a list says `$generichide` and where Shield is paused. frameSizes: the standard ad sizes (IAB) of a frame from another origin, matched on its width and height attributes. labels: the whole text of a small element that labels an ad, by language, any letter case; a label inside a link, a button or a form control is left alone. clicks: the start of a link address that goes through an ad click server (host and path, no scheme).",
+  "frameSizes": [
+    [300, 250], [728, 90], [160, 600], [300, 600], [320, 50], [320, 100], [336, 280],
+    [468, 60], [970, 90], [970, 250], [120, 600], [250, 250], [200, 200], [300, 50],
+    [234, 60], [120, 240], [180, 150], [125, 125], [300, 1050], [250, 360], [580, 400],
+    [750, 100], [750, 200], [750, 300], [980, 120], [930, 180], [240, 400]
+  ],
+  "labels": {
+    "en": ["Advertisement", "Advertisements", "Sponsored", "Sponsored content", "Promoted", "Paid content", "Paid post"],
+    "de": ["Anzeige", "Werbung", "Gesponsert"],
+    "fr": ["Publicité", "Sponsorisé", "Contenu sponsorisé"],
+    "es": ["Publicidad", "Anuncio", "Patrocinado"],
+    "it": ["Pubblicità", "Sponsorizzato"],
+    "pt": ["Publicidade", "Patrocinado"],
+    "nl": ["Advertentie", "Gesponsord"],
+    "pl": ["Reklama", "Sponsorowane"],
+    "tr": ["Reklam", "Sponsorlu"],
+    "sv": ["Annons", "Sponsrad"],
+    "da": ["Annonce", "Sponsoreret"],
+    "nb": ["Annonse", "Sponset"],
+    "fi": ["Mainos", "Sponsoroitu"],
+    "ru": ["Реклама"],
+    "ja": ["広告", "スポンサー"],
+    "zh": ["广告", "廣告", "赞助"],
+    "ko": ["광고"]
+  },
+  "clicks": [
+    "googleadservices.com/pagead/aclk",
+    "googleads.g.doubleclick.net/pagead/aclk",
+    "googleads.g.doubleclick.net/aclk",
+    "adclick.g.doubleclick.net/pcs/click",
+    "ad.doubleclick.net/ddm/clk",
+    "ad.doubleclick.net/ddm/trackclk",
+    "clickserve.dartsearch.net/link/click",
+    "www.bing.com/aclk",
+    "bing.com/aclk",
+    "ad.atdmt.com/c/",
+    "track.adform.net/C/",
+    "adserver.adtech.de/adlink",
+    "ads.yahoo.com/clk",
+    "r.search.yahoo.com/cbclk",
+    "click.linksynergy.com/",
+    "aax-us-east.amazon-adsystem.com/x/c/",
+    "mclick.mail.ru/",
+    "an.yandex.ru/count/",
+    "yabs.yandex.ru/count/",
+    "servedby.flashtalking.com/click/",
+    "ads.pubmatic.com/AdServer/AdServerServlet",
+    "ib.adnxs.com/click"
+  ]
+}

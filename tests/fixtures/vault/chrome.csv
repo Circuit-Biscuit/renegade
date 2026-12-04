@@ -1,0 +1,6 @@
+name,url,username,password,note
+site.test,https://accounts.site.test/login,ada@site.test,"Pa,ss""word 1",a note
+shop.test,https://shop.test/,ada,"multi
+line",
+other.test,https://other.test/,bob,Pw-3x!kQ,
+site.test,https://accounts.site.test/login,ada@site.test,"Pa,ss""word 1",a note

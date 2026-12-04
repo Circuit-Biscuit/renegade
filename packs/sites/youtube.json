@@ -1,0 +1,83 @@
+{
+  "id": "pack:youtube.com:2",
+  "site": "youtube.com",
+  "origin": "pack",
+  "version": 2,
+  "created": "2026-11-28",
+  "purpose": ["ads"],
+  "filters": [
+    "||youtube.com/api/stats/ads^",
+    "||youtube.com/pagead/",
+    "||youtube.com/ptracking^",
+    "||youtube.com/get_midroll_",
+    "||youtube.com/youtubei/v1/player/ad_break^",
+    "||googleads.g.doubleclick.net^",
+    "||static.doubleclick.net/instream/ad_status.js^",
+    "||imasdk.googleapis.com^",
+    "youtube.com##ytd-ad-slot-renderer",
+    "youtube.com##ytd-in-feed-ad-layout-renderer",
+    "youtube.com##ytd-promoted-sparkles-web-renderer",
+    "youtube.com##ytd-promoted-video-renderer",
+    "youtube.com##ytd-compact-promoted-video-renderer",
+    "youtube.com##ytd-display-ad-renderer",
+    "youtube.com##ytd-banner-promo-renderer",
+    "youtube.com##ytd-statement-banner-renderer",
+    "youtube.com##ytd-player-legacy-desktop-watch-ads-renderer",
+    "youtube.com##ytd-merch-shelf-renderer",
+    "youtube.com##ytd-search-pyv-renderer",
+    "youtube.com###player-ads",
+    "youtube.com###masthead-ad",
+    "youtube.com##.ytp-ad-overlay-container",
+    "youtube.com##.ytp-ad-image-overlay",
+    "youtube.com##ytd-rich-item-renderer:has(ytd-ad-slot-renderer)",
+    "youtube.com##ytd-enforcement-message-view-model",
+    "youtube.com##tp-yt-paper-dialog:has(ytd-enforcement-message-view-model)",
+    "youtube.com##snackbar-container > div:has(> snackbar-view-model):has-text(Experiencing interruptions?)",
+    "youtube.com##yt-notification-action-renderer:has-text(Experiencing interruptions?)",
+    "youtube.com##+js(set-constant, ytInitialPlayerResponse.adPlacements, undefined)",
+    "youtube.com##+js(set-constant, ytInitialPlayerResponse.playerAds, undefined)",
+    "youtube.com##+js(set-constant, ytInitialPlayerResponse.adSlots, undefined)",
+    "youtube.com##+js(json-prune, playerResponse.adPlacements playerResponse.playerAds playerResponse.adSlots adPlacements playerAds adSlots)"
+  ],
+  "prune": [
+    {
+      "url": "*://*.youtube.com/youtubei/v1/player*",
+      "paths": ["adPlacements", "playerAds", "adSlots", "adBreakHeartbeatParams", "playerResponse.adPlacements", "playerResponse.playerAds", "playerResponse.adSlots"]
+    },
+    {
+      "url": "*://*.youtube.com/youtubei/v1/next*",
+      "paths": ["playerResponse.adPlacements", "playerResponse.playerAds", "playerResponse.adSlots", "**[?].adSlotRenderer", "**[?].promotedSparklesWebRenderer", "**[?].compactPromotedVideoRenderer", "**[?].merchandiseShelfRenderer"]
+    },
+    {
+      "url": "*://*.youtube.com/youtubei/v1/browse*",
+      "paths": ["**[?].richItemRenderer.content.adSlotRenderer", "**[?].adSlotRenderer", "**[?].richSectionRenderer.content.statementBannerRenderer", "**[?].richSectionRenderer.content.bannerPromoRenderer"]
+    },
+    {
+      "url": "*://*.youtube.com/youtubei/v1/search*",
+      "paths": ["**[?].adSlotRenderer", "**[?].searchPyvRenderer", "**[?].promotedVideoRenderer"]
+    },
+    {
+      "url": "*://*.youtube.com/youtubei/v1/reel/*",
+      "paths": ["entries[?].command.reelWatchEndpoint.adClientParams.isAd"]
+    },
+    {
+      "url": "*://*.youtube.com/watch*",
+      "paths": ["ytInitialPlayerResponse.adPlacements", "ytInitialPlayerResponse.playerAds", "ytInitialPlayerResponse.adSlots", "ytInitialData.**[?].adSlotRenderer", "ytInitialData.**[?].promotedSparklesWebRenderer"]
+    },
+    {
+      "url": "*://*.youtube.com/",
+      "paths": ["ytInitialData.**[?].richItemRenderer.content.adSlotRenderer", "ytInitialData.**[?].adSlotRenderer", "ytInitialData.**[?].richSectionRenderer.content.statementBannerRenderer"]
+    },
+    {
+      "url": "*://*.youtube.com/results*",
+      "paths": ["ytInitialData.**[?].adSlotRenderer", "ytInitialData.**[?].searchPyvRenderer", "ytInitialData.**[?].promotedVideoRenderer"]
+    }
+  ],
+  "guard": {
+    "player": ".html5-video-player",
+    "ad": ".ad-showing",
+    "video": "video",
+    "skip": [".ytp-skip-ad-button", ".ytp-ad-skip-button", ".ytp-ad-skip-button-modern"],
+    "wall": "ytd-enforcement-message-view-model"
+  }
+}

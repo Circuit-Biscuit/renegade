@@ -1,0 +1,27 @@
+{
+  "about": "The requests of an ad-heavy news article, in the order the page made them, with what Shield's layer 1 must do with each under rules.txt. Written by hand in the shape of a typical news page's request log, hosts in .example.",
+  "page": "https://www.news.example/world/2026/11/23/story",
+  "requests": [
+    { "url": "https://www.news.example/world/2026/11/23/story", "type": "main_frame", "expect": "allow" },
+    { "url": "https://static.news.example/css/site.css", "type": "stylesheet", "expect": "allow" },
+    { "url": "https://static.news.example/js/app.js", "type": "script", "expect": "allow" },
+    { "url": "https://fonts.cdn.example/serif.woff2", "type": "font", "expect": "allow" },
+    { "url": "https://img.news.example/photos/lead.jpg", "type": "image", "expect": "allow" },
+    { "url": "https://ad-server.example/tag/js/gpt.js", "type": "script", "expect": "block" },
+    { "url": "https://cdn.vendor.example/prebid.js", "type": "script", "expect": "block" },
+    { "url": "https://www.news.example/js/prebid.js", "type": "script", "expect": "allow" },
+    { "url": "https://bid.adexchange.example/openrtb2/auction", "type": "xmlhttprequest", "expect": "block" },
+    { "url": "https://sync.adexchange.example/usersync?gdpr=0", "type": "sub_frame", "expect": "block" },
+    { "url": "https://ad-server.example/pagead/ads?slot=top", "type": "sub_frame", "expect": "block" },
+    { "url": "https://ad-server.example/simgad/1234.png", "type": "image", "source": "https://ad-server.example/pagead/ads?slot=top", "expect": "block" },
+    { "url": "https://www.news.example/ads/banner-top.gif", "type": "image", "expect": "block" },
+    { "url": "https://www.news.example/ads/banner-policy.png", "type": "image", "expect": "allow" },
+    { "url": "https://analytics.example/collect.js", "type": "script", "expect": "block" },
+    { "url": "https://analytics.example/consent-check.js", "type": "script", "expect": "allow" },
+    { "url": "https://pixel.example/p.gif?ev=view", "type": "image", "expect": "block" },
+    { "url": "https://pixel.example/sdk.js", "type": "script", "expect": "allow" },
+    { "url": "https://recommend.example/widget.js", "type": "script", "expect": "block" },
+    { "url": "https://api.news.example/comments?story=1", "type": "xmlhttprequest", "expect": "allow" },
+    { "url": "https://video.news.example/clip.webm", "type": "media", "expect": "allow" }
+  ]
+}

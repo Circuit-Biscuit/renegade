@@ -1,0 +1,20 @@
+{
+  "api": "https://sponsor.ajay.app/api/skipSegments/",
+  "sites": ["youtube.com", "youtube-nocookie.com"],
+  "query": ["v"],
+  "paths": ["embed", "live"],
+  "player": ".html5-video-player",
+  "video": "video",
+  "ad": ".ad-showing",
+  "bar": ".ytp-progress-bar",
+  "categories": [
+    { "id": "sponsor", "label": "Sponsor", "color": "#00d400", "skip": true },
+    { "id": "selfpromo", "label": "Self-promotion", "color": "#ffff00", "skip": true },
+    { "id": "interaction", "label": "Interaction reminder", "color": "#cc00ff", "skip": false },
+    { "id": "intro", "label": "Intro", "color": "#00ffff", "skip": false },
+    { "id": "outro", "label": "Outro", "color": "#0202ed", "skip": false },
+    { "id": "preview", "label": "Preview", "color": "#008fd6", "skip": false },
+    { "id": "music_offtopic", "label": "Non-music section", "color": "#ff9900", "skip": false },
+    { "id": "filler", "label": "Filler", "color": "#7300ff", "skip": false }
+  ]
+}

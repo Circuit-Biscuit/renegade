@@ -1,0 +1,21 @@
+[Adblock Plus 2.0]
+! The lines of the filter lists that decide the requests in requests.json.
+
+! From easylist
+! Title: EasyList
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+||adsales.snidigital.com^
+
+! From easyprivacy
+! Title: EasyPrivacy
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+||adobedtm.com^$third-party,domain=~adobe.com|~costco.com
+@@||adobedtm.com^*/launch-$script,xmlhttprequest
+||buffet.identityservices.io^
+||yimg.com/wi/ytc.js
+||tru.am^
+
+! From stevenblack
+||dpm.demdex.net^

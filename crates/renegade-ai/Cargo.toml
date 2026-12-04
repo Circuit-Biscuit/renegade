@@ -1,0 +1,20 @@
+[package]
+name = "renegade-ai"
+description = "The AI core: the OpenAI-compatible provider, roles, and the one job queue every AI feature goes through, with its cache and spend cap."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+renegade-engine.workspace = true
+ring.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+ureq.workspace = true
+url.workspace = true
+zeroize.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,38 @@
+{
+  "manifest_version": 2,
+  "name": "Renegade",
+  "version": "1.0",
+  "description": "Shield's request verdicts and the vault's page agent in GeckoView: every request is asked of the app, and login fields tell it when they take the keyboard (docs/specs/android.md).",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "shield@renegade"
+    }
+  },
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "nativeMessaging",
+    "nativeMessagingFromContent",
+    "geckoViewAddons",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "vault-lib.js",
+        "vault.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

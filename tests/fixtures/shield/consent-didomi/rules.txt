@@ -1,0 +1,17 @@
+[Adblock Plus 2.0]
+! The lines of the filter lists that decide the requests in requests.json.
+
+! From easyprivacy
+! Title: EasyPrivacy
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+||googletagmanager.com^
+&gtm=*&tag_exp=
+||privacy-center.org^*/events
+||navattic.com/api/events/
+
+! From ublock-privacy
+! Title: uBlock filters – Privacy
+! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
+! Homepage: https://github.com/uBlockOrigin/uAssets
+||googletagmanager.com/gtm.js$script,redirect=googletagmanager_gtm.js:5,domain=~nerc.com

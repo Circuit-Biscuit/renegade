@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>S5 extensions</title>
+<body style="font: 14px system-ui; margin: 1.5em">
+<h2>S5 extensions: <span id="pane"></span></h2>
+<pre id="log"></pre>
+<script>
+const pane = new URLSearchParams(location.search).get('as');
+document.getElementById('pane').textContent = pane;
+const log = (name, value) => {
+  const line = 'SPIKE:s5 ' + name + ' ' + JSON.stringify(value);
+  console.log(line);
+  document.getElementById('log').textContent += line + '\n';
+};
+const outcome = async url => {
+  try { const r = await fetch(url); return r.status; } catch (e) { return 'blocked'; }
+};
+// The content script runs at document_start; give it and the service worker a moment.
+setTimeout(async () => {
+  const d = document.documentElement.dataset;
+  log('page', {
+    pane,
+    contentScript: d.renegadeContent || null,
+    visitsInThisProfile: d.renegadeVisits || null,
+    serviceWorkerReply: d.renegadeReply || null,
+    chromeScripting: d.renegadeScripting || null,
+    staticRule: await outcome('/blocked-by-dnr?x=' + Date.now()),
+    dynamicRule: await outcome('/blocked-by-dynamic-rule?x=' + Date.now()),
+    control: await outcome('/allowed?x=' + Date.now()),
+    // Only with --crx (an ad blocker is loaded): is a well-known ad script refused?
+    adServer: location.search.includes('adtest') ? await fetch('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', { mode: 'no-cors' })
+      .then(() => 'reached the network', () => 'blocked') : 'not tested',
+  });
+}, 2500);
+</script>
+</body>

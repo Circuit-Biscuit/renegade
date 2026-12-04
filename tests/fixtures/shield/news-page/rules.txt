@@ -1,0 +1,18 @@
+[Adblock Plus 2.0]
+! Title: Fixture rules for the news-page request log
+! Written for this fixture in EasyList syntax, in the shapes the real lists use.
+! Ad servers and exchanges
+||ad-server.example^
+||adexchange.example^$third-party
+||sync.adexchange.example^
+! Generic paths
+/ads/banner-
+/prebid.js$script,third-party
+! Analytics and pixels
+||analytics.example^$third-party
+||pixel.example^$image,ping
+! Recommendation widgets
+||recommend.example^$third-party
+! Exceptions the real lists carry for site functions
+@@||analytics.example/consent-check.js$script,domain=news.example
+@@||news.example/ads/banner-policy.png

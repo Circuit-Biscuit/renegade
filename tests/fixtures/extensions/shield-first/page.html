@@ -1,0 +1,13 @@
+<!doctype html><title>Shield first</title><body>Shield-first probe: the server prints the results.
+<script>
+const report = (what, data) => fetch('/report', { method: 'POST', body: JSON.stringify({ from: 'page', what, data }) });
+const tryFetch = url => fetch(url, { mode: 'no-cors', cache: 'no-store' }).then(r => 'loaded ' + r.type, e => 'refused ' + e.message);
+(async () => {
+  report('direct', await tryFetch('https://ad.doubleclick.net/favicon.ico?via=page'));
+  report('dnr-redirect', await tryFetch('/redirect-me?via=page'));
+  report('server-redirect', await tryFetch('/server-redirect'));
+  report('dnr-redirect-ok', await tryFetch('/redirect-ok?via=page'));
+  report('server-redirect-ok', await tryFetch('/server-redirect-ok'));
+  report('control', await tryFetch('https://example.org/?via=page'));
+})();
+</script>

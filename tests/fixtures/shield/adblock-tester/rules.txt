@@ -1,0 +1,75 @@
+[Adblock Plus 2.0]
+! The lines of the filter lists that decide the requests in requests.json.
+
+! From easylist
+! Title: EasyList
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+||adtago.s3.amazonaws.com^
+||advice-ads.s3.amazonaws.com^
+||pagead2.googlesyndication.com^
+||static.doubleclick.net^
+||adcolony.com^$third-party
+||media.net^$object,script,third-party,xmlhttprequest
+||static.ads-twitter.com^
+||ads.linkedin.com^
+||ads.yahoo.com^$~image
+||ad.xiaomi.com^
+||ad.intl.xiaomi.com^
+||samsungads.com^
+
+! From easyprivacy
+! Title: EasyPrivacy
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+||adservice.google.
+||googleadservices.com^$third-party
+||analytics.google.com^$third-party
+||google-analytics.com^$script,third-party,xmlhttprequest
+.google-analytics.com/
+||hotjar.com^$third-party
+||mouseflow.com^$third-party
+||freshmarketer.com^$third-party
+||luckyorange.com^$third-party
+||luckyorange.net^$third-party
+/stats.wp.com/*
+||bugsnag.com^$third-party
+||sentry-cdn.com^$third-party,domain=~sentry.dev|~sentry.io
+||getsentry.com^$third-party,domain=~sentry.dev|~sentry.io
+||pixel.facebook.com^
+||analytics.pointdrive.linkedin.com^
+||log.pinterest.com^
+||trk.pinterest.com^$third-party
+||events.reddit.com^
+||events.redditmedia.com^
+||analytics.tiktok.com^
+||analytics-sg.tiktok.com^
+||analytics.yahoo.com^
+||geo.yahoo.com^
+||extmaps-api.yandex.net^
+||adfox.yandex.ru^
+||data.hicloud.com^$third-party
+||logservice.hicloud.com^
+||logservice1.hicloud.com^
+||logbak.hicloud.com^
+||click.oneplus.cn^
+||smetrics.samsung.com^
+||nmetrics.samsung.com^
+||2o7.net^$third-party
+||analytics-api.samsunghealthcn.com^
+||metrics.icloud.com^
+||metrics.mzstatic.com^
+
+! From ublock-unbreak
+! Title: uBlock filters – Unbreak
+! Homepage: https://github.com/uBlockOrigin/uAssets
+! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
+||ads.pinterest.com^$3p
+||ads.youtube.com^$domain=~ads.youtube.com
+
+! From peter-lowe
+!Homepage:      https://pgl.yoyo.org/adservers/
+||googlesyndication.com^
+||doubleclick.net^
+||googleanalytics.com^
+||partnerads.ysm.yahoo.com^

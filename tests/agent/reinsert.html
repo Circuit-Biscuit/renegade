@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- The page agent's check (tests/agent/README.md), layer 3's attribution: reinsert.js keeps
+     putting back an ad a list's rule hides, and the agent must name it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page agent check: an ad put back</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 24px; }
+  .pass { color: #1a7f37; }
+  .fail { color: #c62828; font-weight: 600; }
+</style>
+</head>
+<body data-check="reinsert">
+<h1>Page agent check: an ad put back</h1>
+<p id="summary">Running… (about six seconds)</p>
+<ol id="results"></ol>
+<div id="slot"></div>
+<script type="module" src="check.js"></script>
+</body>
+</html>

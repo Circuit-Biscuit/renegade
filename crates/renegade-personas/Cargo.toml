@@ -1,0 +1,18 @@
+[package]
+name = "renegade-personas"
+description = "Personas: storage jars and the made-up people and devices they show the web."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+regex.workspace = true
+renegade-store.workspace = true
+ring.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

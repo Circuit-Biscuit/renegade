@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Renegade probe",
+  "version": "1.0",
+  "description": "A test extension: a content script, a service worker, a popup and chrome.storage.",
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_start" }],
+  "action": { "default_title": "Renegade probe", "default_popup": "popup.html" }
+}

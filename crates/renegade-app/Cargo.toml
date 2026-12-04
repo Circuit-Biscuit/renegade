@@ -1,0 +1,53 @@
+[package]
+name = "renegade-app"
+description = "The renegade binary: wiring, window, lifecycle."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+# The app is a library: the plain `renegade.exe` (src/main.rs) runs it unsandboxed, and the
+# sandboxed `renegade.dll` (crates/renegade-sandboxed) exports its `RunWinMain` (D21).
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "renegade"
+path = "src/main.rs"
+
+[features]
+sandbox = ["renegade-engine-cef/sandbox"]
+
+[dependencies]
+aes.workspace = true
+anyhow.workspace = true
+# The CRX3 package's signatures and the developer key in an extension's manifest (M9).
+base64.workspace = true
+cbc.workspace = true
+des.workspace = true
+log.workspace = true
+miniz_oxide.workspace = true
+renegade-ai.workspace = true
+serde.workspace = true
+renegade-engine.workspace = true
+renegade-engine-cef.workspace = true
+renegade-nav.workspace = true
+renegade-personas.workspace = true
+renegade-recipes.workspace = true
+renegade-shield.workspace = true
+renegade-store.workspace = true
+renegade-updater.workspace = true
+ring.workspace = true
+rusqlite.workspace = true
+renegade-vault.workspace = true
+serde_json.workspace = true
+# Command-line links and paths, checked and made file URLs (D166).
+url.workspace = true
+ruzstd.workspace = true
+whatlang.workspace = true
+windows-sys.workspace = true
+zeroize.workspace = true
+
+[lints]
+workspace = true

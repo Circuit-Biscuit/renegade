@@ -1,0 +1,41 @@
+{
+  "cores": [4, 8, 12, 16, 20, 24, 32],
+  "gpus": [
+    {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00005917) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "webgpuVendor": "intel",
+      "architecture": "gen-9"
+    },
+    {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00003E92) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "webgpuVendor": "intel",
+      "architecture": "gen-9"
+    },
+    {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "webgpuVendor": "intel",
+      "architecture": "gen-12lp"
+    },
+    {
+      "vendor": "Google Inc. (NVIDIA)",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F82) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "webgpuVendor": "nvidia",
+      "architecture": "turing"
+    },
+    {
+      "vendor": "Google Inc. (NVIDIA)",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "webgpuVendor": "nvidia",
+      "architecture": "ampere"
+    },
+    {
+      "vendor": "Google Inc. (AMD)",
+      "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "webgpuVendor": "amd",
+      "architecture": "gcn-5"
+    }
+  ]
+}

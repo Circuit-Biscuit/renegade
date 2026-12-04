@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- The page agent's check (tests/agent/README.md), the vault's fill: what
+     crates/renegade-vault/src/fill.js fills, and what it refuses to (the fill rules of
+     docs/specs/site-data-and-vault.md), plus the agent's word when a login field takes the
+     keyboard. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page agent check: the vault's fill</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 24px; }
+  .pass { color: #1a7f37; }
+  .fail { color: #c62828; font-weight: 600; }
+  form { margin: 8px 0; padding: 8px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+<h1>Page agent check: the vault's fill</h1>
+<p id="summary">Running…</p>
+<ol id="results"></ol>
+
+<form id="shown"><input type="email" autocomplete="username"><input type="password"><button>Sign in</button></form>
+<form id="none"><input type="text"><input type="password" style="display: none"></form>
+<form id="away"><input type="text"><input type="password" style="position: absolute; left: -9999px"></form>
+<form id="tiny"><input type="text"><input type="password" style="width: 0; height: 0; border: 0; padding: 0"></form>
+<form id="clear"><input type="text"><input type="password" style="opacity: 0"></form>
+<form id="join"><input type="email" value="me@site.test"><input type="password"><input type="password"></form>
+<form id="change"><input type="password" value="old"><input type="password"><input type="password"></form>
+<form id="marked"><input type="password" autocomplete="current-password" value="old"><input type="password" autocomplete="new-password"></form>
+<form id="sent"><input type="text" id="sent-user"><input type="password"><button>Sign in</button></form>
+
+<script type="module">
+  const get = async (path) => (await fetch(path, { cache: 'no-store' })).text();
+  const fill = (0, eval)(await get('/crates/renegade-vault/src/fill.js'));
+  const messages = [];
+  (0, eval)(await get('/crates/renegade-vault/src/agent.js'))((text) => messages.push(JSON.parse(text)));
+
+  const results = [];
+  const check = (name, ok, detail = '') => results.push({ name, ok, detail });
+  const $ = (id) => document.getElementById(id);
+  const fields = (id) => [...$(id).querySelectorAll('input')];
+  const origin = location.origin;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+  // The shown form, from its username field having the keyboard. (A window without the
+  // keyboard fires no focus events of its own: the check sends the one the agent hears.)
+  fields('shown')[0].focus();
+  fields('shown')[0].dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+  const focus = messages.find((m) => m.t === 'vault.focus');
+  check('a login field taking the keyboard is told, with its place', !!focus && focus.width > 0,
+    JSON.stringify(messages));
+  let said = fill(origin, 'me@site.test', 'pw', false);
+  check('a shown form is filled', said === 'filled' &&
+    fields('shown')[0].value === 'me@site.test' && fields('shown')[1].value === 'pw', said);
+
+  for (const id of ['none', 'away', 'tiny', 'clear']) {
+    fields(id)[0].focus();
+    said = fill(origin, 'me', 'pw', false);
+    check(`a hidden password field (${id}) is not filled`,
+      said !== 'filled' && fields(id).every((i) => i.value === ''), said);
+  }
+
+  fields('shown')[1].value = '';
+  fields('shown')[0].focus();
+  said = fill('https://another.test', 'me', 'pw', false);
+  check('another origin: nothing', said === 'another origin' && fields('shown')[1].value === '', said);
+
+  let submitted = false;
+  $('sent').addEventListener('submit', (e) => { e.preventDefault(); submitted = true; });
+  fields('sent')[0].focus();
+  said = fill(origin, 'me', 'pw', true);
+  check('"Sign in as": filled and sent', said === 'submitted' && submitted &&
+    $('sent-user').value === 'me', said);
+
+  // New passwords (the generator's): the new-password fields only, the username left alone.
+  const values = (id) => fields(id).map((i) => i.value);
+  fields('join')[1].dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+  const joinFocus = messages.filter((m) => m.t === 'vault.focus').pop();
+  check('a sign-up form is told as new', joinFocus?.new === true, JSON.stringify(joinFocus));
+  fields('join')[1].focus();
+  said = fill(origin, '', 'N3w!', false, true);
+  check('a sign-up form: both password fields', said === 'filled' &&
+    same(values('join'), ['me@site.test', 'N3w!', 'N3w!']), JSON.stringify(values('join')));
+  fields('change')[1].focus();
+  fill(origin, '', 'N3w!', false, true);
+  check('a change form: not the current password', same(values('change'), ['old', 'N3w!', 'N3w!']),
+    JSON.stringify(values('change')));
+  fields('marked')[1].focus();
+  fill(origin, '', 'N3w!', false, true);
+  check('a field marked new-password only', same(values('marked'), ['old', 'N3w!']),
+    JSON.stringify(values('marked')));
+  fields('shown')[1].dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+  const signInFocus = messages.filter((m) => m.t === 'vault.focus').pop();
+  check('a sign-in form is not new', signInFocus?.new === false, JSON.stringify(signInFocus));
+
+  const failed = results.filter((r) => !r.ok).length;
+  for (const r of results) {
+    const item = document.createElement('li');
+    item.className = r.ok ? 'pass' : 'fail';
+    item.textContent = `${r.ok ? 'PASS' : 'FAIL'} ${r.name}${r.ok ? '' : `: ${r.detail}`}`;
+    $('results').append(item);
+  }
+  $('summary').textContent = failed ? `${failed} failed` : 'All passed';
+  document.title = failed ? `FAIL ${failed}` : 'PASS';
+</script>
+</body>
+</html>

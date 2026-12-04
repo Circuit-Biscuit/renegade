@@ -1,0 +1,204 @@
+<!doctype html>
+<!-- Shell UI v0, served on renegade://shell/. Plain HTML, CSS and one ES module, no build step (D3).
+     The page content area (#content) is covered by the tab's own window; its size is reported to the app. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Renegade</title>
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="user.css">
+<script type="module" src="shell.js"></script>
+</head>
+<body class="shell">
+<!-- The horizontal tab strip (Settings › Tabs): the tabs and their buttons move here from the
+     sidebar, which then shows only while a pane is open. -->
+<nav id="strip" aria-label="Tabs" hidden>
+  <!-- Past the tabs' minimum width the strip scrolls (D159): these buttons, the wheel, and the
+       list of all tabs. They show only while the tabs do not fit. -->
+  <button id="strip-left" class="strip-scroll" type="button" title="Scroll tabs left" aria-label="Scroll tabs left" tabindex="-1" hidden>&#8249;</button>
+  <button id="strip-right" class="strip-scroll" type="button" title="Scroll tabs right" aria-label="Scroll tabs right" tabindex="-1" hidden>&#8250;</button>
+  <button id="all-tabs" type="button" title="All tabs" aria-label="All tabs" aria-haspopup="dialog" aria-expanded="false">&#9662;</button>
+</nav>
+<nav id="sidebar" aria-label="Tabs">
+  <div class="brand"><img src="logo.svg" alt="" width="18" height="18">Renegade</div>
+  <!-- Pinned tabs, a compact row; then the trails: each tab under the one it was opened from. -->
+  <ol id="pinned" aria-label="Pinned tabs"></ol>
+  <ol id="tabs"></ol>
+  <!-- A tab's menu (right-click, or the menu key): moves with their keys, pin, close. Beside the
+       row in the sidebar; with tabs along the top, a pane here, since the page covers the rest. -->
+  <div id="tab-menu" class="pane menu" role="menu" aria-label="Tab" hidden></div>
+  <!-- All tabs, found by title or address (D159): from the strip's button, since the strip
+       shows only some of them. -->
+  <section id="all-tabs-pane" class="pane" aria-label="All tabs" hidden>
+    <h2>Tabs · <span id="all-tabs-count"></span></h2>
+    <input id="all-tabs-find" type="search" placeholder="Find a tab" aria-label="Find a tab" autocomplete="off" spellcheck="false">
+    <ol id="all-tabs-list"></ol>
+  </section>
+  <!-- Triage: proposals for the open tabs, each a click, the last one undone with another. -->
+  <section id="triage" aria-label="Triage" hidden>
+    <h2>Triage <button id="triage-close" type="button" title="Not now" aria-label="Not now">×</button></h2>
+    <ol id="triage-list"></ol>
+    <button id="triage-undo" type="button" hidden></button>
+  </section>
+  <!-- Sessions the user saved: a trail saved and closed, reopened with a click. -->
+  <details id="sessions" hidden>
+    <summary>Sessions · <span id="sessions-count"></span></summary>
+    <ol id="sessions-list"></ol>
+  </details>
+  <!-- Windows closed while others stayed open, newest first (D167); a click opens one again. -->
+  <details id="closed-windows" hidden>
+    <summary>Closed windows · <span id="closed-windows-count"></span></summary>
+    <ol id="closed-windows-list"></ol>
+  </details>
+  <!-- The shelf: tabs closed, newest first, grouped by trail; a click puts one back. -->
+  <details id="shelf" hidden>
+    <summary>Shelf · <span id="shelf-count"></span></summary>
+    <ol id="shelf-list"></ol>
+  </details>
+  <!-- A peek: a link Shift+clicked, over the page. Esc closes it, Ctrl+Enter makes it a tab. -->
+  <section id="peek-pane" class="pane" aria-label="Peek" hidden>
+    <h2>Peek</h2>
+    <p id="peek-url" class="small"></p>
+    <div class="pane-actions">
+      <button id="peek-keep" type="button">Open as tab <kbd>Ctrl+Enter</kbd></button>
+      <button id="peek-close" type="button">Close <kbd>Esc</kbd></button>
+    </div>
+  </section>
+  <!-- A link asked for a new tab at an address already open: that tab, or another one. -->
+  <section id="duplicate-offer" class="pane" aria-label="Already open" hidden>
+    <h2>Already open in a tab</h2>
+    <p id="duplicate-what"></p>
+    <div class="pane-actions">
+      <button id="duplicate-switch" type="button">Switch to it</button>
+      <button id="duplicate-open" type="button">Open another</button>
+      <button id="duplicate-dismiss" type="button">Never mind</button>
+    </div>
+  </section>
+  <section id="login-warning" class="pane" role="alert" aria-label="Look-alike site" hidden>
+    <h2>Not filled</h2>
+    <p id="login-warning-text"></p>
+  </section>
+  <section id="login-offer" class="pane" aria-label="Save login" hidden>
+    <h2 id="login-heading"></h2>
+    <p id="login-who"></p>
+    <div class="pane-actions">
+      <button id="login-save" type="button"></button>
+      <button id="login-never" type="button">Never for this site</button>
+      <button id="login-dismiss" type="button">Not now</button>
+    </div>
+  </section>
+  <!-- The page translator (D177): "Translate this page?" for a page in a language that is not
+       the user's, and after a translation where it is and the way back. Takes no focus; the top
+       bar's translate button opens it again. -->
+  <section id="translate-offer" class="pane" aria-label="Translate" hidden>
+    <h2 id="translate-heading"></h2>
+    <p id="translate-what"></p>
+    <div class="pane-actions">
+      <button id="translate-go" type="button">Translate</button>
+      <button id="translate-original" type="button">Show original</button>
+      <button id="translate-dismiss" type="button">Not now</button>
+    </div>
+    <div id="translate-nevers" class="pane-actions">
+      <button id="translate-never-language" type="button"></button>
+      <button id="translate-never-site" type="button">Never translate this site</button>
+    </div>
+    <p id="translate-hint" class="pane-hint"></p>
+  </section>
+  <!-- A page asks where the user is (docs/specs/personas.md, "What sites are told"): the
+       persona's place is the default answer. -->
+  <section id="location-ask" class="pane" aria-label="Location question" hidden>
+    <h2 id="location-heading"></h2>
+    <div class="pane-actions">
+      <button id="location-place" type="button"></button>
+      <button id="location-real" type="button">Send my real location</button>
+      <button id="location-block" type="button">Don't allow</button>
+    </div>
+    <p id="location-hint" class="pane-hint"></p>
+  </section>
+  <!-- A space made or changed (D171): its name, symbol, colour and the persona its new tabs open
+       as. From the space row's +, or a space's menu. -->
+  <section id="space-pane" class="pane" aria-label="Space" hidden>
+    <h2 id="space-heading">New space</h2>
+    <form id="space-form">
+      <label>Name <input id="space-name" type="text" maxlength="80" autocomplete="off" spellcheck="false"></label>
+      <label>Symbol <input id="space-symbol" type="text" maxlength="16" size="4" autocomplete="off" placeholder="🏠"></label>
+      <div id="space-symbols" role="group" aria-label="Symbols"></div>
+      <div id="space-colours" class="swatches" role="radiogroup" aria-label="Colour"></div>
+      <label>Persona <select id="space-persona"></select></label>
+      <p class="pane-hint">New tabs here open as this persona. Any emoji: Win + . in the symbol field.</p>
+      <div class="pane-actions">
+        <button id="space-save" type="submit">Create</button>
+        <button id="space-cancel" type="button">Cancel</button>
+      </div>
+    </form>
+  </section>
+  <button id="new-tab" type="button" title="New tab (Ctrl+T)">New tab</button>
+  <button id="new-window" type="button" title="New window (Ctrl+N)">New window</button>
+  <!-- This window's tabs along the top or down the side (D165); new windows: Settings › Tabs. -->
+  <button id="tabs-side" type="button">Tabs on top</button>
+  <button id="settings" type="button" title="Settings">Settings</button>
+  <!-- The spaces (D171): the shelf, then one button per space (the window's lit), then +. A
+       click switches the window, a right-click opens the space's menu. With tabs along the top,
+       the row starts the strip. -->
+  <div id="spaces" role="toolbar" aria-label="Spaces">
+    <button id="space-shelf" type="button" title="Shelf: closed tabs" aria-label="Shelf: closed tabs"></button>
+    <span id="space-list"></span>
+    <button id="space-add" type="button" title="New space" aria-label="New space"></button>
+  </div>
+  <!-- The sidebar's edge: drag for its width, double-click for the default (D165). -->
+  <div id="sidebar-grip" role="separator" aria-orientation="vertical" aria-label="Sidebar width" title="Drag to resize; double-click for the default width" tabindex="0"></div>
+</nav>
+<header id="topbar">
+  <button id="back" type="button" title="Back" aria-label="Back">&#8592;</button>
+  <button id="forward" type="button" title="Forward" aria-label="Forward">&#8594;</button>
+  <button id="reload" type="button" title="Reload" aria-label="Reload">&#8635;</button>
+  <!-- The account chip: the showing tab's persona. A click opens the switcher. -->
+  <button id="persona" type="button" aria-haspopup="dialog" aria-expanded="false" hidden><span class="persona-dot"></span><span id="persona-label"></span></button>
+  <!-- The lock: the site card. -->
+  <button id="site" type="button" title="This site" aria-label="This site" aria-haspopup="dialog" aria-expanded="false" hidden>&#128274;</button>
+  <form id="address-form" role="search">
+    <input id="address" type="text" autocomplete="off" spellcheck="false"
+           role="combobox" aria-autocomplete="both" aria-expanded="false" aria-label="Address or search" placeholder="Search or type an address">
+  </form>
+  <!-- The vault: on a page that asks for a password, fill and send the persona's login. -->
+  <button id="sign-in-as" type="button" title="Fill in your saved login and sign in" hidden></button>
+  <!-- Bookmarks: the showing page kept (Ctrl+D), or no longer. -->
+  <button id="bookmark" type="button" hidden></button>
+  <!-- The page translator (D177): on a page in another language; lit while translated. A click
+       opens its pane. -->
+  <button id="translate" type="button" aria-expanded="false" hidden></button>
+  <!-- Scrub: the site's storage cleared in one click; the arrow opens the options. -->
+  <button id="scrub" type="button" title="Scrub this site: clear its storage and service workers, then reload (you stay signed in)" hidden>Scrub</button>
+  <button id="scrub-more" type="button" title="Scrub options" aria-label="Scrub options" aria-haspopup="dialog" aria-expanded="false" hidden>&#9662;</button>
+  <!-- The AI is working: for which feature, and where its data goes (rule 9). Said through #announce. -->
+  <span id="ai-working" hidden><span class="ai-dot"></span><span id="ai-working-label"></span></span>
+  <!-- Shield: what it did on this page; a click opens its panel. -->
+  <button id="shield" type="button" aria-haspopup="dialog" aria-expanded="false" hidden>
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 1 2.5 3v4.2c0 3.5 2.3 6.4 5.5 7.8 3.2-1.4 5.5-4.3 5.5-7.8V3z"/></svg>
+    <span id="shield-count"></span>
+  </button>
+  <button id="zoom" type="button" title="Back to 100 % (Ctrl+0)" hidden></button>
+  <!-- Downloads (D172): from this run's first, with a ring of their progress; opens
+       renegade://downloads, as Ctrl+J does. -->
+  <button id="downloads" type="button" hidden></button>
+  <!-- On a Chrome Web Store listing: Settings › Extensions asks whether to install it. -->
+  <button id="add-to-renegade" type="button" hidden>Add to Renegade</button>
+  <!-- The extensions tray: pinned extensions' buttons; the puzzle piece shows the others too.
+       A click opens the extension's popup, a right-click pins or unpins it. -->
+  <span id="extension-tray"></span>
+  <button id="extensions-more" type="button" title="Extensions" aria-label="Extensions" aria-expanded="false" hidden>&#129513;</button>
+  <!-- The window's own buttons (D160): the window has no title bar, the first row is one. Here
+       in the top bar, or at the end of the tab strip while it shows. Out of the Tab order, as
+       Windows' own are; Alt+Space opens the window's menu. -->
+  <div id="window-controls">
+    <button id="win-min" type="button" tabindex="-1" title="Minimize" aria-label="Minimize"></button>
+    <button id="win-max" type="button" tabindex="-1" title="Maximize" aria-label="Maximize"></button>
+    <button id="win-close" type="button" tabindex="-1" title="Close" aria-label="Close"></button>
+  </div>
+</header>
+<main id="content" aria-label="Page"></main>
+<!-- What changed, said to screen readers (shell.js, announce). -->
+<p id="announce" class="sr-only" role="status"></p>
+</body>
+</html>

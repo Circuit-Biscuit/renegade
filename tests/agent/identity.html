@@ -1,0 +1,89 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>identity check</title>
+<style>body { font: 14px system-ui; margin: 2em; } .fail { color: #b00; } .pass { color: #070; }</style>
+<h1>Identity layer 2</h1>
+<p>Checks what Renegade's identity script (<code>crates/renegade-personas/src/identity.js</code>) does in this page. Renegade only: in another browser nothing is perturbed, and the first check fails.</p>
+<ol id="checks"></ol>
+<script>
+const results = [];
+const check = (name, ok, detail = '') => {
+  results.push(ok);
+  const li = document.createElement('li');
+  li.className = ok ? 'pass' : 'fail';
+  li.textContent = `${ok ? 'PASS' : 'FAIL'} ${name}${detail ? `: ${detail}` : ''}`;
+  document.getElementById('checks').append(li);
+};
+
+const SIZE = 64, COLOUR = [12, 34, 56, 255];
+const canvas = new OffscreenCanvas(SIZE, SIZE);
+const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true });
+const clear = () => { gl.clearColor(...COLOUR.map((c) => c / 255), 1); gl.clear(gl.COLOR_BUFFER_BIT); };
+const read = () => { const out = new Uint8Array(SIZE * SIZE * 4); gl.readPixels(0, 0, SIZE, SIZE, gl.RGBA, gl.UNSIGNED_BYTE, out); return out; };
+// How many pixels differ from the colour, and the largest difference in a channel.
+const differ = (out) => {
+  let pixels = 0, most = 0;
+  for (let p = 0; p < out.length; p += 4) {
+    const d = Math.max(...[0, 1, 2, 3].map((i) => Math.abs(out[p + i] - COLOUR[i])));
+    if (d) pixels++;
+    most = Math.max(most, d);
+  }
+  return { pixels, most };
+};
+
+// 1. The default drawing buffer: what the page shows is read back perturbed, by one in a channel.
+clear();
+const shown = differ(read());
+check('a read of the drawing buffer is perturbed, by one at most', shown.pixels > 0 && shown.most === 1, JSON.stringify(shown));
+const again = read(), first = read();
+check('and the same way every time', again.every((b, i) => b === first[i]));
+
+// 2. A framebuffer object: read back exactly as drawn (rule 8).
+const fbo = gl.createFramebuffer(), texture = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, texture);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SIZE, SIZE, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+clear();
+const offscreen = differ(read());
+check('a framebuffer object is read back exactly', offscreen.pixels === 0, JSON.stringify(offscreen));
+
+// 3. GPU picking: each object's id in RGB, read back one pixel at a time under the "pointer".
+// Every pixel of the surface is an object of its own here.
+let wrong = 0;
+gl.enable(gl.SCISSOR_TEST);
+for (let y = 0; y < SIZE; y++) {
+  for (let x = 0; x < SIZE; x++) {
+    const id = y * SIZE + x + 1;
+    gl.scissor(x, y, 1, 1);
+    gl.clearColor((id & 255) / 255, (id >> 8) / 255, 0, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    const px = new Uint8Array(4);
+    gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    if (px[0] !== (id & 255) || px[1] !== id >> 8 || px[2] !== 0 || px[3] !== 255) wrong++;
+  }
+}
+gl.disable(gl.SCISSOR_TEST);
+check('picking from a framebuffer object finds every object', wrong === 0, `${wrong} of ${SIZE * SIZE} wrong`);
+
+// 4. The same, in a WebGL 1 context, whose binding is asked for by another name.
+const gl1 = new OffscreenCanvas(4, 4).getContext('webgl');
+const fbo1 = gl1.createFramebuffer(), texture1 = gl1.createTexture();
+gl1.bindTexture(gl1.TEXTURE_2D, texture1);
+gl1.texImage2D(gl1.TEXTURE_2D, 0, gl1.RGBA, 4, 4, 0, gl1.RGBA, gl1.UNSIGNED_BYTE, null);
+gl1.bindFramebuffer(gl1.FRAMEBUFFER, fbo1);
+gl1.framebufferTexture2D(gl1.FRAMEBUFFER, gl1.COLOR_ATTACHMENT0, gl1.TEXTURE_2D, texture1, 0);
+gl1.clearColor(...COLOUR.map((c) => c / 255), 1);
+gl1.clear(gl1.COLOR_BUFFER_BIT);
+const out1 = new Uint8Array(64);
+gl1.readPixels(0, 0, 4, 4, gl1.RGBA, gl1.UNSIGNED_BYTE, out1);
+check('WebGL 1: a framebuffer object is read back exactly', out1.every((b, i) => b === COLOUR[i % 4]));
+check('and asking for the binding left no error behind', gl1.getError() === gl1.NO_ERROR && gl.getError() === gl.NO_ERROR);
+
+// 5. Replaced functions still look native.
+const native = WebGLRenderingContext.prototype.readPixels.toString();
+check('readPixels looks native', native === 'function readPixels() { [native code] }', native);
+
+const failed = results.filter((ok) => !ok).length;
+document.title = failed ? `FAIL ${failed}` : 'PASS';
+</script>

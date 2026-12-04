@@ -1,0 +1,646 @@
+<!doctype html>
+<!-- renegade://settings/: the settings page. Sections in a left navigation, one shown at a time,
+     each setting a row (docs/specs/experience.md › Settings page, D122). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="user.css">
+<script type="module" src="choice.js"></script>
+<script type="module" src="settings.js"></script>
+<script type="module" src="ai.js"></script>
+<script type="module" src="extensions.js"></script>
+<script type="module" src="updates.js"></script>
+</head>
+<body class="settings">
+<nav class="side" aria-label="Settings">
+  <h1>Settings</h1>
+  <input id="settings-find" type="search" placeholder="Search settings" aria-label="Search settings" aria-keyshortcuts="/" autocomplete="off" spellcheck="false">
+  <a href="#s-general">General</a>
+  <a href="#s-search">Search</a>
+  <a href="#s-shield">Shield</a>
+  <a href="#s-privacy">Privacy and personas</a>
+  <a href="#s-vault">Vault</a>
+  <a href="#s-history">History and bookmarks</a>
+  <a href="#s-import">Import</a>
+  <a href="#s-extensions">Extensions</a>
+  <a href="#s-ai">AI</a>
+  <a href="#s-shortcuts">Shortcuts</a>
+  <a href="#s-gestures">Gestures</a>
+  <a href="#s-languages">Languages</a>
+  <a href="#s-nudges">Nudges</a>
+  <a href="#s-updates">Updates</a>
+  <a href="#s-about">About</a>
+</nav>
+<main>
+<p id="no-match" class="empty" hidden>No setting matches.</p>
+
+<section id="s-general">
+<h2>General</h2>
+<div class="row">
+  <div><span class="label">Default browser</span>
+    <span id="default-browser-hint" class="hint"></span></div>
+  <button id="make-default" type="button">Make default</button>
+</div>
+<div class="row">
+  <div><label class="label" for="theme">Theme</label>
+    <span class="hint">Dark is Renegade's own; Follow system matches Windows.</span></div>
+  <select id="theme">
+    <option value="dark">Dark</option>
+    <option value="light">Light</option>
+    <option value="system">Follow system</option>
+  </select>
+</div>
+<p id="theme-status" class="small" role="status"></p>
+<div class="row">
+  <div><span class="label">User stylesheet</span>
+    <span class="hint">Your CSS for Renegade's own pages. <code>--safe-mode</code> starts without it.</span></div>
+  <span><button id="user-css-show" type="button">Show file</button>
+  <button id="user-css-apply" type="button">Apply</button></span>
+</div>
+<p id="user-css-status" class="small" role="status"></p>
+<div class="row">
+  <div><label class="label" for="strip">Tabs along the top</label>
+    <span class="hint">Default for new windows: a row of tabs above the address bar instead of down the side. Each window switches its own with the button by New window.</span>
+    <details class="more"><summary>Learn more</summary><p>Down the side, a tab opened from another
+    sits under it and trails fold; along the top, every tab is one in the row.</p></details></div>
+  <input id="strip" type="checkbox" class="switch">
+</div>
+<p id="strip-status" class="small" role="status"></p>
+<div class="row">
+  <div><label class="label" for="stale-days">Dim a tab not looked at for</label>
+    <span class="hint">A dimmed tab still runs; it only looks older.</span></div>
+  <select id="stale-days">
+    <option value="1">a day</option>
+    <option value="3">3 days</option>
+    <option value="7">a week</option>
+    <option value="14">two weeks</option>
+  </select>
+</div>
+<div class="row">
+  <div><label class="label" for="shelve-days">Put a tab on the shelf after</label>
+    <span class="hint">Not looked at for that long; pinned tabs stay, and the sidebar's Shelf brings it back.</span></div>
+  <select id="shelve-days">
+    <option value="3">3 days</option>
+    <option value="7">a week</option>
+    <option value="14">two weeks</option>
+    <option value="30">30 days</option>
+    <option value="off">never</option>
+  </select>
+</div>
+<p id="ageing-status" class="small" role="status"></p>
+<div class="row stack">
+  <div><span class="label">Keep running in the background</span>
+    <span class="hint">Tabs of these sites are never frozen (a site's subdomains count with it).</span>
+    <details class="more"><summary>Learn more</summary><p>A tab you have not looked at for a while
+    is frozen: its page stops running until you show it again, which saves power. The two tabs you
+    looked at last keep running, and so does a tab that plays sound, is in a call, records the
+    camera, microphone or screen, or holds a connection to another browser. Every minute, frozen
+    tabs wake for a few seconds.</p></details></div>
+  <ul id="keep-running" class="items"></ul>
+  <p class="fields"><label for="keep-site" class="hidden">Site</label><input id="keep-site" placeholder="example.com">
+  <button id="keep-add" type="button">Keep running</button></p>
+</div>
+<p id="keep-status" class="small" role="status"></p>
+</section>
+
+<section id="s-search">
+<h2>Search</h2>
+<div class="row stack">
+  <div><span class="label">Search engine</span>
+    <span class="hint">Where the address bar sends what you type when it is not an address.</span></div>
+  <fieldset id="engines" class="choice">
+    <legend class="hidden">Search engine</legend>
+  </fieldset>
+</div>
+<p id="status" class="small" role="status"></p>
+<div class="row">
+  <div><label class="label" for="suggestions">Search suggestions</label>
+    <span class="hint">What you type goes to the search engine above, without cookies; off, it goes nowhere.</span>
+    <details class="more"><summary>Learn more</summary><p>Its suggestions are listed under the
+    places you go. Only plain completions are shown: never sponsored, trending or shopping ones.</p></details></div>
+  <input id="suggestions" type="checkbox" class="switch">
+</div>
+<p id="suggestions-status" class="small" role="status"></p>
+</section>
+
+<section id="s-shield">
+<h2>Shield</h2>
+<div class="row stack">
+  <div><span class="label">Filter lists</span>
+    <span class="hint">What Shield blocks ads and trackers with; a list that is off is not downloaded.</span>
+    <details class="more"><summary>Learn more</summary><p>Each list is downloaded from the people
+    who make it (or from a copy they keep elsewhere, when that fails) and kept up to date. Host lists
+    block every request to the names they list, a site's own included. The button next to the
+    address bar pauses Shield on one site.</p></details></div>
+  <fieldset id="lists" class="choice">
+    <legend class="hidden">Filter lists</legend>
+  </fieldset>
+  <p><button id="update-lists" type="button">Update now</button></p>
+</div>
+<p id="shield-status" class="small" role="status"></p>
+<div class="row stack">
+  <div><span class="label">Sponsor segments in videos</span>
+    <span class="hint">SponsorBlock's community marks; looked up without telling it which video you watch.</span>
+    <details class="more"><summary>Learn more</summary><p>Sponsor reads and other parts of YouTube
+    videos are shown on the progress bar, and skipped where you choose. To find a video's segments,
+    Renegade sends SponsorBlock only the first four characters of a fingerprint of the video's id
+    (its SHA-256 hash), which hundreds of videos share, and picks the video's own out of the answer.
+    The request carries no cookies. The Shield panel lists what was skipped; Undo, or a click on a
+    mark, goes back to it. A change applies from a video page's next load.</p>
+    <p>Segments from <a href="https://sponsor.ajay.app/">SponsorBlock</a>, made by its contributors
+    and shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p></details></div>
+  <fieldset id="sponsorblock" class="choice">
+    <legend class="hidden">Sponsor segments</legend>
+    <label><input type="radio" name="sponsorblock" value="skip"> Skip sponsor reads and self-promotion; mark intros, outros and the rest, each with a button to skip it</label>
+    <label><input type="radio" name="sponsorblock" value="mark"> Mark them all; skip nothing by itself</label>
+    <label><input type="radio" name="sponsorblock" value="off"> Off: look nothing up</label>
+  </fieldset>
+</div>
+<p id="sponsorblock-status" class="small" role="status"></p>
+<div class="row stack">
+  <div class="row-head"><div><label class="label" for="pack-updates">Update packs</label>
+    <span class="hint">Shield's rules, site fixes and search engines, signed, from Renegade's packs repository.</span>
+    <details class="more"><summary>Learn more</summary><p>Shield's data (its rules, tables and site
+    fixes), the filter lists' index, Cookie Monster's rules and the search engines come in packs.
+    Copies are built in; new versions are checked before they are used. Shield's data and the site
+    fixes change at once, the rest at the next start. A version that does not work is set aside, and
+    the one before it used again.</p></details></div>
+  <input id="pack-updates" type="checkbox" class="switch"></div>
+  <ul id="packs" class="small items"></ul>
+</div>
+<p id="pack-status" class="small" role="status"></p>
+<div class="row stack">
+  <div><span class="label">Site fixes</span>
+    <span class="hint">Recipes: a fix for one site each, used whenever that site loads.</span>
+    <details class="more"><summary>Learn more</summary><p>A recipe blocks or allows requests, hides
+    elements, or takes steps on the page, such as removing an overlay. It can do nothing outside its
+    site and cannot send anything anywhere; each is checked before it is kept. For now they are the
+    ones you import; Shield's own come later.</p></details></div>
+  <div id="recipes"></div>
+  <p id="no-recipes" class="empty">No site fixes yet.</p>
+  <details>
+    <summary>Import a recipe</summary>
+    <label for="recipe-json" class="small">A recipe's JSON. It is kept as yours, without any script it carries.</label>
+    <textarea id="recipe-json" rows="10" spellcheck="false"></textarea>
+    <p><button id="import-recipe" type="button">Import</button></p>
+  </details>
+</div>
+<p id="recipe-status" class="small" role="status"></p>
+</section>
+
+<section id="s-privacy">
+<h2>Privacy and personas</h2>
+<div class="row">
+  <div><label class="label" for="secure-dns">Secure DNS</label>
+    <span class="hint">Looks names up over an encrypted connection to the DNS server Windows uses, when it offers one.</span>
+    <details class="more"><summary>Learn more</summary><p>DNS over HTTPS. Off, names are looked up
+    the way the rest of Windows does.</p></details></div>
+  <input id="secure-dns" type="checkbox" class="switch">
+</div>
+<p id="privacy-status" class="small" role="status"></p>
+<div class="row stack">
+  <div><span class="label" id="sites">Site data</span>
+    <span class="hint">What each site keeps on this computer, in each persona: its storage and cookies.</span>
+    <details class="more"><summary>Learn more</summary><p>Storage is local storage, IndexedDB,
+    caches and service workers. Clearing deletes a site's storage and cookies, which signs you out of
+    it; its history and site fixes stay. A persona with no tab open is listed without sizes, and can
+    be cleared once a tab is open in it.</p></details></div>
+  <p class="fields"><label for="sites-find" class="hidden">Find</label><input id="sites-find" type="search" placeholder="Find a site">
+    <button id="sites-measure" type="button">Measure again</button>
+    <button id="sites-clear" type="button" class="danger" disabled>Clear selected</button></p>
+  <table id="sites-table">
+    <thead><tr>
+      <th><span class="hidden">Select</span></th>
+      <th><button type="button" data-sort="site">Site</button></th>
+      <th><button type="button" data-sort="label">Persona</button></th>
+      <th><button type="button" data-sort="bytes">Size</button></th>
+      <th><button type="button" data-sort="last">Last visit</button></th>
+    </tr></thead>
+    <tbody id="sites-rows"></tbody>
+  </table>
+</div>
+<p id="sites-status" class="small" role="status"></p>
+<div class="row stack" id="personas">
+  <div><span class="label">Personas</span>
+    <span class="hint">Each persona's symbol, and who it tells sites it is. Burners get a new identity every time and cannot be edited.</span>
+    <details class="more"><summary>Learn more</summary><p>The device each site is shown (cores,
+    graphics card, canvas) is worked out per site from the persona's secret and does not change
+    here. Regenerate fills the fields with a new character or home; nothing changes until you
+    save.</p></details></div>
+  <p class="small">Saved changes reach tabs opened afterwards; open tabs keep the old identity until
+    they close. Sites that saw the old home or location may notice the change.</p>
+  <div id="persona-editors"></div>
+</div>
+<p id="persona-status" class="small" role="status"></p>
+</section>
+
+<section id="s-vault">
+<h2 id="vault">Vault</h2>
+<p id="vault-state" class="hint"></p>
+<form id="unlock-form" class="fields" hidden>
+  <label>Master password <input id="unlock-password" type="password" autocomplete="off"></label>
+  <button type="submit" class="primary">Unlock</button>
+</form>
+<div class="row stack">
+  <div><span class="label">Master password</span>
+    <span class="hint">Without one, the vault opens with your Windows sign-in. Forgotten, it cannot be recovered.</span>
+    <details class="more"><summary>Learn more</summary><p>With one, the vault also asks for it when
+    Renegade starts and after 15 minutes without use, and before an export. Forgotten, the logins are
+    lost.</p></details></div>
+  <form id="master-form" class="fields">
+    <label id="master-current-label">Current master password <input id="master-current" type="password" autocomplete="off"></label>
+    <label>New (8 characters at least; empty to remove it) <input id="master-new" type="password" autocomplete="off"></label>
+    <button type="submit">Save master password</button>
+    <button id="lock-now" type="button">Lock now</button>
+  </form>
+</div>
+<p id="master-status" class="small" role="status"></p>
+<div class="row stack">
+  <div><span class="label">Import logins</span>
+    <span class="hint">A CSV export of Chrome, Edge, Firefox, Bitwarden or 1Password, or a file Renegade exported.</span>
+    <details class="more"><summary>Learn more</summary><p>Logins the vault has already are left out.</p></details></div>
+  <form id="import-form" class="fields">
+    <label>File <input id="import-file" type="file" accept=".csv,.json,text/csv,application/json"></label>
+    <label>Passphrase (a Renegade file only) <input id="import-passphrase" type="password" autocomplete="off"></label>
+    <button type="submit">Import</button>
+  </form>
+</div>
+<p id="logins-import-status" class="small" role="status"></p>
+<div class="row stack">
+  <div><span class="label">Export logins</span>
+    <span class="hint">Every login to your Downloads folder, encrypted or as CSV.</span>
+    <details class="more"><summary>Learn more</summary><p>An encrypted file under a passphrase you
+    choose, which Renegade imports again, or a CSV file that other password managers import. A CSV
+    file shows every password to whoever opens it, so it needs a master password set.</p></details></div>
+  <form id="export-form" class="fields">
+    <label>Master password (if set) <input id="export-password" type="password" autocomplete="off"></label>
+    <label>Passphrase for the encrypted file (8 characters at least) <input id="export-passphrase" type="password" autocomplete="off"></label>
+    <button id="export-encrypted" type="submit">Export encrypted file</button>
+    <button id="export-csv" type="button">Export CSV</button>
+  </form>
+</div>
+<p id="export-status" class="small" role="status"></p>
+<div class="row stack">
+  <div class="row-head"><div><label class="label" for="breach-check">Check against known breaches</label>
+    <span class="hint">The first 5 characters of each password's SHA-1 hash go to Have I Been Pwned (api.pwnedpasswords.com). Off by default.</span>
+    <details class="more"><summary>Learn more</summary><p>The health check always finds passwords
+    used for more than one login, and weak ones, on this computer. With this on, Have I Been Pwned
+    answers with every breached hash that starts the same way; the match is found here. The password
+    and its full hash never leave this computer.</p></details></div>
+  <input id="breach-check" type="checkbox" class="switch"></div>
+  <p><button id="health-check" type="button">Check passwords</button></p>
+  <ul id="health" class="items"></ul>
+</div>
+<p id="health-status" class="small" role="status"></p>
+<div class="row stack">
+  <div><span class="label">Suggested passwords</span>
+    <span class="hint">Drawn at random on this computer, under a sign-up or change-password field.</span>
+    <details class="more"><summary>Learn more</summary><p>The list under the password field puts it
+    in the form's new password fields, and it is kept when you save the login after signing up.</p></details></div>
+  <fieldset id="generator" class="fields">
+    <legend class="hidden">Suggested passwords</legend>
+    <label>Length <input id="generator-length" type="number" min="8" max="64" step="1"></label>
+    <label><input type="checkbox" name="generator" value="lower"> Lower case (a–z)</label>
+    <label><input type="checkbox" name="generator" value="upper"> Upper case (A–Z)</label>
+    <label><input type="checkbox" name="generator" value="digits"> Digits (0–9)</label>
+    <label><input type="checkbox" name="generator" value="symbols"> Symbols (! # $ % &amp; * + - . : = ? @ ^ _ ~)</label>
+  </fieldset>
+</div>
+<p id="generator-status" class="small" role="status"></p>
+<div class="row stack">
+  <div><span class="label">Saved details</span>
+    <span class="hint">Your real details for address and contact forms, encrypted in the vault; never filled by themselves.</span>
+    <details class="more"><summary>Learn more</summary><p>On a form's name, e-mail, phone or address
+    field, the list under it offers them; a click fills the form's visible fields, and nothing is sent
+    until you send it.</p></details></div>
+  <ul id="identities" class="items"></ul>
+  <details>
+    <summary>Add details</summary>
+    <form id="identity-form">
+      <fieldset class="fields">
+        <legend class="hidden">Add details</legend>
+        <label>Name for the list <input name="label" required maxlength="256" placeholder="Home"></label>
+        <label>First name <input name="given_name" maxlength="256" autocomplete="off"></label>
+        <label>Last name <input name="family_name" maxlength="256" autocomplete="off"></label>
+        <label>E-mail <input name="email" type="email" maxlength="256" autocomplete="off"></label>
+        <label>Phone <input name="phone" type="tel" maxlength="256" autocomplete="off"></label>
+        <label>Street <input name="street" maxlength="256" autocomplete="off"></label>
+        <label>City <input name="city" maxlength="256" autocomplete="off"></label>
+        <label>Postcode <input name="postcode" maxlength="256" autocomplete="off"></label>
+        <label>State, province or county <input name="region" maxlength="256" autocomplete="off"></label>
+        <label>Country <input name="country" maxlength="256" autocomplete="off"></label>
+      </fieldset>
+      <p><button type="submit">Save details</button></p>
+    </form>
+  </details>
+</div>
+<p id="identity-status" class="small" role="status"></p>
+</section>
+
+<section id="s-history">
+<h2>History and bookmarks</h2>
+<div class="row">
+  <div><label class="label" for="history-on">Keep a history</label>
+    <span class="hint">On this computer only, so the address bar can put the places you go first.</span>
+    <details class="more"><summary>Learn more</summary><p>Nothing in it is sent anywhere. Off,
+    nothing new is recorded. In the address bar's list, Shift+Delete deletes the place chosen with the
+    arrow keys from the history; a right-click on a place offers "Never suggest this site".</p></details></div>
+  <input id="history-on" type="checkbox" class="switch">
+</div>
+<div class="row">
+  <div><label class="label" for="history-days">Keep each visit for</label>
+    <span class="hint">Older visits are deleted for good, at start and every hour.</span></div>
+  <select id="history-days">
+    <option value="7">a week</option>
+    <option value="30">30 days</option>
+    <option value="90">90 days</option>
+    <option value="365">a year</option>
+    <option value="forever">ever</option>
+  </select>
+</div>
+<div id="never-suggest" class="row stack" hidden>
+  <div><span class="label">Never suggested</span>
+    <span class="hint">Sites the address bar leaves out.</span></div>
+  <ul id="never-sites" class="items"></ul>
+</div>
+<div class="row">
+  <div><span class="label">Downloads</span>
+    <span class="hint">The downloads list keeps 90 days, whatever the history keeps; clearing it or removing a download keeps the file. Open it with Ctrl+J: <a href="renegade://downloads/">Downloads</a>.</span></div>
+</div>
+<p id="history-status" class="small" role="status"></p>
+<div class="row stack">
+  <div><span class="label" id="bookmarks">Bookmarks</span>
+    <span class="hint">Kept with the star next to the address bar, or Ctrl+D; found there by title, address or folder.</span></div>
+  <ul id="bookmark-list" class="items"></ul>
+</div>
+<p id="bookmarks-status" class="small" role="status"></p>
+</section>
+
+<section id="s-import">
+<h2>Import from another browser</h2>
+<p class="hint">Bring your open tabs, bookmarks, history, sign-ins and passwords over from Chrome, Edge,
+Firefox and the like. Logins from a CSV file are under <a href="#s-vault">Vault</a>.</p>
+<p id="import-none" class="hint" hidden>No other browser was found on this computer.</p>
+<div id="import" class="row stack" hidden>
+  <div><span class="label">Import from another browser</span>
+    <span class="hint">Read from its files on this computer; nothing is sent anywhere.</span>
+    <details class="more"><summary>Learn more</summary><p>Open tabs become saved sessions, one per
+    window. Bookmarks you have already are skipped. The history comes for the days Renegade keeps
+    it, each page once, and not while the history is off. Sign-ins (cookies) keep you logged in, in
+    the persona you pick. Passwords go into the vault. Chrome and Edge protect newer sign-ins and
+    passwords with a key only they can open: those stay there, and Renegade says how many. Close
+    the browser first if it says a file is in use.</p></details></div>
+  <p class="fields"><label>From <select id="import-source"></select></label>
+    <label>Into <select id="import-persona"></select></label></p>
+  <p class="fields"><label><input id="import-tabs" type="checkbox" checked> Open tabs</label>
+    <label><input id="import-bookmarks" type="checkbox" checked> Bookmarks</label>
+    <label><input id="import-history" type="checkbox" checked> History</label>
+    <label><input id="import-cookies" type="checkbox" checked> Sign-ins</label>
+    <label><input id="import-passwords" type="checkbox" checked> Passwords</label></p>
+  <p class="fields"><button id="import-all" type="button" class="primary">Import everything</button>
+    <button id="import-go" type="button">Import what is ticked</button></p>
+</div>
+<div id="browser-import-status" class="small" role="status"></div>
+</section>
+
+<section id="s-extensions">
+<h2 id="extensions">Extensions</h2>
+<p class="hint">Chrome extensions (Manifest V3): other people's code with broad access, which Renegade cannot vouch for.</p>
+<details class="more"><summary>Learn more</summary><p>Each one runs in every persona, with its own
+storage in each: an extension you sign in to needs signing in once per persona. They do not run in
+burners.</p></details>
+<div class="add-box">
+  <label for="extension-store" class="hidden">The extension's Chrome Web Store address</label>
+  <input id="extension-store" placeholder="Paste an extension's Chrome Web Store address" autocomplete="off" spellcheck="false">
+  <button id="extension-store-go" type="button" class="primary">Add</button>
+  <label class="btn">.crx file<input id="extension-file" type="file" accept=".crx" class="hidden"></label>
+</div>
+<p id="extensions-restart" class="notice" hidden>Restart Renegade to finish: extensions are added and
+removed when it starts. Your tabs come back. <button id="extensions-restart-go" type="button" class="primary">Restart now</button></p>
+<div id="extension-list" class="ext-cards"></div>
+<div class="row">
+  <div><label class="label" for="extensions-updates">Check for updates daily</label>
+    <span class="hint">Sends the Chrome Web Store the ids and versions of the extensions installed from it.</span>
+    <details class="more"><summary>Learn more</summary><p>An update that asks for more waits for your yes.</p></details></div>
+  <button id="extensions-updates-go" type="button">Check now</button>
+  <input id="extensions-updates" type="checkbox" class="switch">
+</div>
+<div class="row">
+  <div><label class="label" for="extensions-developer">Developer mode</label>
+    <span class="hint">Load an unpacked extension from a folder.</span></div>
+  <input id="extensions-developer" type="checkbox" class="switch">
+</div>
+<div id="extension-folder-row" class="row stack" hidden>
+  <div><label class="label" for="extension-folder">Load unpacked</label>
+    <span class="hint">The folder's full path.</span></div>
+  <p class="fields"><input id="extension-folder" size="50" autocomplete="off" spellcheck="false">
+    <button id="extension-folder-go" type="button">Check</button></p>
+</div>
+<p id="extensions-status" class="small" role="status"></p>
+<dialog id="extension-check" aria-labelledby="extension-check-name">
+  <div class="ext-head"><span id="extension-check-icon" class="ext-icon" aria-hidden="true"></span>
+    <div><h2 id="extension-check-name"></h2><span id="extension-check-version" class="hint"></span></div></div>
+  <p class="hint">It can:</p>
+  <ul id="extension-check-asks" class="asks"></ul>
+  <p id="extension-check-text" class="hint"></p>
+  <div class="actions"><button id="extension-cancel" type="button">Cancel</button>
+    <button id="extension-install" type="button" class="primary">Install</button></div>
+</dialog>
+</section>
+
+<section id="s-ai">
+<h2 id="ai-heading">AI</h2>
+<p class="hint">Writes site fixes, rebuilds pages and sorts tabs. Every road is here, and you can switch between them.</p>
+<div id="ai" data-page="settings"></div>
+</section>
+
+<section id="s-shortcuts">
+<h2 id="shortcuts">Shortcuts</h2>
+<p class="hint">Change, then press the new key with Ctrl or Alt, or a function key (Esc to give up).</p>
+<details class="more"><summary>Learn more</summary><p>The shortcut's old keys go back to the page. A
+key another shortcut had leaves that one.</p></details>
+<table id="shortcut-table">
+  <thead><tr><th>Shortcut</th><th>Keys</th><th><span class="hidden">Actions</span></th></tr></thead>
+  <tbody id="shortcut-list"></tbody>
+</table>
+</section>
+
+<section id="s-gestures">
+<h2 id="gestures">Gestures</h2>
+<p class="hint">Hold the right mouse button, draw, let go. A right-click that does not move opens the menu as always.</p>
+<div class="row">
+  <div><label class="label" for="gestures-on">Mouse gestures</label>
+    <span class="hint">Strokes up, down, left and right, on web pages and Renegade's own. Esc while drawing gives up.</span>
+    <details class="more"><summary>Learn more</summary><p>Only your mouse draws a gesture: Renegade
+    reads it from Windows before the page does, so no page can set one off. The page still sees
+    the right button go down and up; after a gesture, the menu stays shut.</p></details></div>
+  <input id="gestures-on" type="checkbox" class="switch">
+</div>
+<div class="row">
+  <div><label class="label" for="gestures-trail">Show the trail</label>
+    <span class="hint">A faint line follows the stroke. The gesture's name shows by the pointer either way.</span></div>
+  <input id="gestures-trail" type="checkbox" class="switch">
+</div>
+<div class="row">
+  <div><label class="label" for="gestures-distance">Sensitivity</label>
+    <span class="hint">How far a stroke goes before it counts. Shorter is quicker; longer is harder to set off by accident.</span></div>
+  <select id="gestures-distance">
+    <option value="16">High (short strokes)</option>
+    <option value="30">Medium</option>
+    <option value="50">Low (long strokes)</option>
+  </select>
+</div>
+<div class="row">
+  <div><label class="label" for="gestures-alt">Draw with Alt and the left button too</label>
+    <span class="hint">An Alt+click that does not move still reaches the page.</span></div>
+  <input id="gestures-alt" type="checkbox" class="switch">
+</div>
+<div class="row">
+  <div><label class="label" for="gestures-rocker">Rocker gestures</label>
+    <span class="hint">Hold right and click left: Back. Hold left and click right: Forward.</span></div>
+  <input id="gestures-rocker" type="checkbox" class="switch">
+</div>
+<div class="row">
+  <div><label class="label" for="gestures-wheel">Switch tabs with the wheel</label>
+    <span class="hint">Turn the wheel while holding the right button.</span></div>
+  <input id="gestures-wheel" type="checkbox" class="switch">
+</div>
+<table id="gesture-table">
+  <thead><tr><th>Gesture</th><th>Does</th><th><span class="hidden">Actions</span></th></tr></thead>
+  <tbody id="gesture-list"></tbody>
+</table>
+<div class="row">
+  <div><label class="label" for="gesture-new">New gesture</label>
+    <span id="gesture-new-hint" class="hint">Pick what it does, then Draw, and draw it on this page with the right button.</span></div>
+  <div><select id="gesture-new"></select>
+    <button id="gesture-draw" type="button">Draw</button></div>
+</div>
+<p><button id="gestures-reset" type="button">Reset the gestures</button></p>
+<p id="gestures-status" class="small" role="status"></p>
+</section>
+
+<section id="s-languages">
+<h2 id="languages">Languages</h2>
+<div class="row">
+  <div><label class="label" for="translate-offer-on">Offer to translate pages</label>
+    <span class="hint">On a page in a language that is not one of yours, the top bar asks "Translate this page?"</span>
+    <details class="more"><summary>Learn more</summary><p>The page's language is read from the page
+    itself, on this computer. A translation changes only the page's text, in place, and "Show
+    original" puts it back. Which page you translated is not sent anywhere but to the translator
+    named in the offer.</p></details></div>
+  <input id="translate-offer-on" type="checkbox" class="switch">
+</div>
+<div class="row stack">
+  <div><span class="label">Your languages</span>
+    <span class="hint">Pages in these are never offered. Pages are translated to the first.</span></div>
+  <ul id="own-languages" class="items"></ul>
+  <p class="fields"><label for="language-add" class="hidden">Language</label><select id="language-add"></select>
+  <button id="language-add-go" type="button">Add</button></p>
+</div>
+<div class="row">
+  <div><label class="label" for="translate-device">Translate on this computer</label>
+    <span class="hint">Nothing of the page leaves this computer. Each language's model is
+    downloaded from Mozilla once, the first time a page needs it: about 15 to 35 MB.</span>
+    <details class="more"><summary>Learn more</summary><p>The translator is Bergamot, the one
+    Firefox uses, from Mozilla's servers, as are its models. Renegade checks each file against the
+    hash its pack names before it uses it. It translates between English and the languages there
+    are models for, and between two of them through English.</p></details></div>
+  <input id="translate-device" type="checkbox" class="switch">
+</div>
+<div id="translate-downloaded" class="row" hidden>
+  <div><span class="label">Translator files</span>
+    <span id="translate-downloaded-size" class="hint"></span></div>
+  <button id="translate-delete" type="button">Delete</button>
+</div>
+<div class="row">
+  <div><label class="label" for="translate-ai">Translate with AI</label>
+    <span id="translate-ai-hint" class="hint"></span></div>
+  <input id="translate-ai" type="checkbox" class="switch">
+</div>
+<div id="translate-never" class="row stack" hidden>
+  <div><span class="label">Never translated</span>
+    <span class="hint">Languages and sites you said never to translate.</span></div>
+  <ul id="never-translated" class="items"></ul>
+</div>
+<p id="translate-status" class="small" role="status"></p>
+</section>
+
+<section id="s-nudges">
+<h2 id="nudges">Nudges</h2>
+<div class="row">
+  <div><label class="label" for="nudges-on">Point out free alternatives</label>
+    <span class="hint">On the site of some paid apps, a card offers a free one instead. Once per app until you restart.</span>
+    <details class="more"><summary>Learn more</summary><p>The list of apps comes with Renegade's
+    packs; nothing is looked up to show the card. Continue goes on to the site, and "Don't ask
+    again" silences that app for good.</p></details></div>
+  <input id="nudges-on" type="checkbox" class="switch">
+</div>
+<div class="row stack">
+  <div><span class="label">Ask about</span>
+    <span class="hint">Untick an app to never be asked about it.</span></div>
+  <fieldset id="nudge-products" class="choice">
+    <legend class="hidden">Apps</legend>
+  </fieldset>
+</div>
+<p id="nudges-status" class="small" role="status"></p>
+</section>
+
+<p id="more" hidden></p>
+
+<section id="s-updates">
+<h2 id="updates">Updates</h2>
+<p id="updates-ready" class="notice" hidden><span id="updates-ready-text"></span>
+  <button id="updates-restart" type="button" class="primary">Restart now</button></p>
+<div class="row">
+  <div><span class="label">Renegade <span id="updates-version" class="mono"></span></span>
+    <span id="updates-status" class="hint" role="status"></span></div>
+  <button id="updates-install" type="button" class="primary" hidden>Install</button>
+  <button id="updates-check" type="button">Check now</button>
+</div>
+<div class="row">
+  <div><span class="label" id="updates-mode-label">Updates</span>
+    <span class="hint">Asks the update source once a day for a newer release.</span>
+    <details class="more"><summary>Learn more</summary><p>Only small patches to the files that
+changed are downloaded, checked against Renegade's update key, and built beside the version you
+run. The new version starts the next time Renegade starts; if it keeps failing, the one before it
+starts again. Ask first checks but downloads only when you press Install.</p></details></div>
+  <fieldset class="segmented" aria-labelledby="updates-mode-label">
+    <label><input type="radio" name="updates-mode" value="auto">Automatic</label>
+    <label><input type="radio" name="updates-mode" value="notify">Ask first</label>
+    <label><input type="radio" name="updates-mode" value="off">Off</label>
+  </fieldset>
+</div>
+<div class="row stack">
+  <div><span class="label">Update source</span>
+    <span class="hint">For a fork's builds: its own address and update key. Empty: Renegade's.</span></div>
+  <p class="fields"><label>Address<input id="updates-source" placeholder="https://" autocomplete="off" spellcheck="false"></label></p>
+  <label class="hint" for="updates-key">Public key (PEM)</label>
+  <textarea id="updates-key" rows="3" class="mono" spellcheck="false" placeholder="-----BEGIN PUBLIC KEY-----"></textarea>
+  <p class="fields"><button id="updates-source-go" type="button">Save</button>
+    <button id="updates-source-reset" type="button" class="ghost">Use Renegade's</button></p>
+</div>
+</section>
+
+<section id="s-about">
+<h2 id="about">About</h2>
+<div class="row">
+  <div><span class="label">Version</span></div>
+  <span id="about-version" class="mono"></span>
+</div>
+<div class="row">
+  <div><span class="label">Licence</span>
+    <span class="hint">Free software: use, study, change and share it under the same licence.</span></div>
+  <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0-or-later</a>
+</div>
+<div class="row" id="about-source-row" hidden>
+  <div><span class="label">Source code</span></div>
+  <a id="about-source"></a>
+</div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- The address bar's list, served on renegade://shell/list.html in a window of its own over the
+     tab (D16). It never has the keyboard: the shell's address bar does, and says which row the
+     arrow keys chose. A click picks a row. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Address bar list</title>
+<link rel="stylesheet" href="list.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="user.css">
+<script type="module" src="list.js"></script>
+</head>
+<body class="shell">
+<ol id="rows" role="listbox" aria-label="Suggestions"></ol>
+</body>
+</html>

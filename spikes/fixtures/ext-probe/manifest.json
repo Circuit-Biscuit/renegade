@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Renegade probe extension",
+  "version": "1.0",
+  "description": "Spike S5 fixture: exercises the extension APIs Renegade needs and reports to the local test server.",
+  "background": { "service_worker": "sw.js" },
+  "permissions": [
+    "storage", "tabs", "scripting", "declarativeNetRequest", "declarativeNetRequestFeedback",
+    "alarms", "contextMenus", "cookies", "webRequest", "webNavigation", "notifications", "sidePanel",
+    "offscreen", "downloads", "history", "bookmarks", "sessions", "topSites", "idle", "debugger",
+    "userScripts", "tabGroups", "search", "fontSettings", "privacy", "proxy", "system.display"
+  ],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "content_scripts": [
+    {
+      "matches": ["http://127.0.0.1/*", "http://localhost/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "Renegade probe",
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "options_page": "options.html",
+  "icons": { "32": "icon.png" },
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "static", "enabled": true, "path": "rules.json" }]
+  }
+}

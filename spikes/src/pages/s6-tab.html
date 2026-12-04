@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>tab</title>
+<body style="margin: 0; display: grid; place-items: center; height: 100vh; font: 48px system-ui; color: white">
+<div id="label"></div>
+<script>
+// A tab that keeps counting, so we can tell whether it lives on while not in the window.
+const tag = new URLSearchParams(location.search).get('tab');
+document.body.style.background = tag === 'a' ? '#3a6fb0' : '#b03a6f';
+let n = 0;
+setInterval(() => {
+  n++;
+  document.getElementById('label').textContent = 'Tab ' + tag.toUpperCase() + ' · ' + n;
+  if (n % 2 === 0) console.log('SPIKE:s6 tick ' + JSON.stringify({ tab: tag, n, visibility: document.visibilityState }));
+}, 1000);
+</script>
+</body>

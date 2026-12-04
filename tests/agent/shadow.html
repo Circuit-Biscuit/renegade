@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- The page agent's check (tests/agent/README.md), shadow DOM: list rules, procedural rules,
+     generic rules, ad labels and the cookie banner's last resort inside open shadow roots, and a
+     closed root left alone. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page agent check: shadow roots</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 24px; overflow: hidden; }
+  .pass { color: #1a7f37; }
+  .fail { color: #c62828; font-weight: 600; }
+</style>
+</head>
+<body data-check="shadow">
+<h1>Page agent check: shadow roots</h1>
+<p id="summary">Running… (about ten seconds)</p>
+<ol id="results"></ol>
+<div id="declared"><template shadowrootmode="open"><div class="shadow-ad" id="declared-ad">An ad in a root the page's HTML declares</div><p id="declared-story">A story beside it</p></template></div>
+<script type="module" src="check.js"></script>
+</body>
+</html>

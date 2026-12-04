@@ -1,0 +1,32 @@
+[
+  {
+    "videoID": "zzOtheraefm",
+    "segments": [
+      { "category": "sponsor", "actionType": "skip", "segment": [10, 20], "UUID": "0000000000000000000000000000000000000000000000000000000000000001", "videoDuration": 600, "locked": 0, "votes": 3, "description": "" }
+    ]
+  },
+  {
+    "videoID": "rnGdTest001",
+    "segments": [
+      { "category": "intro", "actionType": "skip", "segment": [0, 4.5], "UUID": "0000000000000000000000000000000000000000000000000000000000000002", "videoDuration": 420.5, "locked": 0, "votes": 1, "description": "" },
+      { "category": "sponsor", "actionType": "skip", "segment": [62.25, 105], "UUID": "0000000000000000000000000000000000000000000000000000000000000003", "videoDuration": 420.5, "locked": 1, "votes": 12, "description": "" },
+      { "category": "sponsor", "actionType": "mute", "segment": [150, 160], "UUID": "0000000000000000000000000000000000000000000000000000000000000004", "videoDuration": 420.5, "locked": 0, "votes": 0, "description": "" },
+      { "category": "exclusive_access", "actionType": "skip", "segment": [200, 210], "UUID": "0000000000000000000000000000000000000000000000000000000000000005", "videoDuration": 420.5, "locked": 0, "votes": 0, "description": "" },
+      { "category": "sponsor", "actionType": "skip", "segment": [250, 240], "UUID": "0000000000000000000000000000000000000000000000000000000000000006", "videoDuration": 420.5, "locked": 0, "votes": 0, "description": "" },
+      { "category": "sponsor", "actionType": "skip", "segment": ["270", 280], "UUID": "0000000000000000000000000000000000000000000000000000000000000007", "videoDuration": 420.5, "locked": 0, "votes": 0, "description": "" },
+      { "category": "selfpromo", "actionType": "skip", "segment": [300, 312.5], "UUID": "0000000000000000000000000000000000000000000000000000000000000008", "videoDuration": 420.5, "locked": 0, "votes": 2, "description": "" }
+    ]
+  },
+  {
+    "videoID": "not an id",
+    "segments": [
+      { "category": "sponsor", "actionType": "skip", "segment": [1, 2], "UUID": "0000000000000000000000000000000000000000000000000000000000000009", "videoDuration": 60, "locked": 0, "votes": 0, "description": "" }
+    ]
+  },
+  {
+    "videoID": "qqAnothapFn",
+    "segments": [
+      { "category": "outro", "actionType": "skip", "segment": [500, 540], "UUID": "000000000000000000000000000000000000000000000000000000000000000a", "videoDuration": 541, "locked": 0, "votes": 0, "description": "" }
+    ]
+  }
+]

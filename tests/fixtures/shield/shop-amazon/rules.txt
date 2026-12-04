@@ -1,0 +1,23 @@
+[Adblock Plus 2.0]
+! The lines of the filter lists that decide the requests in requests.json.
+
+! From easylist
+! Title: EasyList
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+||amazon-adsystem.com^
+?adspot_$domain=~sponichi.co.jp
+
+! From easyprivacy
+! Title: EasyPrivacy
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+://beacon.*/track
+/unagi.amazon.
+||advertising.amazon.dev/v1/ad-events/
+||amazon.com/1/events/$domain=~aws.amazon.com
+/uedata?
+||cloudfront.net/test.png
+
+! From stevenblack
+||aax-eu.amazon-adsystem.com^

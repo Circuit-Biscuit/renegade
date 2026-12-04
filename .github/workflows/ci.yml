@@ -1,0 +1,59 @@
+# Format, lints and tests. Windows builds the whole workspace (CEF included); Linux checks the
+# crates that need no CEF, as AGENTS rule 3 promises. One Windows job, caches for CEF and cargo,
+# and runs on pull requests and on main only (a push to a branch with a pull request would run
+# everything twice). The repository is public (D168), so its minutes are free; by hand still works.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  linux:
+    name: Linux (crates without CEF)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo fmt --all --check
+      - run: cargo clippy -p renegade-engine -p renegade-recipes -p renegade-store -p renegade-shield -p renegade-personas -p renegade-nav -p renegade-updater -p renegade-launcher -p renegade-vault -p renegade-ffi --all-targets -- -D warnings
+      - run: cargo test -p renegade-engine -p renegade-recipes -p renegade-store -p renegade-shield -p renegade-personas -p renegade-nav -p renegade-updater -p renegade-launcher -p renegade-vault -p renegade-ffi
+
+  windows:
+    name: Windows (whole workspace)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # CEF's C++ wrapper is built with CMake and Ninja; the image has CMake.
+      - run: choco install ninja --no-progress -y
+      # The CEF download (about 175 MB) goes to .cef (.cargo/config.toml); its version follows
+      # the cef crates in Cargo.lock.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cef
+          key: cef-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: cef-${{ runner.os }}-
+      # Two workspaces: the root one, and the sandboxed DLL's (D21), built into target/sandboxed.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: |
+            . -> target
+            crates/renegade-sandboxed -> ../../target/sandboxed
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+      # The form that ships: renegade.dll with CEF's sandbox, CEF's bootstrap as renegade.exe.
+      - run: cargo clippy --manifest-path crates/renegade-sandboxed/Cargo.toml --target-dir target/sandboxed -- -D warnings
+      - run: powershell -ExecutionPolicy Bypass -File scripts/build-sandboxed.ps1

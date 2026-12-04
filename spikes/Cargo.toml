@@ -1,0 +1,43 @@
+[package]
+name = "renegade-spikes"
+version = "0.0.0"
+edition = "2024"
+publish = false
+description = "Throwaway M0 engine spikes (S1-S4). Not part of the real workspace."
+
+# A workspace of its own: the real one excludes this folder, and in a checkout inside another
+# Rust workspace (a git worktree under the main checkout) cargo would otherwise go looking there.
+[workspace]
+
+# `cdylib` is only used with the `sandbox` feature: on Windows the sandbox needs the app as a
+# DLL loaded by CEF's bootstrap executable (see docs/spikes/S1-window-and-view.md).
+[lib]
+name = "renegade_spikes_lib"
+crate-type = ["rlib", "cdylib"]
+
+[features]
+sandbox = ["cef/sandbox"]
+
+[dependencies]
+cef = { version = "=156.7.0", default-features = false }
+serde_json = "=1.0.154"
+# ring is already in the dependency tree (a build tool of the cef crate) and verifies CRX3
+# signatures in S5. windows is the version the cef crate itself uses for accelerated OSR; it
+# captures pictures of the spike's own windows in S5 and S6 (see src/winshot.rs).
+ring = "=0.17.14"
+windows = { version = "=0.62.2", features = [
+    "Foundation",
+    "Graphics_Capture",
+    "Graphics_DirectX",
+    "Graphics_DirectX_Direct3D11",
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_System_WinRT_Direct3D11",
+    "Win32_System_WinRT_Graphics_Capture",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }

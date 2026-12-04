@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- The page agent's check (tests/agent/README.md), the vault's saved details: which fields the
+     agent tells the app about (crates/renegade-vault/src/agent.js), and what
+     crates/renegade-vault/src/contact.js fills, and refuses to (docs/specs/site-data-and-vault.md). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page agent check: the vault's saved details</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 24px; }
+  .pass { color: #1a7f37; }
+  .fail { color: #c62828; font-weight: 600; }
+  form { margin: 8px 0; padding: 8px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+<h1>Page agent check: the vault's saved details</h1>
+<p id="summary">Running…</p>
+<ol id="results"></ol>
+
+<form id="marked">
+  <input autocomplete="shipping given-name"><input autocomplete="family-name">
+  <input autocomplete="email" type="email"><input autocomplete="tel" type="tel">
+  <input autocomplete="street-address"><input autocomplete="postal-code"><input autocomplete="address-level2">
+  <select autocomplete="country"><option value="">Choose</option><option value="DE">Germany</option><option value="FR">France</option></select>
+  <input autocomplete="cc-number"><input name="coupon">
+  <input autocomplete="email" style="position: absolute; left: -9999px">
+  <input autocomplete="tel" type="hidden">
+</form>
+<form id="named">
+  <input name="first_name"><input name="lastName"><input name="user_email"><input name="zip"><input name="city">
+</form>
+
+<script type="module">
+  const get = async (path) => (await fetch(path, { cache: 'no-store' })).text();
+  const fill = (0, eval)(await get('/crates/renegade-vault/src/contact.js'));
+  const messages = [];
+  (0, eval)(await get('/crates/renegade-vault/src/agent.js'))((text) => messages.push(JSON.parse(text)));
+
+  const results = [];
+  const check = (name, ok, detail = '') => results.push({ name, ok, detail });
+  const $ = (id) => document.getElementById(id);
+  const values = (id) => [...$(id).querySelectorAll('input, select')].map((f) => f.value);
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const details = {
+    label: 'Home', given_name: 'Ada', family_name: 'Example', email: 'ada@example.test',
+    phone: '+1 555 0100', street: '1 Fixture Lane', city: 'Testville', postcode: '12345',
+    region: '', country: 'Germany',
+  };
+  // A window without the keyboard fires no focus events of its own: the check sends them.
+  const focusOn = (field) => {
+    field.focus();
+    field.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    return messages.filter((m) => m.t === 'vault.focus').pop();
+  };
+
+  const city = $('marked').querySelector('[autocomplete="address-level2"]');
+  check('an address field is told as contact', focusOn(city)?.contact === true);
+  const coupon = $('marked').querySelector('[name=coupon]');
+  const before = messages.length;
+  coupon.focus();
+  coupon.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+  check('another field is not told', messages.length === before, JSON.stringify(messages.slice(before)));
+
+  city.focus();
+  let said = fill(location.origin, details);
+  check('the marked form: each field what it asks for', same(values('marked'), [
+    'Ada', 'Example', 'ada@example.test', '+1 555 0100', '1 Fixture Lane', '12345', 'Testville',
+    'DE', '', '', '', '',
+  ]), `${said} ${JSON.stringify(values('marked'))}`);
+  check('nothing hidden or off-screen filled, no card or other field', said === 'filled 8', said);
+
+  const first = $('named').querySelector('[name=first_name]');
+  check('a field named like one is told as contact', focusOn(first)?.contact === true);
+  said = fill(location.origin, details);
+  check('the form without marks: by the fields\' names', same(values('named'), [
+    'Ada', 'Example', 'ada@example.test', '12345', 'Testville',
+  ]), `${said} ${JSON.stringify(values('named'))}`);
+
+  for (const field of $('named').querySelectorAll('input')) field.value = '';
+  first.focus();
+  said = fill('https://another.test', details);
+  check('another origin: nothing', said === 'another origin' && values('named').every((v) => !v), said);
+
+  const failed = results.filter((r) => !r.ok).length;
+  for (const r of results) {
+    const item = document.createElement('li');
+    item.className = r.ok ? 'pass' : 'fail';
+    item.textContent = `${r.ok ? 'PASS' : 'FAIL'} ${r.name}${r.ok ? '' : `: ${r.detail}`}`;
+    $('results').append(item);
+  }
+  $('summary').textContent = failed ? `${failed} failed` : 'All passed';
+  document.title = failed ? `FAIL ${failed}` : 'PASS';
+</script>
+</body>
+</html>

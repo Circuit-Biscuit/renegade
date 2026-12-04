@@ -1,0 +1,234 @@
+{
+  "about": "Seed copy of the nudges pack (docs/specs/nudges.md): paid products' sites and the free ArtCraft app offered instead. hosts are bare domains (a subdomain counts with its host); paths use * for any run of characters, and the entry with the longest matching path wins. Every alternative was checked on 2026-11-28: its page at getartcraft.com/apps lists installers.",
+  "nudges": [
+    {
+      "id": "photoshop",
+      "product": "Adobe Photoshop",
+      "hosts": [
+        "adobe.com"
+      ],
+      "paths": [
+        "/products/photoshop*"
+      ],
+      "alternative": {
+        "name": "PhotoCraft",
+        "url": "https://getartcraft.com/apps/photocraft"
+      }
+    },
+    {
+      "id": "illustrator",
+      "product": "Adobe Illustrator",
+      "hosts": [
+        "adobe.com"
+      ],
+      "paths": [
+        "/products/illustrator*"
+      ],
+      "alternative": {
+        "name": "VectorCraft",
+        "url": "https://getartcraft.com/apps/vectorcraft"
+      }
+    },
+    {
+      "id": "premiere",
+      "product": "Adobe Premiere Pro",
+      "hosts": [
+        "adobe.com"
+      ],
+      "paths": [
+        "/products/premiere*"
+      ],
+      "alternative": {
+        "name": "FilmCraft",
+        "url": "https://getartcraft.com/apps/filmcraft"
+      }
+    },
+    {
+      "id": "lightroom",
+      "product": "Adobe Lightroom",
+      "hosts": [
+        "adobe.com"
+      ],
+      "paths": [
+        "/products/photoshop-lightroom*",
+        "/products/lightroom*"
+      ],
+      "alternative": {
+        "name": "LightCraft",
+        "url": "https://getartcraft.com/apps/lightcraft"
+      }
+    },
+    {
+      "id": "acrobat",
+      "product": "Adobe Acrobat",
+      "hosts": [
+        "adobe.com"
+      ],
+      "paths": [
+        "/acrobat*",
+        "/products/acrobat*"
+      ],
+      "alternative": {
+        "name": "PdfCraft",
+        "url": "https://getartcraft.com/apps/pdfcraft"
+      }
+    },
+    {
+      "id": "after-effects",
+      "product": "Adobe After Effects",
+      "hosts": [
+        "adobe.com"
+      ],
+      "paths": [
+        "/products/aftereffects*"
+      ],
+      "alternative": {
+        "name": "EffectCraft",
+        "url": "https://getartcraft.com/apps/effectcraft"
+      }
+    },
+    {
+      "id": "animate",
+      "product": "Adobe Animate",
+      "hosts": [
+        "adobe.com"
+      ],
+      "paths": [
+        "/products/animate*"
+      ],
+      "alternative": {
+        "name": "AniCraft",
+        "url": "https://getartcraft.com/apps/anicraft"
+      }
+    },
+    {
+      "id": "indesign",
+      "product": "Adobe InDesign",
+      "hosts": [
+        "adobe.com"
+      ],
+      "paths": [
+        "/products/indesign*"
+      ],
+      "alternative": {
+        "name": "DesignCraft",
+        "url": "https://getartcraft.com/apps/designcraft"
+      }
+    },
+    {
+      "id": "xd",
+      "product": "Adobe XD",
+      "hosts": [
+        "adobe.com"
+      ],
+      "paths": [
+        "/products/xd*"
+      ],
+      "alternative": {
+        "name": "FigCraft",
+        "url": "https://getartcraft.com/apps/figcraft"
+      }
+    },
+    {
+      "id": "audition",
+      "product": "Adobe Audition",
+      "hosts": [
+        "adobe.com"
+      ],
+      "paths": [
+        "/products/audition*"
+      ],
+      "alternative": {
+        "name": "SoundCraft",
+        "url": "https://getartcraft.com/apps/soundcraft"
+      }
+    },
+    {
+      "id": "substance-painter",
+      "product": "Adobe Substance 3D Painter",
+      "hosts": [
+        "adobe.com"
+      ],
+      "paths": [
+        "/products/substance3d/apps/painter*",
+        "/products/substance3d-painter*"
+      ],
+      "alternative": {
+        "name": "TextureCraft",
+        "url": "https://getartcraft.com/apps/texturecraft"
+      }
+    },
+    {
+      "id": "substance-designer",
+      "product": "Adobe Substance 3D Designer",
+      "hosts": [
+        "adobe.com"
+      ],
+      "paths": [
+        "/products/substance3d/apps/designer*",
+        "/products/substance3d-designer*"
+      ],
+      "alternative": {
+        "name": "MaterialCraft",
+        "url": "https://getartcraft.com/apps/materialcraft"
+      }
+    },
+    {
+      "id": "autocad",
+      "product": "AutoCAD",
+      "hosts": [
+        "autodesk.com"
+      ],
+      "paths": [
+        "/products/autocad*",
+        "/*/products/autocad*"
+      ],
+      "alternative": {
+        "name": "CADCraft",
+        "url": "https://getartcraft.com/apps/cadcraft"
+      }
+    },
+    {
+      "id": "word",
+      "product": "Microsoft Word",
+      "hosts": [
+        "microsoft.com"
+      ],
+      "paths": [
+        "/*/microsoft-365/word*"
+      ],
+      "alternative": {
+        "name": "WordCraft",
+        "url": "https://getartcraft.com/apps/wordcraft"
+      }
+    },
+    {
+      "id": "powerpoint",
+      "product": "Microsoft PowerPoint",
+      "hosts": [
+        "microsoft.com"
+      ],
+      "paths": [
+        "/*/microsoft-365/powerpoint*"
+      ],
+      "alternative": {
+        "name": "DeckCraft",
+        "url": "https://getartcraft.com/apps/deckcraft"
+      }
+    },
+    {
+      "id": "excel",
+      "product": "Microsoft Excel",
+      "hosts": [
+        "microsoft.com"
+      ],
+      "paths": [
+        "/*/microsoft-365/excel*"
+      ],
+      "alternative": {
+        "name": "GridCraft",
+        "url": "https://getartcraft.com/apps/gridcraft"
+      }
+    }
+  ]
+}

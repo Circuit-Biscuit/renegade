@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- The page agent's check (tests/agent/README.md), the verifier: a list's rule that hides the
+     article, an anti-adblock wall over a page it keeps from scrolling, a script that calls an
+     analytics function Shield refused. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page agent check: the verifier</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 24px; overflow: hidden; }
+  .pass { color: #1a7f37; }
+  .fail { color: #c62828; font-weight: 600; }
+  #adblock-wall { position: fixed; inset: 0; background: rgb(255 255 255 / 95%); padding: 40px; }
+  .tall { height: 3000px; }
+</style>
+</head>
+<body data-check="verifier">
+<h1>Page agent check: the verifier</h1>
+<p id="summary">Running… (about five seconds)</p>
+<ol id="results"></ol>
+<div id="article" class="article-body"></div>
+<div class="tall"></div>
+<div id="adblock-wall">We noticed you use an ad blocker. Please disable your ad blocker to read on.</div>
+<script>
+  // The article: a long text, which a list's rule hides by mistake.
+  document.getElementById('article').textContent = 'The article. '.repeat(400);
+  // The page's own code calls the analytics function a refused script would have defined.
+  setTimeout(() => ga('send', 'pageview'), 800);
+</script>
+<script type="module" src="check.js"></script>
+</body>
+</html>

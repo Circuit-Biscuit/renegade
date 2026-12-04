@@ -1,0 +1,45 @@
+/* The panes: the popups' (panel.html, D146) and the offers left in the sidebar (shell.css). */
+.pane { border-top: 1px solid var(--line); padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 8px; flex: none; max-height: 60%; overflow-y: auto; animation: pane-in var(--slow) var(--ease); }
+@keyframes pane-in { from { opacity: 0; transform: translateY(4px); } }
+.pane h2 { margin: 0; font-size: var(--text-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); }
+.pane h3 { margin: 6px 0 0; font-size: var(--text-xs); font-weight: 600; color: var(--dim); }
+#site-name, #report-site, #panel-site, #persona-heading span, #scrub-site, #card-site { text-transform: none; letter-spacing: 0; color: var(--text); }
+#login-warning h2 { color: var(--danger); }
+.pane p { margin: 0; overflow-wrap: anywhere; }
+.pane .small, .pane-hint { font-size: var(--text-xs); color: var(--dim); }
+/* A hint (D106) or Forge's offer (D107): one dim line; its answers are links, the AI's in the accent. */
+.ai-hint { font-size: var(--text-xs); color: var(--dim); }
+.ai-hint button { padding: 0; font: inherit; color: var(--muted); background: none; border: 0; cursor: pointer; }
+.ai-hint button:hover, .ai-hint button:focus-visible { color: var(--text); text-decoration: underline; }
+.ai-hint button:is([data-answer="enable"], [data-answer="fix"], [data-answer="rebuild"]) { color: var(--accent); }
+.ai-hint button:disabled { opacity: 0.45; text-decoration: none; }
+.ai-hint button + button { margin-left: 8px; }
+.pane label { display: flex; align-items: center; gap: 8px; min-height: 24px; color: var(--muted); }
+.pane label:has(:checked) { color: var(--text); }
+.pane input[type="checkbox"], .pane input[type="radio"] { margin: 0; accent-color: var(--accent); }
+.pane select, #scrub-preset-name, #report-note {
+  height: 28px; padding: 0 8px; font: inherit; color: var(--text);
+  background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius); outline: none;
+}
+.pane select:focus, #scrub-preset-name:focus, #report-note:focus { border-color: var(--accent); }
+#scrub-panel label select { margin-left: auto; }
+#scrub-preset-name { flex: 1; min-width: 0; }
+#report-note { height: auto; min-height: 64px; padding: 6px 8px; resize: vertical; }
+.pane-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.pane-actions button { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: var(--radius); background: var(--raised); border: 1px solid var(--line-strong); }
+.pane-actions button:hover:not(:disabled) { background: var(--hover); }
+.pane-actions button:disabled { opacity: 0.45; }
+/* The pane's main action: the accent. */
+#report-save, #nudge-go, #scrub-panel button[type="submit"], #login-save, #duplicate-switch, #peek-keep, #location-place { color: var(--on-accent); background: var(--accent); border-color: var(--accent); font-weight: 500; }
+#report-save:hover:not(:disabled), #nudge-go:hover, #scrub-panel button[type="submit"]:hover, #login-save:hover, #duplicate-switch:hover, #peek-keep:hover, #location-place:hover { background: var(--accent-hover); }
+.pane-actions kbd { background: transparent; border-color: currentColor; color: inherit; opacity: 0.7; }
+#report-status { font-size: var(--text-xs); color: var(--dim); }
+#report-status:empty, #panel-summary:empty, #panel-consent:empty { display: none; }
+.pane details summary { color: var(--muted); list-style: none; }
+.pane details summary::before { content: "›"; display: inline-block; width: 12px; transition: transform var(--fast) var(--ease); }
+.pane details[open] summary::before { transform: rotate(90deg); }
+.pane details summary:hover { color: var(--text); }
+.pane details ol { list-style: none; margin: 4px 0 0; padding: 0; font-size: var(--text-sm); }
+.pane details li { display: flex; gap: 8px; padding: 2px 0; }
+.pane details li span:first-child { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--mono); font-size: var(--text-xs); color: var(--muted); }
+.pane details li span:last-child { color: var(--dim); font-variant-numeric: tabular-nums; }

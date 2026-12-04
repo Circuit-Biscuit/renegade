@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- The page agent's check (tests/agent/README.md), the vault's part: what
+     crates/renegade-vault/src/agent.js tells the app about sign-ins. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page agent check: the vault</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 24px; }
+  .pass { color: #1a7f37; }
+  .fail { color: #c62828; font-weight: 600; }
+  form, div.login { margin: 8px 0; padding: 8px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+<h1>Page agent check: the vault</h1>
+<p id="summary">Running… (about two seconds)</p>
+<ol id="results"></ol>
+
+<form id="sign-in">
+  <input id="note" type="text" value="not the username">
+  <input type="email" autocomplete="username" value="me@site.test">
+  <input type="password" value="pw1">
+  <button>Sign in</button>
+</form>
+<form id="change">
+  <input type="email" value="you@site.test">
+  <input type="password" value="old">
+  <input type="password" value="new2">
+  <input type="password" value="new2">
+  <button>Change password</button>
+</form>
+<form id="empty">
+  <input type="text" value="nobody">
+  <input type="password" value="">
+  <button>Sign in</button>
+</form>
+<div class="login" id="formless">
+  <input type="text" value="formless-user">
+  <input type="password" value="pw3">
+  <span role="button" id="go">Sign in</span>
+</div>
+
+<script type="module">
+  const messages = [];
+  const send = (text) => messages.push(JSON.parse(text));
+  const source = await fetch('/crates/renegade-vault/src/agent.js', { cache: 'no-store' });
+  const script = await source.text();
+  (0, eval)(script)(send);
+  for (const form of document.forms) form.addEventListener('submit', (e) => e.preventDefault());
+
+  const results = [];
+  const check = (name, ok, detail = '') => results.push({ name, ok, detail });
+  const take = () => messages.splice(0);
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+  document.getElementById('sign-in').requestSubmit();
+  let got = take();
+  check('a sign-in form: the marked username and the password', same(got, [
+    { t: 'vault.submit', username: 'me@site.test', password: 'pw1' },
+  ]), JSON.stringify(got));
+
+  document.getElementById('change').requestSubmit();
+  got = take();
+  check('a change form: the new password', same(got, [
+    { t: 'vault.submit', username: 'you@site.test', password: 'new2' },
+  ]), JSON.stringify(got));
+
+  document.getElementById('empty').requestSubmit();
+  got = take();
+  check('no password typed: nothing', got.length === 0, JSON.stringify(got));
+
+  document.getElementById('go').click();
+  got = take();
+  check('a sign-in without a form: the click', same(got, [
+    { t: 'vault.submit', username: 'formless-user', password: 'pw3' },
+  ]), JSON.stringify(got));
+
+  await wait(700);
+  got = take();
+  check('password fields still shown: no word yet', got.length === 0, JSON.stringify(got));
+  for (const input of document.querySelectorAll('input[type="password"]')) input.remove();
+  await wait(700);
+  got = take();
+  check('the password fields gone: settled without one', same(got, [
+    { t: 'vault.settled', password: false },
+  ]), JSON.stringify(got));
+
+  const failed = results.filter((r) => !r.ok).length;
+  const list = document.getElementById('results');
+  for (const r of results) {
+    const item = document.createElement('li');
+    item.className = r.ok ? 'pass' : 'fail';
+    item.textContent = `${r.ok ? 'PASS' : 'FAIL'} ${r.name}${r.ok ? '' : `: ${r.detail}`}`;
+    list.append(item);
+  }
+  document.getElementById('summary').textContent = failed ? `${failed} failed` : 'All passed';
+  document.title = failed ? `FAIL ${failed}` : 'PASS';
+</script>
+</body>
+</html>

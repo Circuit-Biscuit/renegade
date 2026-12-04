@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renegade: the browser that takes your side</title>
+<meta name="description" content="Go Renegade. No ads. No trackers. No cookie banners. No mercy. A free, open-source web browser for Windows that protects your identity.">
+<meta name="referrer" content="no-referrer">
+<!-- Renegade's own promise: this page loads nothing from anyone else. No fonts, no CDN, no analytics. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'none'">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Renegade: the browser that takes your side">
+<meta property="og:description" content="No ads. No trackers. No cookie banners. No mercy.">
+<meta property="og:image" content="https://circuit-biscuit.github.io/renegade/shots/shield.webp">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+  /* Tokens from ui/base.css: anthracite surfaces, one orange-to-red accent. */
+  :root {
+    --bg: #131315; --surface: #1a1a1d; --raised: #222226; --line: #2e2e34;
+    --text: #ececee; --muted: #a1a1aa;
+    --accent: #ff7a1a; --red: #f4423c; --on-accent: #131315;
+    --grad: linear-gradient(120deg, #ff7a1a, #f4423c);
+    --font: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+    --max: 1120px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  ::selection { background: rgb(255 122 26 / 0.35); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  /* Top bar */
+  nav { position: sticky; top: 0; z-index: 10; background: rgb(19 19 21 / 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; text-decoration: none; letter-spacing: -0.01em; }
+  .brand img { width: 30px; height: 30px; }
+  nav .links { margin-left: auto; display: flex; gap: 22px; align-items: center; font-size: 15px; }
+  nav .links a { text-decoration: none; color: var(--muted); }
+  nav .links a:hover { color: var(--text); }
+  nav .links .btn { color: var(--on-accent); }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 8px; font-weight: 700; text-decoration: none; border: 1px solid var(--line); background: var(--raised); color: var(--text); transition: transform 120ms, filter 120ms, background 120ms; }
+  .btn:hover { background: #2a2a2f; }
+  .btn.primary { background: var(--grad); border: 0; color: var(--on-accent); }
+  .btn.primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn.small { padding: 8px 14px; font-size: 14px; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  /* Hero */
+  .hero { padding: 96px 0 64px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: -40% 10% auto; height: 520px; background: radial-gradient(closest-side, rgb(255 104 56 / 0.18), transparent); pointer-events: none; }
+  .hero .mark { width: 88px; height: 88px; margin: 0 auto 28px; }
+  h1 { font-size: clamp(56px, 11vw, 128px); line-height: 0.92; letter-spacing: -0.045em; margin: 0; font-weight: 800; }
+  .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .slogan { font-size: clamp(22px, 3.6vw, 36px); font-weight: 700; letter-spacing: -0.02em; margin: 24px 0 0; line-height: 1.2; }
+  .slogan span { white-space: nowrap; }
+  .lede { color: var(--muted); max-width: 620px; margin: 20px auto 0; font-size: 18px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 36px; }
+  .cta .btn.primary { font-size: 18px; padding: 18px 30px; }
+  .fine { color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+  .shot { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); box-shadow: 0 30px 80px rgb(0 0 0 / 0.5); }
+  .hero .shot { margin: 64px auto 0; max-width: 1040px; }
+
+  /* Promises */
+  section { padding: 88px 0; }
+  .eyebrow { font: 700 13px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); margin: 0 0 14px; }
+  h2 { font-size: clamp(34px, 5.4vw, 60px); line-height: 1.02; letter-spacing: -0.035em; margin: 0; font-weight: 800; }
+  .promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 48px; }
+  .promise { background: var(--surface); padding: 30px 28px; }
+  .promise b { display: block; font-size: 22px; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .promise b::before { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px; background: var(--grad); margin-bottom: 18px; }
+  .promise p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  /* Manifesto band */
+  .band { background: var(--grad); color: var(--on-accent); padding: 72px 0; }
+  .band p { margin: 0; font-size: clamp(34px, 6.4vw, 76px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+
+  /* Feature rows */
+  .row { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; padding: 56px 0; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row.flip .text { order: 2; }
+  .row h3 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 16px; font-weight: 800; }
+  .row p { color: var(--muted); margin: 0 0 12px; }
+  .row ul { margin: 16px 0 0; padding: 0; list-style: none; }
+  .row li { padding: 6px 0 6px 22px; position: relative; color: var(--text); font-size: 16px; }
+  .row li::before { content: ""; position: absolute; left: 0; top: 15px; width: 10px; height: 2px; background: var(--accent); }
+
+  /* Privacy, download */
+  .privacy { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .privacy .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .privacy p { color: var(--muted); margin: 0 0 14px; }
+  .privacy strong { color: var(--text); }
+  .get { text-align: center; }
+  .get h2 { margin-bottom: 20px; }
+  .get .lede { margin-bottom: 0; }
+  .steps { max-width: 640px; margin: 28px auto 0; text-align: left; color: var(--muted); font-size: 15px; border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; background: var(--surface); }
+  .steps p { margin: 0 0 8px; } .steps p:last-child { margin: 0; }
+  .steps strong { color: var(--text); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+  footer a { text-decoration: none; } footer a:hover { color: var(--text); }
+  footer .brand { color: var(--text); margin-right: auto; font-size: 16px; }
+
+  @media (max-width: 900px) {
+    .promises { grid-template-columns: 1fr 1fr; }
+    .row, .privacy .wrap { grid-template-columns: 1fr; gap: 28px; }
+    .row.flip .text { order: 0; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    nav .links a:not(.btn) { display: none; }
+    .hero { padding: 64px 0 40px; }
+    .promises { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+    .cta .btn { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.svg" alt="">Renegade</a>
+    <div class="links">
+      <a href="#promises">Why</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://github.com/Circuit-Biscuit/renegade">Source</a>
+      <a class="btn primary small" href="https://github.com/Circuit-Biscuit/renegade/releases/latest">Download</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <img class="mark" src="logo.svg" alt="Renegade logo" width="88" height="88">
+    <h1>Go <span class="grad">Renegade.</span></h1>
+    <p class="slogan"><span>No ads.</span> <span>No trackers.</span> <span>No cookie banners.</span> <span class="grad">No mercy.</span></p>
+    <p class="lede">The web browser that takes your side. It protects your identity, gives every site a made-up you, and keeps every page working.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Circuit-Biscuit/renegade/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>
+        Download for Windows
+      </a>
+      <a class="btn" href="https://github.com/Circuit-Biscuit/renegade">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg>
+        Source code
+      </a>
+    </div>
+    <p class="fine">Free and open source (AGPL-3.0) · Windows 10 and 11, x64 · Android, macOS and Linux to follow</p>
+    <div class="shot">
+      <img src="shots/shield.webp" width="1620" height="1000" alt="Renegade showing a news article with the Shield panel open: 17 requests to ad and tracking servers blocked before they loaded.">
+    </div>
+  </div>
+</header>
+
+<section id="promises">
+  <div class="wrap">
+    <p class="eyebrow">The promises</p>
+    <h2>Protect your identity.<br>See no ads. Ever.</h2>
+    <div class="promises">
+      <div class="promise"><b>No ads</b><p>Blocked by every means available, then the page is checked: if blocking broke it, a gentler way is tried. You always get to the site.</p></div>
+      <div class="promise"><b>No trackers</b><p>Analytics, pixels and tag managers are refused and swapped for harmless stand-ins. Tracking codes are stripped from links.</p></div>
+      <div class="promise"><b>No cookie banners</b><p>Every banner gets the same answer, automatically: reject everything a site doesn't need to work. You are never opted in.</p></div>
+      <div class="promise"><b>A fake you for every site</b><p>Your name is a film character, you live in Gotham. Every site gets a different, consistent fiction, so they cannot compare notes.</p></div>
+      <div class="promise"><b>One tab, one account</b><p>Three GitHub accounts in three tabs, all at once. Each tab belongs to a persona with its own logins. Burner tabs leave nothing behind.</p></div>
+      <div class="promise"><b>Local AI, if you want it</b><p>Optional. It writes fixes for stubborn sites and rebuilds pages that can't be cleaned, on your own machine.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap"><p>Make the internet free again.</p></div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="row">
+      <div class="text">
+        <p class="eyebrow">Shield</p>
+        <h3>Ads don't exist here.</h3>
+        <p>Requests to ad and tracking servers are refused before a connection opens. What still arrives is removed from the page, and the holes are closed.</p>
+        <ul>
+          <li>EasyList, EasyPrivacy and uBlock Origin's filters, kept current</li>
+          <li>YouTube ads cut out, sponsor reads skipped</li>
+          <li>Every block is listed and can be undone</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="shots/newtab.webp" width="1220" height="520" loading="lazy" alt="Renegade's new tab page: Shield stopped 263 ads and trackers today, and four made-up identities to pick from."></div>
+    </div>
+
+    <div class="row flip">
+      <div class="text">
+        <p class="eyebrow">Personas</p>
+        <h3>A different you in every tab.</h3>
+        <p>Each tab belongs to a persona: its own sign-ins, its own cookies, its own made-up identity. A thin colour stripe shows whose tab is whose.</p>
+        <ul>
+          <li>Leia Organa of Camelot, on hardware that isn't yours</li>
+          <li>One switch tells a site the truth, when you want it to</li>
+          <li>3D, WebGPU and video keep full speed</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="shots/accounts.webp" width="1620" height="1000" loading="lazy" alt="The same site open in three tabs, each with a different colour stripe, and the persona switcher listing Leia Organa, Jane Marple, Dale Cooper and Atticus Finch."></div>
+    </div>
+
+    <div class="row">
+      <div class="text">
+        <p class="eyebrow">Your rules</p>
+        <h3>Nothing hidden. Every switch is yours.</h3>
+        <p>Every filter list, with its publisher and when it was last updated. Turn each one on or off. Spaces, tab trails, a shelf for closed tabs and an address bar that learns your habits come with it.</p>
+      </div>
+      <div class="shot"><img src="shots/settings.webp" width="1620" height="1000" loading="lazy" alt="Renegade's Settings, Shield section: filter lists such as EasyList, EasyPrivacy and uBlock filters, each with its source and last update."></div>
+    </div>
+  </div>
+</section>
+
+<section class="privacy" id="privacy">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Privacy</p>
+      <h2>Renegade tells no one anything.</h2>
+    </div>
+    <div>
+      <p><strong>No telemetry.</strong> No analytics, no crash reports, no usage statistics, no install counter. Chromium's own background traffic to Google is switched off.</p>
+      <p>Every connection Renegade makes is <a href="https://github.com/Circuit-Biscuit/renegade/blob/main/docs/ARCHITECTURE.md#12-what-renegade-itself-sends-over-the-network">listed with its off switch</a>: filter lists from their publishers, updates from GitHub. That's it.</p>
+      <p><strong>Neither does this page.</strong> No cookies, no trackers, no fonts or scripts from anyone else.</p>
+    </div>
+  </div>
+</section>
+
+<section class="get" id="download">
+  <div class="wrap">
+    <h2>Go <span class="grad">Renegade.</span></h2>
+    <p class="lede">Free. Open source. Updates itself.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Circuit-Biscuit/renegade/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>
+        Download for Windows
+      </a>
+      <a class="btn" href="https://buymeacoffee.com/chao.k">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zm13 1h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2m4-2v2"/></svg>
+        Buy me a coffee
+      </a>
+    </div>
+    <div class="steps">
+      <p><strong>Installer</strong> (<code>…-windows-x64-setup.exe</code>): installs for your account only, no admin rights needed.</p>
+      <p><strong>Portable zip</strong>: unpack anywhere and run <code>renegade.exe</code>.</p>
+      <p><strong>Windows will warn you.</strong> The installer is self-signed, so SmartScreen says “Windows protected your PC”. Click <em>More info</em>, then <em>Run anyway</em>.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.svg" alt="" width="24" height="24">Renegade</a>
+    <a href="https://github.com/Circuit-Biscuit/renegade/releases/latest">Download</a>
+    <a href="https://github.com/Circuit-Biscuit/renegade">Source</a>
+    <a href="https://github.com/Circuit-Biscuit/renegade/blob/main/CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/Circuit-Biscuit/renegade/issues">Report a bug</a>
+    <a href="https://buymeacoffee.com/chao.k">Buy me a coffee</a>
+    <span>AGPL-3.0-or-later</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "about": "Seed copy of the shield-core pack's limits for recipes (docs/specs/recipes.md, Validation). headers: the only values a recipe's `headers` may set, by header. scriptlets: the uBlock Origin scriptlets a recipe that is not from a pack may inject (`##+js(name, …)`); a pack recipe may use any. Widening either is a security decision (D5). players: the embedded players whose frame a rebuilt page (Reforge) shows as a link to the player, by host (its subdomains too); with embed and open, a frame whose path starts with embed opens open and the rest of its path, the player's own page (D108). Any other frame is dropped.",
+  "headers": {
+    "referer": [
+      "https://www.google.com/",
+      "https://www.bing.com/",
+      "https://duckduckgo.com/",
+      "https://t.co/",
+      "https://www.facebook.com/",
+      "https://www.reddit.com/"
+    ],
+    "user-agent": []
+  },
+  "scriptlets": [
+    "abort-on-property-read",
+    "abort-on-property-write",
+    "abort-current-script",
+    "abort-on-stack-trace",
+    "set-constant",
+    "json-prune",
+    "no-setTimeout-if",
+    "no-setInterval-if",
+    "no-fetch-if",
+    "no-xhr-if",
+    "prevent-addEventListener",
+    "remove-attr",
+    "remove-class",
+    "noeval-if"
+  ],
+  "players": [
+    { "host": "youtube.com", "embed": "/embed/", "open": "https://www.youtube.com/watch?v=" },
+    { "host": "youtube-nocookie.com", "embed": "/embed/", "open": "https://www.youtube.com/watch?v=" },
+    { "host": "player.vimeo.com", "embed": "/video/", "open": "https://vimeo.com/" },
+    { "host": "dailymotion.com", "embed": "/embed/video/", "open": "https://www.dailymotion.com/video/" },
+    { "host": "open.spotify.com", "embed": "/embed/", "open": "https://open.spotify.com/" },
+    { "host": "w.soundcloud.com" },
+    { "host": "bandcamp.com" }
+  ]
+}

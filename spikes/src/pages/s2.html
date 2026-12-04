@@ -1,0 +1,143 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>S2 network control</title>
+<body>
+<h1>S2 network control</h1>
+<pre id="log"></pre>
+<script src="/ads/tracker.js"></script>
+<script src="https://tracker.invalid/analytics.js"></script>
+<script>
+const log = (name, value) => {
+  const line = 'SPIKE:s2 ' + name + ' ' + JSON.stringify(value);
+  console.log(line);
+  document.getElementById('log').textContent += line + '\n';
+};
+
+// Fetch a URL and describe what came back, without ever throwing.
+const get = async (url, options) => {
+  const started = performance.now();
+  try {
+    const response = await fetch(url, options);
+    const text = await response.text();
+    return {
+      status: response.status, ms: Math.round(performance.now() - started),
+      redirected: response.redirected, url: response.url.replace(location.origin, ''),
+      headers: Object.fromEntries(response.headers), text,
+    };
+  } catch (error) {
+    return { error: String(error), ms: Math.round(performance.now() - started) };
+  }
+};
+const brief = r => r.error ? r : { status: r.status, ms: r.ms, text: r.text.slice(0, 60) };
+
+// Load a URL in an iframe and report the message it posts, if any.
+const frame = url => new Promise(resolve => {
+  const iframe = document.createElement('iframe');
+  const finish = value => { removeEventListener('message', onMessage); iframe.remove(); resolve(value); };
+  const onMessage = event => { if (event.source === iframe.contentWindow) finish(String(event.data)); };
+  addEventListener('message', onMessage);
+  iframe.src = url;
+  document.body.append(iframe);
+  setTimeout(() => finish('no message'), 1500);
+});
+
+(async () => {
+  // Block by URL.
+  log('block-script', { trackerRan: !!window.__tracker_ran });
+  log('block-fetch', brief(await get('/ads/pixel.gif')));
+  log('block-iframe', { blocked: await frame('/ads/frame.html'), allowed: await frame('/frame.html') });
+
+  log('nav-cancel-iframe', await frame('/frame.html?nav=blocked'));
+
+  // Local stand-in and redirect.
+  log('standin-script', { surrogate: window.__surrogate || null });
+  log('standin-fetch', brief(await get('/standin.json')));
+  log('standin-cross-origin', brief(await get('https://tracker.invalid/data.json')));
+  const redirected = await get('/redirect-me');
+  log('redirect', { text: redirected.text, url: redirected.url, redirected: redirected.redirected });
+
+  // Request headers and outgoing cookies, as the server saw them.
+  document.cookie = 'nosend=1; path=/';
+  document.cookie = 'sendme=1; path=/';
+  const echo = JSON.parse((await get('/echo', { headers: { 'X-Remove-Me': '1', 'X-Keep-Me': '1' } })).text);
+  log('request-headers', echo);
+
+  // Response headers: four ways of editing them, plus the cookie filter.
+  // "fetch&mode=none" is the DevTools way on a request our handler declined.
+  for (const via of ['none', 'onresponse', 'fetch', 'fetch&mode=none', 'proxy']) {
+    const response = await get('/headers?via=' + via);
+    log('response-headers-' + via, response.error ? response : {
+      'x-server-header': response.headers['x-server-header'] || null,
+      'x-renegade-added': response.headers['x-renegade-added'] || null,
+    });
+    // The server set "tracker" and "session"; the cookie filter refuses "tracker".
+    if (via === 'none') log('cookies-saved', document.cookie);
+  }
+  for (const via of ['none', 'onresponse', 'fetch', 'proxy', 'meta']) {
+    log('csp-' + via, await frame('/csp.html?via=' + via));
+  }
+
+  // Body rewriting.
+  const describe = r => {
+    if (r.error) return r;
+    let parsed = null;
+    try { parsed = JSON.parse(r.text); } catch (e) { return { parseError: String(e), length: r.text.length }; }
+    return {
+      ms: r.ms, receivedLength: r.text.length, contentLengthHeader: r.headers['content-length'] || null,
+      contentEncoding: r.headers['content-encoding'] || null,
+      topKeys: Object.keys(parsed), streamingKeys: Object.keys(parsed.streamingData),
+      formats: parsed.streamingData.formats.length,
+    };
+  };
+  log('json-prune', describe(await get('/api/player.json')));
+  log('json-prune-gzip', describe(await get('/api/player-gzip.json')));
+  log('json-prune-slow', describe(await get('/api/slow.json')));
+
+  // A streaming filter: when does the first piece arrive, compared with the last?
+  {
+    const started = performance.now();
+    const reader = (await fetch('/slow-stream')).body.getReader();
+    let first = null, pieces = 0, sample = '';
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (first === null) { first = Math.round(performance.now() - started); sample = new TextDecoder().decode(value.slice(0, 40)); }
+      pieces++;
+    }
+    log('streaming-filter', { firstPieceMs: first, totalMs: Math.round(performance.now() - started), pieces, sample });
+  }
+
+  // Asynchronous verdicts.
+  log('async-allow', brief(await get('/async-allow')));
+  log('async-block', brief(await get('/async-block')));
+  log('async-resolve', brief(await get('/async-resolve')));
+
+  // What reached the server (nothing blocked or stood-in should be listed).
+  log('server-saw', JSON.parse((await get('/hits')).text));
+
+  // Cost per request, interleaved so that drift hits every mode equally.
+  const modes = ['none', 'sync', 'headers', 'async', 'filter', 'standin'];
+  const total = Object.fromEntries(modes.map(mode => [mode, 0]));
+  const per = 200, rounds = 10;
+  const run = async (mode, tag, count) => {
+    for (let i = 0; i < count; i++) await (await fetch(`/tiny?mode=${mode}&${tag}&i=${i}`)).text();
+  };
+  for (const mode of modes) await run(mode, 'warm', 30);
+  for (let round = 0; round < rounds; round++) {
+    for (const mode of modes) {
+      const started = performance.now();
+      await run(mode, 'r=' + round, per);
+      total[mode] += performance.now() - started;
+    }
+  }
+  log('bench', {
+    requestsPerMode: per * rounds,
+    meanMsPerRequest: Object.fromEntries(modes.map(mode => [mode, +(total[mode] / (per * rounds)).toFixed(4)])),
+  });
+  log('done', true);
+
+  // Last: try to leave this page. on_before_browse cancels it, so this script lives on.
+  location.href = '/frame.html?nav=blocked';
+  setTimeout(() => log('nav-cancel-main', { stillOn: location.pathname }), 700);
+})();
+</script>

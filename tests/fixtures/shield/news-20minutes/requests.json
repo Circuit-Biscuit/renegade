@@ -1,0 +1,28 @@
+{
+  "about": "20 Minutes' front page (French). Recorded in M2's acceptance run on 2026-11-24 (default lists, a fresh profile, from Western Europe). Failed: consent or pay. The site sent the tab to its \"accept the cookies or subscribe\" page (the page recorded here), as it does once its banner is refused. Rules: the lines of easylist, easyprivacy, ublock-filters, ublock-privacy, ublock-badware, ublock-quick-fixes, ublock-unbreak, peter-lowe, stevenblack that decide these requests.",
+  "page": "https://membre.20minutes.fr/abonnement/inscription/",
+  "requests": [
+    { "url": "https://membre.20minutes.fr/_next/static/css/d8a345ca51e310b2.css", "type": "stylesheet", "expect": "allow" },
+    { "url": "https://membre.20minutes.fr/_next/static/chunks/webpack-1099b13458b413aa.js", "type": "script", "expect": "allow" },
+    { "url": "https://membre.20minutes.fr/_next/static/chunks/framework-c01383fa4738bb99.js", "type": "script", "expect": "allow" },
+    { "url": "https://membre.20minutes.fr/_next/static/chunks/main-4ecb97a9f048b6c2.js", "type": "script", "expect": "allow" },
+    { "url": "https://membre.20minutes.fr/_next/static/chunks/pages/_app-3b3618ef2db41d44.js", "type": "script", "expect": "allow" },
+    { "url": "https://membre.20minutes.fr/_next/static/chunks/pages/abonnement/inscription-c06b43cbfc5f77dd.js", "type": "script", "expect": "allow" },
+    { "url": "https://membre.20minutes.fr/_next/static/bZAiTkPUGmFg4LAN7Qghs/_buildManifest.js", "type": "script", "expect": "allow" },
+    { "url": "https://membre.20minutes.fr/_next/static/bZAiTkPUGmFg4LAN7Qghs/_ssgManifest.js", "type": "script", "expect": "allow" },
+    { "url": "https://static.20mn.fr/apps/20minutes/scripts/partners/didomi/sdk.js", "type": "script", "expect": "allow" },
+    { "url": "https://sdk.privacy-center.org/aeca3085-d50f-45e1-8236-457f11ef78b8/loader.js", "type": "script", "expect": "allow" },
+    { "url": "https://membre.20minutes.fr/_next/static/chunks/173.6be33fac0361fc4c.js", "type": "script", "expect": "allow" },
+    { "url": "https://membre.20minutes.fr/_next/static/chunks/723.8f3f31c74e921c82.js", "type": "script", "expect": "allow" },
+    { "url": "https://www.20minutes.fr/js/cmp-2.49.4.min.js", "type": "script", "expect": "allow" },
+    { "url": "https://www.20minutes.fr/js/piano-2.49.4.min.js", "type": "script", "expect": "allow" },
+    { "url": "https://www.20minutes.fr/js/piano-analytics-6.14.2.js", "type": "script", "expect": "block" },
+    { "url": "https://membre.20minutes.fr/embed.js", "type": "script", "expect": "allow" },
+    { "url": "https://membre.20minutes.fr/images/subscription.png", "type": "image", "expect": "allow" },
+    { "url": "https://membre.20minutes.fr/fonts/Obviously-Semibold.woff2", "type": "font", "expect": "allow" },
+    { "url": "https://sdk.privacy-center.org/sdk/08fc5246a5a2e3e581cc0623b09a652ce4e609fc/modern/sdk.08fc5246a5a2e3e581cc0623b09a652ce4e609fc.js", "type": "script", "expect": "allow" },
+    { "url": "https://sdk.privacy-center.org/sdk/08fc5246a5a2e3e581cc0623b09a652ce4e609fc/modern/src_sdk_core_modules_integrations_sdk-integrations_providers_google_google_js.08fc5246a5a2e3e581cc0623b09a652ce4e609fc.js", "type": "script", "expect": "allow" },
+    { "url": "https://sdk.privacy-center.org/sdk/08fc5246a5a2e3e581cc0623b09a652ce4e609fc/modern/src_sdk_core_modules_integrations_sdk-integrations_providers_gcm_gcm_js.08fc5246a5a2e3e581cc0623b09a652ce4e609fc.js", "type": "script", "expect": "allow" },
+    { "url": "https://membre.20minutes.fr/favicon.ico", "type": "image", "expect": "allow" }
+  ]
+}

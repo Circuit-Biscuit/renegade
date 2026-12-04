@@ -1,0 +1,34 @@
+[Adblock Plus 2.0]
+! The lines of the filter lists that decide the requests in requests.json.
+
+! From easylist
+! Title: EasyList
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+||amazon-adsystem.com^
+||adsrvr.org^$third-party
+
+! From easyprivacy
+! Title: EasyPrivacy
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+||googletagmanager.com^
+||cloudflareinsights.com^$third-party
+
+! From ublock-privacy
+! Title: uBlock filters – Privacy
+! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
+! Homepage: https://github.com/uBlockOrigin/uAssets
+||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect=googletagservices_gpt.js:5
+||googletagmanager.com/gtm.js$script,redirect=googletagmanager_gtm.js:5,domain=~nerc.com
+||googletagmanager.com/gtag/js$script,xhr,redirect=googletagmanager_gtm.js:5
+
+! From ublock-unbreak
+! Title: uBlock filters – Unbreak
+! Homepage: https://github.com/uBlockOrigin/uAssets
+! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
+||amazon-adsystem.com/*apstag.js^$redirect=amazon_apstag.js:5,domain=~republicbharat.com|~thelallantop.com
+
+! From stevenblack
+||assets-jpcust.jwpsrv.com^
+||entitlements.jwplayer.com^

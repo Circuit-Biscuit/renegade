@@ -1,0 +1,1 @@
+{"id":"chatcmpl-1","object":"chat.completion","created":1764000000,"model":"mid-chat:8b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"{\"selectors\":[\".ad-slot\"]}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":412,"completion_tokens":17,"total_tokens":429}}

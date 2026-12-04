@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- renegade://test/: a local page for the hand checks. The app replaces PROBE_URL with the
+     probe page as a data: URL. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hand-check page</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="user.css">
+</head>
+<body>
+<h1>Hand-check page</h1>
+<p>Built into Renegade (renegade://test/) to try the window by hand. Nothing on it comes from the web.</p>
+<label>First field <input id="first"></label>
+<label>Second field <input id="second"></label>
+<p><a href="renegade://test/opened" target="_blank">Open a page in a new tab</a>: click it, or middle-click it.</p>
+<p><a href="renegade://test/everyday">Everyday basics</a>: find, downloads, zoom, the context menu, full screen, printing, dialogs, the file chooser and permission prompts.</p>
+<p><a href="PROBE_URL" target="_blank">Try to reach renegade:// from a web page</a>: opens a probe page in a new tab.</p>
+<!-- Another renegade:// page trying to change a setting. Its own content policy stops a fetch,
+     but not a form, which is how it would try. The JSON body trick is what a real attack would
+     use. The app must answer 403 and leave the setting alone. -->
+<form method="post" action="renegade://settings/rpc/setSearchEngine" enctype="text/plain">
+  <input type="hidden" name='{"id":"mojeek","x":"' value='"}'>
+  <button type="submit">Try to switch the search engine to Mojeek from this page</button>
+</form>
+</body>
+</html>

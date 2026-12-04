@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- renegade://test/everyday: everything the everyday-basics hand checks need, served by
+     Renegade itself. Nothing on it comes from the web. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Everyday basics</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="user.css">
+<script type="module" src="everyday.js"></script>
+</head>
+<body class="everyday">
+<h1>Everyday basics</h1>
+<p class="small">What happened shows here: <output id="log">nothing yet</output></p>
+
+<h2>Find in page</h2>
+<p id="find-text">A lantern in the hall, a lantern on the stair, a lantern by the door. Three more:
+lantern, lantern, lantern. And the last lantern of all. Press Ctrl+F and type
+<b>lantern</b>: eight matches, counting the one in this sentence.</p>
+
+<h2>Downloads</h2>
+<p><a href="sample.txt">Download a small text file</a> (renegade-sample.txt, 34 bytes)</p>
+<p><a href="slow.bin">Download a slow file</a> (renegade-slow.bin, 6 MB, about 20 seconds): time to watch it and to cancel it.</p>
+
+<h2>Context menu</h2>
+<p>Right-click <a href="opened">this link</a>, <a href="data:text/plain;charset=utf-8,Saved%20from%20renegade%3A%2F%2Ftest%2Feveryday.">this text file</a>
+(Save link as), this picture (Save image as), the text, or a field.</p>
+<p><img id="picture" alt="A small orange picture" width="160" height="90"></p>
+<p><label>A field <input id="field" value="some text"></label></p>
+
+<h2>Full screen</h2>
+<p>The video's own full-screen button (bottom right of the video), or:
+<button id="box-fullscreen" type="button">Make this box full screen</button></p>
+<div id="box">
+  <video id="video" src="video.webm" controls muted loop width="320" height="180"></video>
+</div>
+
+<h2>Dialogs</h2>
+<p>
+  <button id="alert" type="button">alert</button>
+  <button id="confirm" type="button">confirm</button>
+  <button id="prompt" type="button">prompt</button>
+  <label class="inline"><input id="leave" type="checkbox"> Ask before leaving this page (then press F5, or close the tab)</label>
+</p>
+
+<h2>File chooser</h2>
+<p><label>Choose files <input id="files" type="file" multiple></label></p>
+
+<h2>Permission prompts</h2>
+<p>
+  <button id="camera" type="button">Camera</button>
+  <button id="microphone" type="button">Microphone</button>
+  <button id="location" type="button">Location</button>
+  <button id="notifications" type="button">Notifications</button>
+</p>
+</body>
+</html>

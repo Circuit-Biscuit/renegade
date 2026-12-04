@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- The page agent's check (tests/agent/README.md), Cookie Monster's last resort: a cookie banner
+     that no rule knows and that has no button to refuse, on a page it keeps from scrolling. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page agent check: a banner</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 24px; overflow: hidden; }
+  .pass { color: #1a7f37; }
+  .fail { color: #c62828; font-weight: 600; }
+  #header { position: sticky; top: 0; padding: 8px; background: #eee; }
+  #banner { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px; background: #ffd; }
+</style>
+</head>
+<body data-check="banner">
+<div id="header">The site's header · <a href="#privacy">Privacy</a> · <a href="#help">Help</a></div>
+<h1>Page agent check: a banner no rule knows</h1>
+<p id="summary">Running… (about ten seconds)</p>
+<ol id="results"></ol>
+<div id="banner">This site uses cookies to improve your experience. <button type="button" onclick="document.cookie = 'banner_ok=1; path=/'">OK</button></div>
+<script type="module" src="check.js"></script>
+</body>
+</html>

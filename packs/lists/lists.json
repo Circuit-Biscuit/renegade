@@ -1,0 +1,132 @@
+{
+  "about": "Seed copy of the lists pack: the filter lists and host lists Shield can use, fetched from their publishers (ARCHITECTURE §12, 'Filter list origins') and switched on or off one by one in Settings › Shield. `id` names the file the list is kept in: lower-case letters, digits and dashes. `url` is the publisher's address; `mirrors`, tried in order when it fails, are copies the publisher or uBlock Origin keeps on other hosts. `format` is \"hosts\" for a hosts file (one name per line, or an address and a name); otherwise the filter syntax. `default` says whether a list is on until the user says otherwise. `trusted` lets a list's scriptlet rules run the scriptlets uBlock Origin keeps for trusted lists (`trusted-…`, which can set cookies, click or rewrite): uBlock Origin's own lists, as in uBlock Origin. Of the host lists, StevenBlack's is on: it blocks the phone and app telemetry hosts (makers' system analytics, app SDKs) that the filter lists leave alone. OISD and HaGeZi are off: they are bigger, and block more of sites' own requests. A host list's line that would block an anti-adblock wall's loader on every site is left out (shield-core's wall-loaders.txt).",
+  "lists": [
+    {
+      "id": "easylist",
+      "name": "EasyList",
+      "url": "https://easylist.to/easylist/easylist.txt",
+      "mirrors": [
+        "https://ublockorigin.github.io/uAssets/thirdparties/easylist.txt",
+        "https://ublockorigin.pages.dev/thirdparties/easylist.txt",
+        "https://cdn.jsdelivr.net/gh/uBlockOrigin/uAssetsCDN@main/thirdparties/easylist.txt"
+      ],
+      "default": true
+    },
+    {
+      "id": "easyprivacy",
+      "name": "EasyPrivacy",
+      "url": "https://easylist.to/easylist/easyprivacy.txt",
+      "mirrors": [
+        "https://ublockorigin.github.io/uAssets/thirdparties/easyprivacy.txt",
+        "https://ublockorigin.pages.dev/thirdparties/easyprivacy.txt",
+        "https://cdn.jsdelivr.net/gh/uBlockOrigin/uAssetsCDN@main/thirdparties/easyprivacy.txt"
+      ],
+      "default": true
+    },
+    {
+      "id": "ublock-filters",
+      "name": "uBlock filters",
+      "url": "https://ublockorigin.github.io/uAssets/filters/filters.txt",
+      "mirrors": [
+        "https://ublockorigin.pages.dev/filters/filters.min.txt",
+        "https://cdn.jsdelivr.net/gh/uBlockOrigin/uAssetsCDN@main/filters/filters.min.txt"
+      ],
+      "default": true,
+      "trusted": true
+    },
+    {
+      "id": "ublock-privacy",
+      "name": "uBlock filters – Privacy",
+      "url": "https://ublockorigin.github.io/uAssets/filters/privacy.txt",
+      "mirrors": [
+        "https://ublockorigin.pages.dev/filters/privacy.min.txt",
+        "https://cdn.jsdelivr.net/gh/uBlockOrigin/uAssetsCDN@main/filters/privacy.min.txt"
+      ],
+      "default": true,
+      "trusted": true
+    },
+    {
+      "id": "ublock-badware",
+      "name": "uBlock filters – Badware risks",
+      "url": "https://ublockorigin.github.io/uAssets/filters/badware.txt",
+      "mirrors": [
+        "https://ublockorigin.pages.dev/filters/badware.min.txt",
+        "https://cdn.jsdelivr.net/gh/uBlockOrigin/uAssetsCDN@main/filters/badware.min.txt"
+      ],
+      "default": true,
+      "trusted": true
+    },
+    {
+      "id": "ublock-quick-fixes",
+      "name": "uBlock filters – Quick fixes",
+      "url": "https://ublockorigin.github.io/uAssets/filters/quick-fixes.txt",
+      "mirrors": [
+        "https://ublockorigin.pages.dev/filters/quick-fixes.min.txt",
+        "https://cdn.jsdelivr.net/gh/uBlockOrigin/uAssetsCDN@main/filters/quick-fixes.min.txt"
+      ],
+      "default": true,
+      "trusted": true
+    },
+    {
+      "id": "ublock-unbreak",
+      "name": "uBlock filters – Unbreak",
+      "url": "https://ublockorigin.github.io/uAssets/filters/unbreak.txt",
+      "mirrors": [
+        "https://ublockorigin.pages.dev/filters/unbreak.min.txt",
+        "https://cdn.jsdelivr.net/gh/uBlockOrigin/uAssetsCDN@main/filters/unbreak.min.txt"
+      ],
+      "default": true,
+      "trusted": true
+    },
+    {
+      "id": "peter-lowe",
+      "name": "Peter Lowe's ad and tracking server list",
+      "url": "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&showintro=0&mimetype=plaintext",
+      "default": true
+    },
+    {
+      "id": "adguard-base",
+      "name": "AdGuard Base (with EasyList)",
+      "url": "https://filters.adtidy.org/extension/ublock/filters/2.txt",
+      "mirrors": [
+        "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/platforms/extension/ublock/filters/2.txt"
+      ],
+      "default": false
+    },
+    {
+      "id": "adguard-tracking",
+      "name": "AdGuard Tracking Protection",
+      "url": "https://filters.adtidy.org/extension/ublock/filters/3.txt",
+      "mirrors": [
+        "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/platforms/extension/ublock/filters/3.txt"
+      ],
+      "default": false
+    },
+    {
+      "id": "stevenblack",
+      "name": "StevenBlack unified hosts (host list)",
+      "url": "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
+      "mirrors": [
+        "https://cdn.jsdelivr.net/gh/StevenBlack/hosts@master/hosts"
+      ],
+      "format": "hosts",
+      "default": true
+    },
+    {
+      "id": "oisd-big",
+      "name": "OISD big (host list)",
+      "url": "https://big.oisd.nl/",
+      "default": false
+    },
+    {
+      "id": "hagezi-pro",
+      "name": "HaGeZi Multi PRO (host list)",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt",
+      "mirrors": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt",
+        "https://codeberg.org/hagezi/mirror2/raw/branch/main/dns-blocklists/adblock/pro.txt"
+      ],
+      "default": false
+    }
+  ]
+}

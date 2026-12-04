@@ -1,0 +1,14 @@
+[Adblock Plus 2.0]
+! The lines of the filter lists that decide the requests in requests.json.
+
+! From easylist
+! Title: EasyList
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+/admanager.js$script
+
+! From easyprivacy
+! Title: EasyPrivacy
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+||consentmanager.net/delivery/info/$third-party

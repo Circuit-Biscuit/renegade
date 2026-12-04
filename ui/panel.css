@@ -1,0 +1,67 @@
+/* The shell's popups (panel.html, D146): one pane, as big as its window. The app sizes the window
+   from the pane's own size, so the pane sets its width and the page never stretches it. */
+@import url("base.css");
+@import url("pane.css");
+
+html, body { margin: 0; }
+html { height: 100%; overflow-y: auto; background: var(--surface); }
+body { color: var(--text); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: default; transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+:focus-visible { outline-offset: -2px; }
+
+.pane {
+  box-sizing: border-box; width: 320px; max-height: none; overflow: visible;
+  padding: var(--s3, 12px); gap: 10px;
+  background: var(--surface); border: 1px solid var(--line-strong); border-top-color: var(--line-strong);
+  animation: none;
+}
+.pane.in { animation: popup-in var(--slow) var(--ease); transform-origin: top left; }
+@keyframes popup-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+.pane h2 { display: flex; align-items: baseline; gap: 6px; }
+.pane h2 span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+.persona-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--persona, var(--muted)); }
+.persona-symbol { flex: none; width: 16px; text-align: center; font-size: 14px; line-height: 1; }
+
+/* Two choices side by side: a segmented control. */
+.segmented { display: flex; padding: 2px; gap: 2px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.segmented label { flex: 1; justify-content: center; min-height: 24px; border-radius: calc(var(--radius) - 2px); font-size: var(--text-sm); cursor: default; }
+.segmented label:has(:checked) { background: var(--raised); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong); }
+.segmented label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+.segmented input { position: absolute; opacity: 0; pointer-events: none; }
+
+/* Shield. */
+#pause-page, #pause-site { flex: 1 1 0; justify-content: center; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#panel-report { margin-left: auto; }
+
+/* The site card: a section per heading; fixes and logins as short lists. */
+#site-card { width: 340px; }
+#site-card h2 { font-size: var(--text-md); text-transform: none; letter-spacing: 0; color: var(--text); }
+#site-card h3 { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--line); text-transform: uppercase; letter-spacing: 0.06em; }
+#site-who { font-size: var(--text-lg); font-weight: 500; }
+#site-who:empty, #site-device:empty, #site-data:empty, #site-status:empty, #scrub-status:empty { display: none; }
+#site-persona { flex: 1 1 100%; min-width: 0; }
+.site-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.site-list li { display: flex; align-items: center; gap: 6px; min-height: 24px; }
+.site-list label { flex: 1; min-width: 0; }
+.site-list label span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.site-list button { height: 24px; padding: 0 8px; border-radius: var(--radius); font-size: var(--text-sm); color: var(--muted); border: 1px solid var(--line-strong); }
+.site-list button:hover { background: var(--hover); color: var(--text); }
+
+/* The nudge card (D152): larger, centred over the page; its two answers the same size. */
+#nudge-card { width: 440px; padding: 20px; gap: 12px; }
+#nudge-card.in { transform-origin: top center; }
+#nudge-card h2 { font-size: var(--text-lg); font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--text); }
+#nudge-card p { color: var(--muted); }
+#nudge-card .pane-actions button { flex: 1 1 0; justify-content: center; min-width: 0; height: 32px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* The persona switcher and the identity card. */
+#persona-list { list-style: none; margin: 0 -6px; padding: 0; }
+#identity-card { display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+#identity-card p { margin: 0; }
+#card-who { font-size: var(--text-lg); font-weight: 500; }
+#persona-list button { width: 100%; height: 30px; display: flex; align-items: center; gap: 8px; padding: 0 6px; border-radius: var(--radius); text-align: left; }
+#persona-list button:hover { background: var(--hover); }
+#persona-list button[aria-current] { background: var(--selected); }
+#persona-list .persona-name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#persona-list .persona-who { font-size: var(--text-xs); color: var(--dim); }

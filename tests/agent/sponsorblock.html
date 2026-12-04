@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- The page agent's check (tests/agent/README.md), SponsorBlock: a player with a progress bar,
+     whose video has an intro, a sponsor read and a segment of a category the pack lacks. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page agent check: SponsorBlock</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 24px; }
+  .pass { color: #1a7f37; }
+  .fail { color: #c62828; font-weight: 600; }
+  .video-player { position: relative; width: 320px; background: #000; }
+  .bar { position: relative; height: 6px; background: #555; }
+</style>
+</head>
+<body data-check="sponsorblock">
+<h1>Page agent check: SponsorBlock</h1>
+<p id="summary">Running… (about eight seconds)</p>
+<ol id="results"></ol>
+<div id="player" class="video-player">
+  <video id="video" preload="auto" width="320" height="180" muted></video>
+  <div id="bar" class="bar"></div>
+</div>
+<script type="module" src="check.js"></script>
+</body>
+</html>

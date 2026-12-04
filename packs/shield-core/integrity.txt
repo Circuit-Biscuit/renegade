@@ -1,0 +1,63 @@
+! Seed copy of the shield-core pack's integrity allowlist (docs/specs/shield.md, layer 1).
+! A request that any rule here matches is never blocked, whatever a filter list says:
+! the scripts and frames that sites embed for CAPTCHAs, payments, single sign-on and
+! government or bank identity. Filter syntax; a rule here allows, it does not block.
+! Keep it narrow, to the hosts and paths the flow itself loads: the lists rightly block the
+! telemetry these providers also send (a.hcaptcha.com, accounts.google.com/gsi/log,
+! client-analytics.braintreegateway.com), and a broad rule here would let it through.
+! A page itself is never blocked, so only what pages embed needs a line.
+!
+! CAPTCHAs
+||google.com/recaptcha/
+||www.gstatic.com/recaptcha/
+||recaptcha.net/recaptcha/
+||js.hcaptcha.com^
+||newassets.hcaptcha.com^
+||imgs.hcaptcha.com^
+||api.hcaptcha.com^
+||api2.hcaptcha.com^
+||challenges.cloudflare.com/turnstile/
+||challenges.cloudflare.com/cdn-cgi/challenge-platform/
+||client-api.arkoselabs.com^
+||geo.captcha-delivery.com/captcha/
+!
+! Payments
+||js.stripe.com^
+||checkout.stripe.com^
+||api.stripe.com^
+||hooks.stripe.com^
+||m.stripe.network^
+||www.paypal.com/sdk/js
+||www.paypalobjects.com/api/checkout
+||js.braintreegateway.com^
+||assets.braintreegateway.com^
+||api.braintreegateway.com^
+||checkoutshopper-live.adyen.com/checkoutshopper/
+||pay.google.com/gp/p/
+||applepay.cdn-apple.com/jsapi/
+||js.klarna.com/web-sdk/
+||x.klarnacdn.net/kp/lib/
+!
+! Single sign-on
+||accounts.google.com/gsi/client
+||accounts.google.com/gsi/button
+||accounts.google.com/gsi/iframe/
+||accounts.google.com/gsi/select
+||accounts.google.com/o/oauth2/
+||login.microsoftonline.com^
+||login.live.com^
+||alcdn.msauth.net^
+||appleid.cdn-apple.com/appleauth/
+||appleid.apple.com^
+!
+! Government and bank identity
+||login.gov^
+||id.me^
+||account.gov.uk^
+||digid.nl^
+||franceconnect.gouv.fr^
+||mitid.dk^
+||bankid.no^
+||bankid.com^
+||spid.gov.it^
+||clave.gob.es^

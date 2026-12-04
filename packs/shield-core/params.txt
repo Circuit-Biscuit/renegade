@@ -1,0 +1,33 @@
+! Seed copy of the shield-core pack's tracking parameters (docs/specs/shield.md, "Tracking
+! protection"), in the filter syntax: `$removeparam=<name>` takes the parameter off every address
+! Renegade loads, pages included, before it is sent. The filter lists strip the click ids
+! (`gclid`, `fbclid`, `msclkid` and a hundred more); these are the campaign tags they leave on
+! purpose. Only exact names: `adblock` does not match a parameter by pattern.
+!
+! Urchin / Google Analytics campaign tags.
+$removeparam=utm_source
+$removeparam=utm_medium
+$removeparam=utm_campaign
+$removeparam=utm_term
+$removeparam=utm_content
+$removeparam=utm_id
+$removeparam=utm_name
+$removeparam=utm_cid
+$removeparam=utm_reader
+$removeparam=utm_referrer
+$removeparam=utm_social
+$removeparam=utm_social-type
+$removeparam=utm_brand
+$removeparam=utm_place
+$removeparam=utm_pubreferrer
+$removeparam=utm_swu
+$removeparam=utm_viz_id
+$removeparam=utm_source_platform
+$removeparam=utm_creative_format
+$removeparam=utm_marketing_tactic
+! Mailchimp, Instagram, Twitter / X share tags.
+$removeparam=mc_cid
+$removeparam=igshid
+$removeparam=igsh
+$removeparam=ref_src
+$removeparam=ref_url

@@ -1,0 +1,32 @@
+[Adblock Plus 2.0]
+! The lines of the filter lists that decide the requests in requests.json.
+
+! From easylist
+! Title: EasyList
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+/ads?client=
+||connatix.com^$third-party,domain=~accuweather.com|~businessinsider.de|~bz-berlin.de|~cheddar.tv|~deadline.com|~elnuevoherald.com|~finanzen.net|~fitbook.de|~heraldsun.com|~hollywoodreporter.com|~huffpost.com|~lmaoden.tv|~loot.tv|~miamiherald.com|~myhomebook.de|~olhardigital.com.br|~petbook.de|~sacbee.com|~stylebook.de|~techbook.de|~travelbook.de|~welt.de
+
+! From easyprivacy
+! Title: EasyPrivacy
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+||adobedtm.com^$third-party,domain=~adobe.com|~costco.com
+@@||adobedtm.com^*/launch-$script,xmlhttprequest
+||sams.spiegel.de^
+||criteo.net^$third-party
+
+! From ublock-filters
+! Title: uBlock filters
+! Homepage: https://github.com/uBlockOrigin/uAssets
+! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
+||doubleclick.net^$script,important,domain=spiegel.de
+*$xhr,redirect-rule=noopjs,domain=spiegel.de
+*$script,redirect-rule=noopjs,domain=spiegel.de
+
+! From stevenblack
+||assets-jpcust.jwpsrv.com^
+||jwpltx.com^
+||entitlements.jwplayer.com^
+||prd.jwpltx.com^

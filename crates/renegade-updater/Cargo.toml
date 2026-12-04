@@ -1,0 +1,18 @@
+[package]
+name = "renegade-updater"
+description = "The updater: signed packs installed beside the seed copies, and the app update's signed release manifest and plan."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+base64.workspace = true
+ring.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+zstd.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,24 @@
+! Title: Renegade sponsored content (shield-core pack, seed copy)
+! What: sponsored results, product tiles and shopping blocks that the filter lists leave
+! alone (docs/specs/shield.md, "Sponsored content and suggestions"): EasyList, for one, does not
+! hide a shop's own sponsored listings. Cosmetic rules only, in the filter syntax; `example.*`
+! names a site in every country. Kept narrow on purpose: a rule that took a real result would
+! hurt more than the ad it hides. More come from the owner's page reports.
+! Written for Renegade.
+
+! Shops: sponsored products in search results and on product pages.
+amazon.*##.s-result-item:has([data-component-type="sp-sponsored-result"])
+amazon.*##.s-result-item:has(.puis-sponsored-label-text)
+amazon.*##[id^="sp_detail"]
+amazon.*##[cel_widget_id^="sp_detail"]
+
+! Search engines: shopping and sponsored blocks beyond the lists' own rules.
+www.google.*##.cu-container
+www.google.*##[data-text-ad]
+bing.com##li.b_ad
+bing.com##.b_adTop
+duckduckgo.com##li[data-layout="ad"]
+search.yahoo.com##.searchCenterTopAds
+search.yahoo.com##.searchCenterBottomAds
+search.yahoo.com##.searchRightTopAds
+search.yahoo.com##.searchRightBottomAds

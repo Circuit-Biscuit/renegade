@@ -1,0 +1,27 @@
+{
+  "about": "Seed copy of the shield-core pack's site owners (docs/specs/shield.md, layer 3): the sites a big site serves its own code and media from, under another name than its own. Layer 3's attribution never refuses a script of one of these on a page of another in the same group as 'another site's', and an automatic recipe that did so is taken out at start. Only a site's own static, script and media hosts: never an ad, analytics or tracking host, even one the same company runs (doubleclick.net, googlesyndication.com), nor a host where anyone may put files (amazonaws.com, googleapis.com, googleusercontent.com, githubusercontent.com).",
+  "owners": [
+    ["reddit.com", "redditstatic.com", "redditmedia.com", "redd.it"],
+    ["google.com", "gstatic.com", "youtube.com", "ytimg.com", "ggpht.com", "googlevideo.com", "youtube-nocookie.com"],
+    ["facebook.com", "fbcdn.net", "facebook.net", "messenger.com"],
+    ["instagram.com", "cdninstagram.com", "fbcdn.net"],
+    ["twitter.com", "x.com", "twimg.com"],
+    ["twitch.tv", "jtvnw.net", "ttvnw.net"],
+    ["vimeo.com", "vimeocdn.com"],
+    ["tiktok.com", "tiktokcdn.com", "tiktokcdn-us.com", "ttwstatic.com"],
+    ["linkedin.com", "licdn.com"],
+    ["pinterest.com", "pinimg.com"],
+    ["tumblr.com", "tumblr.net"],
+    ["amazon.com", "amazon.de", "amazon.co.uk", "amazon.fr", "amazon.it", "amazon.es", "media-amazon.com", "ssl-images-amazon.com"],
+    ["ebay.com", "ebay.de", "ebay.co.uk", "ebaystatic.com", "ebayimg.com"],
+    ["microsoft.com", "bing.com", "msn.com", "live.com", "office.com", "microsoftonline.com", "s-microsoft.com", "bing.net", "assets-msn.com"],
+    ["yahoo.com", "yimg.com"],
+    ["wikipedia.org", "wikimedia.org"],
+    ["github.com", "githubassets.com"],
+    ["stackoverflow.com", "sstatic.net", "stackexchange.com"],
+    ["netflix.com", "nflxext.com", "nflximg.net", "nflxvideo.net"],
+    ["spotify.com", "scdn.co", "spotifycdn.com"],
+    ["imgur.com", "imgur.io"],
+    ["dailymotion.com", "dmcdn.net"]
+  ]
+}

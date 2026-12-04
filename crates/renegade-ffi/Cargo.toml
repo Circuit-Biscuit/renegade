@@ -1,0 +1,38 @@
+[package]
+name = "renegade-ffi"
+description = "The engine-free feature crates for the mobile apps, through UniFFI (Kotlin first, D151)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lib]
+# `lib` for the host tests; `cdylib` is what the Android app loads (`librenegade_ffi.so`) and what
+# the binding generator reads the interface from.
+crate-type = ["lib", "cdylib"]
+
+[features]
+# The binding generator (`uniffi-bindgen`, see the bin), off in normal builds: it brings clap,
+# askama and goblin, which nothing else needs.
+bindgen = ["uniffi/cli", "uniffi/cargo-metadata"]
+
+[[bin]]
+name = "uniffi-bindgen"
+required-features = ["bindgen"]
+
+[dependencies]
+renegade-engine.workspace = true
+renegade-nav.workspace = true
+renegade-personas.workspace = true
+renegade-shield.workspace = true
+renegade-store.workspace = true
+renegade-updater.workspace = true
+renegade-vault.workspace = true
+adblock.workspace = true
+ring.workspace = true
+thiserror.workspace = true
+uniffi.workspace = true
+zeroize.workspace = true
+
+[lints]
+workspace = true

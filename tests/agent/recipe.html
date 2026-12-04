@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- The page agent's check (tests/agent/README.md), recipe steps: a page with an overlay,
+     a clamped article, a locked scroll, a late element, and controls a recipe must not use. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page agent check: recipe steps</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 24px; }
+  body.no-scroll { overflow: hidden; }
+  .pass { color: #1a7f37; }
+  .fail { color: #c62828; font-weight: 600; }
+  #overlay { position: fixed; inset: 0; background: rgb(0 0 0 / 60%); }
+  .clamped { max-height: 40px; overflow: hidden; }
+  .fade { mask-image: linear-gradient(black, transparent); }
+</style>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@graph": [{ "@type": "NewsArticle", "articleBody": "The first paragraph of the article.\nThe second paragraph, which the page cut off." }] }
+</script>
+<script>
+  window.__STATE__ = { article: { body: '<p>From the state, one.</p><p>From the state, two.</p><script>window.ran = true<\/script>' } };
+  setTimeout(() => {
+    const late = document.createElement('div');
+    late.id = 'late';
+    late.textContent = 'a late overlay';
+    document.body.append(late);
+  }, 500);
+</script>
+</head>
+<body class="no-scroll" data-check="recipe">
+<h1>Page agent check: recipe steps</h1>
+<p id="summary">Running… (about four seconds)</p>
+<ol id="results"></ol>
+<div id="overlay">Sign up for our newsletter</div>
+<span class="overlay-flag"></span>
+<article id="article" oncopy="return false">
+  <div id="clamped" class="clamped">A long article body that the page clamps to a few lines.</div>
+  <div id="fade" class="fade">Faded text.</div>
+  <div id="teaser" class="teaser">A teaser to hide.</div>
+  <div id="box" class="box">Shown only without the overlay.</div>
+  <div id="box2" class="box2">Hidden only when .absent is there, which it is not.</div>
+  <div id="short">The first paragraph…</div>
+  <div id="short2">From the state…</div>
+</article>
+<button id="reject" type="button" onclick="window.rejected = true">Reject all</button>
+<a id="leave" href="https://leave.example/" onclick="window.leftPage = true; return false">Accept and go</a>
+<form onsubmit="window.submitted = true; return false"><button id="send">Send</button></form>
+<script type="module" src="check.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "about": "Seed copy of the consent pack's own tables (docs/specs/shield.md, Cookie Monster). frames: addresses of consent frames that autoconsent's rules for frames do not name themselves (Sourcepoint's privacy managers run on many hosts, recognised by path and parameters), as regular expressions in JavaScript's syntax: a frame inside a page loads autoconsent only when its address matches one of these or a frame rule's own pattern. words: words only a cookie banner uses (never 'privacy' and its kin, which a page's own header and footer use too), any letter case, for the last resort, which hides a banner that no rule handled and that has no button to refuse: a fixed or sticky element whose text has one of these, with a button, and short enough to be a banner.",
+  "frames": [
+    "^https://(ccpa-notice|ccpa-pm)\\.sp-prod\\.net/",
+    "^https://[^/]+/(index|privacy-manager/index|ccpa_pm/index|us_pm/index)\\.html\\?(.*&)?(message_id|requestUUID|consentUUID)="
+  ],
+  "words": [
+    "cookie", "consent", "gdpr", "rgpd", "dsgvo",
+    "einwilligung", "zustimmung",
+    "consentement", "traceurs",
+    "consentimiento",
+    "consenso",
+    "consentimento",
+    "toestemming",
+    "zgoda", "ciasteczka",
+    "çerez",
+    "samtycke", "kakor",
+    "samtykke", "informasjonskapsler",
+    "evästeet", "suostumus",
+    "куки", "файлы cookie",
+    "クッキー", "쿠키"
+  ]
+}

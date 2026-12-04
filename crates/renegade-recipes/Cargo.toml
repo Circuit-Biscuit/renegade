@@ -1,0 +1,19 @@
+[package]
+name = "renegade-recipes"
+description = "Recipes: per-site fixes Renegade remembers. Their format, the validator they all pass, merging and compiling."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+adblock.workspace = true
+ammonia.workspace = true
+scraper.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+url.workspace = true
+
+[lints]
+workspace = true

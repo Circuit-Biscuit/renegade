@@ -1,0 +1,18 @@
+[package]
+name = "renegade-installer"
+description = "The installer's window: Renegade's own front-end, which runs the Inno Setup it carries silently (D170)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+# The window and the page in it (D170): tao (Apache-2.0) and wry (MIT or Apache-2.0) draw the
+# installer as HTML on Windows' own WebView2. rfd (MIT) for the folder picker and the message
+# shown when WebView2 is missing.
+tao = "=0.38.0"
+wry = "=0.58.2"
+rfd = "=0.18.0"
+
+[lints]
+workspace = true

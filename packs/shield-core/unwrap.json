@@ -1,0 +1,23 @@
+{
+  "about": "Seed copy of the shield-core pack's redirect trackers (docs/specs/shield.md, \"Tracking protection\"): addresses that only count a click and send it on. A page or frame Renegade loads from one goes straight to where it would have been sent, which must be an http or https address in the named parameter (the first one present), or the whole query where none is named. at: host and path, exact (no scheme, no query).",
+  "redirects": [
+    { "at": "www.google.com/url", "params": ["q", "url"] },
+    { "at": "l.facebook.com/l.php", "params": ["u"] },
+    { "at": "lm.facebook.com/l.php", "params": ["u"] },
+    { "at": "l.instagram.com/", "params": ["u"] },
+    { "at": "l.threads.com/", "params": ["u"] },
+    { "at": "out.reddit.com/", "params": ["url"] },
+    { "at": "www.youtube.com/redirect", "params": ["q"] },
+    { "at": "steamcommunity.com/linkfilter/", "params": ["url", "u"] },
+    { "at": "www.linkedin.com/redir/redirect", "params": ["url"] },
+    { "at": "slack-redir.net/link", "params": ["url"] },
+    { "at": "away.vk.com/away.php", "params": ["to"] },
+    { "at": "t.umblr.com/redirect", "params": ["z"] },
+    { "at": "duckduckgo.com/l/", "params": ["uddg"] },
+    { "at": "exit.sc/", "params": ["url"] },
+    { "at": "click.linksynergy.com/deeplink", "params": ["murl"] },
+    { "at": "go.redirectingat.com/", "params": ["url"] },
+    { "at": "www.awin1.com/cread.php", "params": ["ued"] },
+    { "at": "href.li/", "params": [] }
+  ]
+}

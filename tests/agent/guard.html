@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- The page agent's check (tests/agent/README.md), the player guard: a player that shows an ad
+     with a skip button that comes late, then a dialog that pauses the video. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page agent check: the player guard</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 24px; }
+  .pass { color: #1a7f37; }
+  .fail { color: #c62828; font-weight: 600; }
+  .later { display: none; }
+</style>
+</head>
+<body data-check="guard">
+<h1>Page agent check: the player guard</h1>
+<p id="summary">Running… (about four seconds)</p>
+<ol id="results"></ol>
+<div id="player" class="video-player ad-showing">
+  <video id="video" preload="auto" width="320" height="180"></video>
+  <button id="skip" class="skip-ad later" type="button">Skip ad</button>
+</div>
+<script>
+  // The player shows its ad until the skip button, which comes after 700 ms, is pressed.
+  const skip = document.getElementById('skip');
+  setTimeout(() => skip.classList.remove('later'), 700);
+  skip.addEventListener('click', () => {
+    window.skipped = true;
+    document.getElementById('player').classList.remove('ad-showing');
+  });
+</script>
+<script type="module" src="check.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+/* The light theme's token values (D114): what /theme.css serves when Settings › General › Theme is
+   Light, or under prefers-color-scheme: light when it is Follow system. `:root:root` outweighs
+   base.css's `:root`, which comes after the import. Cool light greys, the darker end of the
+   orange-to-red range so text and controls keep 4.5:1 (python scripts/contrast.py). */
+:root:root {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --surface: #f6f6f7;
+  --raised: #efeff1;
+  --hover: #e6e6e9;
+  --selected: #dcdce0;
+  --line: #e2e2e6;
+  --line-strong: #cdcdd3;
+  --control: #7c7c86;
+
+  --text: #18181b;
+  --muted: #4b4b53;
+  --dim: #5a5a63;
+
+  --accent: #a83608;
+  --accent-hover: #8f2d06;
+  --accent-mid: #b4321a;
+  --danger: #b42323;
+  --on-accent: #ffffff;
+  --accent-soft: rgb(168 54 8 / 0.1);
+  --danger-soft: rgb(180 35 35 / 0.1);
+  --selection: rgb(255 122 26 / 0.28);
+  --scrim: rgb(0 0 0 / 0.3);
+  --group-red: #d1242f;
+  --group-coral: #c4553a;
+  --group-orange: #b35900;
+  --group-yellow: #8a6500;
+  --group-green: #1a7f37;
+  --group-teal: #0f7b74;
+  --group-blue: #0969da;
+  --group-indigo: #5a4fcf;
+  --group-purple: #8250df;
+  --group-pink: #bf3989;
+  --group-grey: #5b5b63;
+  --group-light: #84848d;
+  --shadow: 0 8px 28px rgb(0 0 0 / 0.14), 0 0 0 1px var(--line);
+}

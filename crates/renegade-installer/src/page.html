@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Install Renegade</title>
+<style>
+/*BASE*/
+
+/* The installer's window (D170): 760 x 480, borderless; the page is the whole window. */
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  color: var(--text); background: var(--bg); user-select: none; cursor: default;
+  background-image: radial-gradient(520px 420px at 78% 70%, rgb(255 104 56 / 0.10), transparent 70%);
+}
+header { display: flex; align-items: center; gap: var(--s2); height: 44px; padding: 0 var(--s2) 0 var(--s5); }
+header svg { width: 18px; height: 18px; }
+header .name { font-weight: 600; color: var(--muted); }
+header .spacer { flex: 1; }
+header button.ghost { width: 36px; height: 30px; padding: 0; color: var(--muted); }
+header button.ghost:hover:not(:disabled) { color: var(--text); }
+header button#close:hover:not(:disabled) { background: #c42b1c; color: #fff; }
+header button svg { width: 10px; height: 10px; }
+
+/* The mark, large, breaking out at the bottom right as the logo's leg does. */
+.art { position: absolute; right: -52px; bottom: -64px; width: 360px; height: 360px; pointer-events: none; }
+.art path { stroke-width: 1.1; stroke-dasharray: 100; stroke-dashoffset: 0; animation: draw 1.4s var(--ease) both; }
+@keyframes draw { from { stroke-dashoffset: 100; } }
+
+main { position: relative; padding: var(--s4) 0 0 56px; width: 470px; }
+section { animation: rise var(--slow) var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+.kicker { margin: 0 0 var(--s3); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0 0 var(--s5); font-size: 40px; line-height: 1.08; font-weight: 650; letter-spacing: -0.02em; }
+.lines { margin: 0 0 var(--s6); padding: 0; list-style: none; color: var(--muted); font-size: var(--text-lg); line-height: 1.75; }
+.lines li::before { content: ""; display: inline-block; width: 14px; height: 2px; margin: 0 10px 4px 0; border-radius: 1px; background: linear-gradient(90deg, #ff7a1a, #f4423c); }
+.actions { display: flex; align-items: center; gap: var(--s3); }
+body:not(.shell) button.big { height: 40px; padding: 0 var(--s5); font-size: var(--text-lg); font-weight: 600; border-radius: var(--radius-lg); }
+body:not(.shell) button.primary.big { border: 0; background: linear-gradient(90deg, #ff7a1a, #f4423c); }
+body:not(.shell) button.primary.big:hover:not(:disabled) { background: linear-gradient(90deg, #ff8f40, #f65a4f); }
+body:not(.shell) button.link { height: 40px; padding: 0 var(--s2); color: var(--muted); background: none; border: 0; }
+body:not(.shell) button.link:hover:not(:disabled) { color: var(--text); background: none; }
+.fine { position: fixed; left: 56px; bottom: var(--s5); max-width: 420px; margin: 0; font-size: var(--text-sm); color: var(--dim); }
+.fine a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.fine a:hover { color: var(--text); }
+
+.options { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin: 0 0 var(--s5); padding: var(--s4); width: 420px; background: rgb(26 26 29 / 0.85); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.row { display: flex; align-items: center; gap: var(--s3); }
+.row .label { flex: none; width: 76px; color: var(--muted); }
+.path { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--text-sm) var(--mono); color: var(--text); user-select: text; }
+
+.bar { position: relative; height: 4px; margin: var(--s6) 0 var(--s2); background: var(--raised); border-radius: 2px; overflow: hidden; }
+.bar > div { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 2px; background: linear-gradient(90deg, #ff7a1a, #f4423c); transition: width 400ms var(--ease); }
+.bar > div::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent); animation: shine 1.6s linear infinite; }
+@keyframes shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.status { display: flex; justify-content: space-between; font-size: var(--text-sm); color: var(--dim); font-variant-numeric: tabular-nums; }
+#line { min-height: 2.16em; transition: opacity 300ms var(--ease), transform 300ms var(--ease); }
+#line.out { opacity: 0; transform: translateY(-6px); }
+.why { margin: 0 0 var(--s6); color: var(--muted); font-size: var(--text-md); user-select: text; }
+</style>
+</head>
+<body>
+<header>
+  <!--LOGO-->
+  <span class="name">Renegade</span>
+  <span class="spacer"></span>
+  <button class="ghost" id="minimize" aria-label="Minimize" tabindex="-1"><svg viewBox="0 0 10 10"><path d="M0 5h10" stroke="currentColor"/></svg></button>
+  <button class="ghost" id="close" aria-label="Close" tabindex="-1"><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor"/></svg></button>
+</header>
+
+<svg class="art" viewBox="7 3 26 26" aria-hidden="true">
+  <defs><linearGradient id="art" x1="8" y1="5" x2="26" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#f4423c"/></linearGradient></defs>
+  <path d="M11 25V7h6a5 5 0 0 1 0 10h-6m5 0 13.5 13.5" pathLength="100" fill="none" stroke="url(#art)" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+<main>
+  <section id="welcome" hidden>
+    <p class="kicker">Renegade <span class="version"></span></p>
+    <h1>Make the internet<br>free again.</h1>
+    <ul class="lines" id="pitch">
+      <li>No ads. No trackers. No cookie banners.</li>
+      <li>A made-up identity for every site that asks.</li>
+      <li>A different account in every tab.</li>
+    </ul>
+    <div class="options" id="options" hidden>
+      <div class="row"><span class="label">Install in</span><span class="path" id="dir"></span><button id="browse">Change</button></div>
+      <label class="row"><span class="label">Shortcut</span><input type="checkbox" class="switch" id="desktop"> On the desktop</label>
+    </div>
+    <div class="actions">
+      <button class="primary big" id="install">Agree and install</button>
+      <button class="link" id="toggle">Options</button>
+    </div>
+  </section>
+
+  <section id="progress" hidden>
+    <p class="kicker">Installing Renegade <span class="version"></span></p>
+    <h1 id="line">Protect your identity and your privacy.</h1>
+    <div class="bar"><div id="fill"></div></div>
+    <div class="status"><span>For you alone, no administrator rights.</span><span id="percent">0 %</span></div>
+  </section>
+
+  <section id="done" hidden>
+    <p class="kicker">Installed</p>
+    <h1>Welcome to the<br>free internet.</h1>
+    <ul class="lines"><li>Renegade <span class="version"></span> is ready.</li></ul>
+    <div class="actions">
+      <button class="primary big" id="launch">Launch Renegade</button>
+      <button class="big" id="default">Make it your default browser</button>
+    </div>
+  </section>
+
+  <section id="error" hidden>
+    <p class="kicker">Not installed</p>
+    <h1>That did not work.</h1>
+    <p class="why" id="why"></p>
+    <div class="actions">
+      <button class="primary big" id="retry">Try again</button>
+      <button class="link" id="quit">Close</button>
+    </div>
+  </section>
+</main>
+
+<p class="fine" id="fine">Free software, <a id="licence">AGPL-3.0</a>. Renegade reports nothing to anyone.</p>
+
+<script>
+const state = /*STATE*/;
+const $ = (id) => document.getElementById(id);
+const send = (m) => window.ipc.postMessage(m);
+const LINES = [
+  "Protect your identity and your privacy.",
+  "Make the internet free again.",
+  "No ads. No trackers. No cookie banners.",
+  "A different account in every tab.",
+  "Renegade reports nothing to anyone.",
+];
+let rotation;
+
+document.querySelectorAll(".version").forEach((e) => (e.textContent = state.version));
+document.querySelector("header svg").setAttribute("aria-hidden", "true");
+$("dir").textContent = state.dir;
+$("dir").title = state.dir;
+$("default").hidden = state.isDefault;
+
+function show(screen) {
+  for (const s of document.querySelectorAll("main section")) s.hidden = s.id !== screen;
+  $("close").disabled = screen === "progress";
+  $("fine").hidden = screen !== "welcome";
+  clearInterval(rotation);
+  if (screen === "progress") {
+    let i = 0;
+    rotation = setInterval(() => {
+      $("line").classList.add("out");
+      setTimeout(() => {
+        $("line").textContent = LINES[(i = (i + 1) % LINES.length)];
+        $("line").classList.remove("out");
+      }, 300);
+    }, 2600);
+  }
+}
+function progress(p) {
+  if ($("progress").hidden) show("progress");
+  $("fill").style.width = `${(p * 100).toFixed(1)}%`;
+  $("percent").textContent = `${Math.floor(p * 100)} %`;
+}
+function failed(why) { $("why").textContent = why; show("error"); }
+function setDir(dir) { $("dir").textContent = dir; $("dir").title = dir; }
+function install() { progress(0); send($("desktop").checked ? "install:1" : "install:0"); }
+
+$("install").onclick = install;
+$("retry").onclick = install;
+// Options take the pitch's place, so the window keeps its size.
+function options(open) { $("options").hidden = !open; $("pitch").hidden = open; }
+$("toggle").onclick = () => options($("options").hidden);
+$("browse").onclick = () => send("browse");
+$("launch").onclick = () => send("launch");
+$("default").onclick = () => { send("default"); $("default").disabled = true; $("default").textContent = "Pick Renegade in Settings"; };
+$("licence").onclick = () => send("licence");
+$("minimize").onclick = () => send("minimize");
+$("close").onclick = () => send("close");
+$("quit").onclick = () => send("close");
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.target.closest("button")) document.querySelector("main section:not([hidden]) button.primary")?.click();
+});
+document.addEventListener("mousedown", (e) => {
+  if (e.button === 0 && !e.target.closest("button, a, input, label, .path")) send("drag");
+});
+
+// --preview=<screen> opens on a screen, for screenshots.
+if (state.screen === "options") { show("welcome"); options(true); }
+else if (state.screen === "progress") { show("progress"); progress(0.62); }
+else if (state.screen === "error") failed("Renegade could not be installed. If it is running, close it and try again.");
+else show(state.screen === "done" ? "done" : "welcome");
+</script>
+</body>
+</html>

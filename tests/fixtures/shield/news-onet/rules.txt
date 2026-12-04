@@ -1,0 +1,39 @@
+[Adblock Plus 2.0]
+! The lines of the filter lists that decide the requests in requests.json.
+
+! From easylist
+! Title: EasyList
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+||static.doubleclick.net^
+
+! From easyprivacy
+! Title: EasyPrivacy
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+||events.ocdn.eu^
+||csr.onet.pl^
+||cmp.dreamlab.pl^
+||onet.pl^*/tags?
+||simetra.tracking.ringieraxelspringer.tech^
+||gemius.pl^$third-party
+||onet.pl/eclk/
+||pushpushgo.com^$third-party
+||googletagmanager.com^
+@@||gemius.pl/gplayer.js$script,third-party
+/generate_204?$image
+
+! From ublock-privacy
+! Title: uBlock filters – Privacy
+! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
+! Homepage: https://github.com/uBlockOrigin/uAssets
+||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect=googletagservices_gpt.js:5
+||youtube.com/youtubei/v1/log_event
+||googletagmanager.com/gtm.js$script,redirect=googletagmanager_gtm.js:5,domain=~nerc.com
+
+! From peter-lowe
+!Homepage:      https://pgl.yoyo.org/adservers/
+||npttech.com^
+
+! From stevenblack
+||googleads.g.doubleclick.net^

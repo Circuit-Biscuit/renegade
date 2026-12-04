@@ -1,0 +1,31 @@
+/* The address bar's list. Each row is 32px and the list has 4px above and below: the app sizes
+   the list's window from that (crates/renegade-app/src/omnibox.rs, ROW_HEIGHT and PADDING). */
+@import url("base.css");
+
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
+
+#rows { list-style: none; margin: 0; padding: 3px 4px; }
+
+#rows li {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  cursor: default;
+}
+#rows li:hover { background: var(--hover); }
+#rows li.selected { background: var(--selected); box-shadow: inset 3px 0 var(--accent); }
+
+.title { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.url { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.switch { flex: none; color: var(--accent); font-size: 12px; }
+.key { flex: none; padding: 0 5px; font: var(--text-xs)/18px var(--mono); color: var(--muted); border: 1px solid var(--line-strong); border-radius: 4px; }
+.hint { flex: none; color: var(--muted); font-size: 12px; }
+.never { flex: none; font-size: 12px; padding: 2px 8px; border-radius: 4px; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+.persona { flex: none; font-size: 12px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 9px; }
+/* Search suggestions: last, set apart by a line (inside the row's 32px). */
+#rows li:not(.search) + li.search { border-top: 1px solid var(--line); border-radius: 0 0 6px 6px; }

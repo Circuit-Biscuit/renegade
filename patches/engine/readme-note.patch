@@ -1,0 +1,9 @@
+diff --git README.md README.md
+--- README.md
++++ README.md
+@@ -19,3 +19,5 @@
+ code should be in subdirectories of the product.
+ 
+ If you found a bug, please file it at https://crbug.com/new.
++
++This copy carries Renegade's engine patches (patches/engine in the Renegade repository).

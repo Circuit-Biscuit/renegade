@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>S8 site data</title>
+<body style="font: 14px system-ui; margin: 16px">
+<h2>S8 site data: <span id="origin"></span></h2>
+<script>
+document.getElementById('origin').textContent = location.origin;
+
+// Put one of everything a site can store.
+window.store = async tag => {
+  localStorage.setItem('k', tag);
+  await new Promise((resolve, reject) => {
+    const open = indexedDB.open('s8', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('kv');
+    open.onerror = reject;
+    open.onsuccess = () => {
+      const tx = open.result.transaction('kv', 'readwrite');
+      tx.objectStore('kv').put(tag + ' '.repeat(200000), 'k');
+      tx.oncomplete = () => { open.result.close(); resolve(); };
+    };
+  });
+  const cache = await caches.open('s8');
+  await cache.put('/cache-api-entry', new Response('x'.repeat(300000)));
+  document.cookie = 'visible=' + tag + '; max-age=3600; path=/';
+  await fetch('/set-cookie');
+  await navigator.serviceWorker.register('/sw.js');
+  await navigator.serviceWorker.ready;
+  await (await fetch('/cached.js')).text();
+  return 'stored ' + tag;
+};
+
+// What is still there.
+window.check = async () => {
+  const idb = await new Promise(resolve => {
+    const open = indexedDB.open('s8');
+    open.onerror = () => resolve('error');
+    open.onsuccess = () => {
+      const db = open.result;
+      if (!db.objectStoreNames.contains('kv')) { db.close(); indexedDB.deleteDatabase('s8'); return resolve(null); }
+      const get = db.transaction('kv').objectStore('kv').get('k');
+      get.onsuccess = () => { db.close(); resolve(get.result ? get.result.trim() : null); };
+    };
+  });
+  return {
+    localStorage: localStorage.getItem('k'),
+    indexedDB: idb,
+    cacheStorage: await caches.keys(),
+    cookiesForScript: document.cookie,
+    serviceWorkers: (await navigator.serviceWorker.getRegistrations()).length,
+    cookiesTheServerGot: await (await fetch('/echo-cookie')).text(),
+  };
+};
+
+// Ask for the cacheable script again (the server counts the ones that reach it).
+window.fetchCached = async () => { await (await fetch('/cached.js')).text(); return 'fetched'; };
+window.hit = async path => { const r = await fetch(path); return path + ' -> ' + r.status + ' Clear-Site-Data: ' + r.headers.get('clear-site-data'); };
+</script>
+</body>

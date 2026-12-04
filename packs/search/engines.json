@@ -1,0 +1,38 @@
+{
+  "about": "Seed copy of the search pack: the search engines the address bar can use, offered on renegade://welcome and renegade://settings. The default is DuckDuckGo, the owner's choice (DECISIONS D35). {query} is replaced by the typed text. suggest: where an engine answers search suggestions and in what form (opensearch: [typed, [completions], [descriptions], [addresses], {extras}]; phrases: [{\"phrase\": …}]), for the address bar once it fetches them, off by default (M4); types and keep, where an engine marks its entries' kinds, name the extras' key and the kinds that are plain query completions. suggestionMarkers: words that, in an entry's description or as a flag on it, mark it as sponsored, trending or shopping: the suggestion filter leaves those out (docs/specs/shield.md, Sponsored content and suggestions).",
+  "default": "duckduckgo",
+  "engines": [
+    {
+      "id": "duckduckgo",
+      "name": "DuckDuckGo",
+      "search": "https://duckduckgo.com/?q={query}",
+      "suggest": { "url": "https://duckduckgo.com/ac/?q={query}&type=list", "format": "opensearch" }
+    },
+    {
+      "id": "brave",
+      "name": "Brave Search",
+      "search": "https://search.brave.com/search?q={query}",
+      "suggest": { "url": "https://search.brave.com/api/suggest?q={query}", "format": "opensearch" }
+    },
+    {
+      "id": "startpage",
+      "name": "Startpage",
+      "search": "https://www.startpage.com/do/search?q={query}",
+      "suggest": { "url": "https://www.startpage.com/suggestions?q={query}&format=opensearch", "format": "opensearch" }
+    },
+    {
+      "id": "mojeek",
+      "name": "Mojeek",
+      "search": "https://www.mojeek.com/search?q={query}"
+    }
+  ],
+  "suggestionMarkers": [
+    "sponsored", "ad", "ads", "advertisement", "promoted", "promotion",
+    "trending", "trending now", "popular now", "shopping", "shop", "buy now", "deal of the day",
+    "anzeige", "gesponsert", "werbung", "angesagt",
+    "sponsorisé", "annonce", "tendance",
+    "patrocinado", "anuncio", "tendencia",
+    "sponsorizzato", "annuncio", "di tendenza",
+    "gesponsord", "advertentie", "populair"
+  ]
+}

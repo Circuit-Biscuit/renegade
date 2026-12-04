@@ -1,0 +1,15 @@
+{
+  "about": "Seed copy of the shield-core pack's anti-adblock wall phrases, for the verifier (docs/specs/shield.md): a fixed or absolute element over most of the page whose text has one of these, any letter case, is an anti-adblock wall, and the verifier hides it and lets the page scroll. Phrases only such a wall uses: an article about ad blockers sits in the page, not in an overlay over it.",
+  "phrases": {
+    "en": ["ad blocker", "adblocker", "ad-blocker", "adblock", "ad block detected", "disable your ad", "turn off your ad", "whitelist us", "allowlist us", "whitelist this site", "allow ads"],
+    "de": ["werbeblocker", "adblocker deaktivieren", "werbung zulassen"],
+    "fr": ["bloqueur de publicité", "bloqueur de pub", "désactivez votre bloqueur"],
+    "es": ["bloqueador de anuncios", "desactiva tu bloqueador"],
+    "it": ["blocco degli annunci", "blocco pubblicità", "disattiva il tuo adblock"],
+    "nl": ["advertentieblokkering", "adblocker uit"],
+    "pt": ["bloqueador de anúncios", "desative o bloqueador"],
+    "pl": ["blokowanie reklam", "wyłącz adblocka"],
+    "tr": ["reklam engelleyici"],
+    "ru": ["блокировщик рекламы", "отключите блокировщик"]
+  }
+}

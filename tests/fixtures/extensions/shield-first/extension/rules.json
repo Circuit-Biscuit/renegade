@@ -1,0 +1,5 @@
+[
+  { "id": 1, "priority": 100, "action": { "type": "allow" }, "condition": { "urlFilter": "||doubleclick.net^" } },
+  { "id": 3, "priority": 100, "action": { "type": "redirect", "redirect": { "url": "https://ad.doubleclick.net/favicon.ico?via=dnr" } }, "condition": { "urlFilter": "|http://127.0.0.1:47817/redirect-me" } },
+  { "id": 4, "priority": 100, "action": { "type": "redirect", "redirect": { "url": "https://example.org/?via=dnr-ok" } }, "condition": { "urlFilter": "|http://127.0.0.1:47817/redirect-ok" } }
+]

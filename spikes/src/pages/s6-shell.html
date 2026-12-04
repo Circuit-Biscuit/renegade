@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Renegade shell</title>
+<style>
+  html, body { margin: 0; height: 100%; font: 14px system-ui; background: #1d2b22; color: #e8f2ea; }
+  body { display: grid; grid-template-rows: 44px 1fr 26px; grid-template-columns: 200px 1fr; }
+  header { grid-column: 1 / 3; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: #2f5d3a; }
+  header input { flex: 1; height: 26px; border-radius: 13px; border: 0; padding: 0 12px; background: #e8f2ea; }
+  nav { padding: 10px; background: #24382b; }
+  nav div { padding: 6px 8px; margin-bottom: 4px; border-radius: 6px; background: #35523e; }
+  #content { margin: 8px; border: 2px dashed #7fbf8f; }
+  footer { grid-column: 1 / 3; padding: 4px 10px; font-size: 12px; background: #2f5d3a; }
+</style>
+<header><b>Renegade shell</b><input id="address" value="http://127.0.0.1/web.html"></header>
+<nav><div>Tab A</div><div>Tab B</div><div>renegade://shell/</div></nav>
+<div id="content"></div>
+<footer id="status">shell loaded</footer>
+<script>
+const log = (name, value) => console.log('SPIKE:s6 ' + name + ' ' + JSON.stringify(value));
+const status = text => document.getElementById('status').textContent = text;
+
+// UI -> Rust: one mechanism, fetch to the rpc host.
+const rpc = async (command, body) => {
+  const response = await fetch('renegade://rpc/' + command, { method: 'POST', body: JSON.stringify(body || {}) });
+  return { status: response.status, body: await response.json().catch(() => null) };
+};
+
+// Rust -> UI: the app calls renegade.dispatch(event) in this frame.
+const latencies = [];
+window.renegade = {
+  dispatch(event) {
+    latencies.push(Date.now() - event.sentAt);
+    status('event ' + event.n + ' from Rust');
+    if (latencies.length === 5) log('push', { events: 5, latencyMs: latencies });
+  },
+};
+
+// Report where the content view must go, now and whenever it changes.
+const report = () => {
+  const r = document.getElementById('content').getBoundingClientRect();
+  return rpc('layout', { x: Math.round(r.x) + 2, y: Math.round(r.y) + 2, width: Math.round(r.width) - 4, height: Math.round(r.height) - 4 });
+};
+new ResizeObserver(report).observe(document.getElementById('content'));
+
+(async () => {
+  log('origin', { origin: location.origin, href: location.href, secureContext: isSecureContext });
+  const started = performance.now();
+  const ping = await rpc('ping', { hello: 'from the shell' });
+  log('rpc-cross-origin', { ...ping, ms: +(performance.now() - started).toFixed(2) });
+  // The same command on the shell's own origin: no CORS involved.
+  const same = await fetch('/rpc/ping', { method: 'POST', body: '{}' });
+  log('rpc-same-origin', { status: same.status, body: await same.json().catch(() => null) });
+  // Many calls, to see the cost of one round trip.
+  const t0 = performance.now();
+  for (let i = 0; i < 200; i++) await fetch('/rpc/ping', { method: 'POST', body: '{}' });
+  log('rpc-roundtrip', { calls: 200, msPerCall: +((performance.now() - t0) / 200).toFixed(3) });
+  // A dropdown that must cover the page below: ask Rust for an overlay view.
+  const field = document.getElementById('address').getBoundingClientRect();
+  log('overlay', await rpc('dropdown', { x: Math.round(field.x), y: Math.round(field.bottom) + 4, width: Math.round(field.width), height: 240 }));
+})();
+</script>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>S4 injection and overrides</title>
+<script>
+// The page's very first script: were the injected scripts here before it?
+const first = { renderer: self.__renegade_renderer || null, cdp: self.__renegade_cdp || null };
+</script>
+<script src="/probe.js?from=main"></script>
+</head>
+<body>
+<h1>S4 injection and overrides</h1>
+<pre id="log"></pre>
+<script>
+const log = (name, value) => {
+  const line = 'SPIKE:s4 ' + name + ' ' + JSON.stringify(value);
+  console.log(line);
+  document.getElementById('log').textContent += line + '\n';
+};
+const timeout = (ms, value) => new Promise(resolve => setTimeout(() => resolve(value), ms));
+const timed = async (promise) => { const t0 = performance.now(); const value = await promise; return { ms: Math.round(performance.now() - t0), ...value }; };
+const frame = (setup) => timed(Promise.race([new Promise(resolve => {
+  const iframe = document.createElement('iframe');
+  addEventListener('message', event => { if (event.source === iframe.contentWindow) resolve(event.data); });
+  setup(iframe);
+  document.body.append(iframe);
+}), timeout(8000, { error: 'timeout' })]));
+const ask = (target, post) => timed(Promise.race([new Promise(resolve => {
+  const channel = new MessageChannel();
+  channel.port1.onmessage = event => resolve(event.data);
+  post(channel.port2);
+  if (target) target.onerror = event => resolve({ error: event.message || 'worker error' });
+}), timeout(6000, { error: 'timeout' })]));
+
+(async () => {
+  const port = '{{port}}';
+  log('main', { first, probe: await renegadeProbe() });
+
+  // Frames.
+  log('iframe-same-origin', await frame(f => f.src = '/frame.html'));
+  log('iframe-cross-site', await frame(f => f.src = 'http://localhost:' + port + '/frame.html'));
+  log('iframe-cross-site-no-referrer', await frame(f => { f.referrerPolicy = 'no-referrer'; f.src = 'http://localhost:' + port + '/frame.html'; }));
+  log('iframe-srcdoc', await frame(f => f.srcdoc =
+    '<script>parent.postMessage({ first: { renderer: self.__renegade_renderer || null, cdp: self.__renegade_cdp || null } }, "*")<\/script>'));
+  {
+    // A blank iframe, read in the same task that created it: the classic way around
+    // injected scripts.
+    const blank = document.createElement('iframe');
+    document.body.append(blank);
+    const w = blank.contentWindow;
+    log('iframe-about-blank-sync', { first: { renderer: w.__renegade_renderer || null, cdp: w.__renegade_cdp || null } });
+  }
+
+  // Workers.
+  {
+    const worker = new Worker('/worker.js?from=main', { name: 'dedicated-worker' });
+    log('worker-dedicated', await ask(worker, p => worker.postMessage('go', [p])));
+  }
+  {
+    const source = `const first = { worker: self.__renegade_worker || null, filter: self.__renegade_filter || null };
+      importScripts('http://127.0.0.1:${port}/probe.js?from=blob-worker');
+      self.onmessage = async event => event.ports[0].postMessage({ first, probe: await renegadeProbe() });`;
+    const worker = new Worker(URL.createObjectURL(new Blob([source], { type: 'text/javascript' })));
+    log('worker-blob', await ask(worker, p => worker.postMessage('go', [p])));
+  }
+  {
+    // M3: a module worker, whose imports run before its own body.
+    const worker = new Worker('/worker-module.js?from=main-module', { type: 'module', name: 'module-worker' });
+    log('worker-module', await ask(worker, p => worker.postMessage('go', [p])));
+  }
+  {
+    const shared = new SharedWorker('/worker.js?from=main-shared', 'shared-worker');
+    log('worker-shared', await Promise.race([new Promise(resolve => {
+      shared.port.onmessage = event => resolve(event.data);
+      shared.onerror = event => resolve({ error: event.message || 'worker error' });
+    }), timeout(6000, { error: 'timeout' })]));
+  }
+  try {
+    const registration = await navigator.serviceWorker.register('/sw.js');
+    await navigator.serviceWorker.ready;
+    log('worker-service', await ask(null, p => registration.active.postMessage('go', [p])));
+  } catch (error) {
+    log('worker-service', { error: String(error) });
+  }
+
+  // Things this spike does not override: what a fingerprinting page still reads as real.
+  const gl = document.createElement('canvas').getContext('webgl');
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const adapter = await navigator.gpu?.requestAdapter();
+  log('not-overridden', {
+    screen: screen.width + 'x' + screen.height, availScreen: screen.availWidth + 'x' + screen.availHeight,
+    devicePixelRatio, colorDepth: screen.colorDepth, deviceMemory: navigator.deviceMemory,
+    webglRendererIsReal: !!gl.getParameter(info.UNMASKED_RENDERER_WEBGL),
+    webgpuVendor: adapter?.info.vendor || null,
+    webdriver: navigator.webdriver, plugins: navigator.plugins.length, hasWindowChrome: !!window.chrome,
+    dateString: new Date(Date.UTC(2026, 0, 15, 12)).toString(),
+    numberFormat: (1234567.891).toLocaleString(), dateFormat: new Date(Date.UTC(2026, 0, 15, 12)).toLocaleDateString(),
+  });
+
+  // Geolocation, answered by the embedder's permission handler.
+  log('geolocation', await Promise.race([new Promise(resolve => navigator.geolocation.getCurrentPosition(
+    p => resolve({ latitude: p.coords.latitude, longitude: p.coords.longitude, accuracy: p.coords.accuracy }),
+    e => resolve({ error: e.message }))), timeout(6000, { error: 'timeout' })]));
+
+  // A fetch from the page, and then what the server was told with each request.
+  await fetch('/from?from=page');
+  const seen = await (await fetch('/seen')).json();
+  const unique = {};
+  for (const r of seen) unique[(r.host === 'localhost' ? 'cross-site ' : '') + r.path] =
+    [r['user-agent'].includes('Chrome/199') ? 'UA overridden' : 'UA real',
+     r['sec-ch-ua'] ? (r['sec-ch-ua'].includes('Renegade') ? 'CH overridden' : 'CH real') : 'no CH',
+     r['accept-language']].join(' | ');
+  log('server-saw', unique);
+  log('done', true);
+})();
+</script>
+</body>
+</html>

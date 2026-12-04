@@ -1,0 +1,3 @@
+"url","username","password","httpRealm","formActionOrigin","guid","timeCreated","timeLastUsed","timePasswordChanged"
+"https://site.test/login","ada@site.test","s3cret-Pass",,"https://site.test","{00000000-0000-4000-8000-000000000001}","1700000000000","1700000000000","1700000000000"
+"https://shop.test","ada","another-Pass1",,"https://shop.test","{00000000-0000-4000-8000-000000000002}","1700000000000","1700000000000","1700000000000"

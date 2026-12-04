@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- renegade://downloads/: the downloads of the last 90 days, by day, newest first (D172). From
+     Ctrl+J and the toolbar's downloads button. Filled by downloads.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Downloads</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="user.css">
+<script type="module" src="downloads.js"></script>
+</head>
+<body class="downloads">
+<main>
+  <header class="head">
+    <h1>Downloads</h1>
+    <input id="find" type="search" placeholder="Find by name or site" aria-label="Find by name or site" autocomplete="off" spellcheck="false">
+    <button id="clear" type="button" aria-haspopup="menu" aria-expanded="false">Clear…</button>
+    <div id="clear-menu" class="menu" role="menu" hidden>
+      <button type="button" role="menuitem" data-days="1">Older than a day</button>
+      <button type="button" role="menuitem" data-days="7">Older than a week</button>
+      <button type="button" role="menuitem" data-days="30">Older than 30 days</button>
+      <button type="button" role="menuitem" class="danger-text">Everything</button>
+    </div>
+  </header>
+  <p class="hint">Kept for 90 days. Clearing the list or removing a download keeps its file. A burner's downloads are forgotten with the burner.</p>
+  <div id="days"></div>
+  <p id="empty" class="empty" hidden></p>
+</main>
+<p id="announce" class="sr-only" role="status"></p>
+</body>
+</html>

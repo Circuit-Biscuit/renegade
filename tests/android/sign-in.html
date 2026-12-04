@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- The Android app's persona and vault check (tests/hand-check.md, Android). A sign-in that
+     never leaves the page: it keeps the name in a cookie, localStorage and IndexedDB, so two
+     personas signed in at once show two names, and a burner's name is gone with its tab. Serve
+     the repository with `python -m http.server 8000 --bind 127.0.0.1`, `adb reverse tcp:8000
+     tcp:8000`, and open http://127.0.0.1:8000/tests/android/sign-in.html in the app. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Sign-in check</title>
+<style>
+  body { font: 16px system-ui, sans-serif; margin: 24px; background: #131315; color: #ececee; }
+  input, button { font: inherit; display: block; margin: 8px 0; padding: 8px; width: 100%; box-sizing: border-box; }
+  pre { color: #a1a1aa; }
+  [hidden] { display: none; }
+</style>
+<h1 id="state">Signed out</h1>
+<form id="form">
+  <input name="username" autocomplete="username" placeholder="Username">
+  <input name="password" type="password" autocomplete="current-password" placeholder="Password">
+  <button>Sign in</button>
+</form>
+<button id="out" hidden>Sign out</button>
+<pre id="jars"></pre>
+<script>
+  const db = new Promise((done) => {
+    const open = indexedDB.open('check', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('kv');
+    open.onsuccess = () => done(open.result);
+  });
+  const idb = async (op, value) => {
+    const store = (await db).transaction('kv', 'readwrite').objectStore('kv');
+    const req = op === 'get' ? store.get('user') : op === 'put' ? store.put(value, 'user') : store.delete('user');
+    return new Promise((done) => (req.onsuccess = () => done(req.result)));
+  };
+  async function render() {
+    const cookie = (document.cookie.match(/(?:^|; )user=([^;]*)/) || [])[1];
+    const local = localStorage.getItem('user');
+    const indexed = await idb('get');
+    const user = cookie || local || indexed;
+    document.getElementById('state').textContent = user ? 'Signed in as ' + decodeURIComponent(user) : 'Signed out';
+    // The password field goes with the form: the vault offers to save once it has.
+    document.getElementById('form').hidden = !!user;
+    document.getElementById('out').hidden = !user;
+    document.getElementById('jars').textContent =
+      `cookie: ${cookie || '-'}\nlocalStorage: ${local || '-'}\nIndexedDB: ${indexed || '-'}`;
+  }
+  document.getElementById('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = encodeURIComponent(e.target.username.value || 'someone');
+    document.cookie = `user=${name}; max-age=86400; path=/`;
+    localStorage.setItem('user', name);
+    await idb('put', name);
+    render();
+  });
+  document.getElementById('out').addEventListener('click', async () => {
+    document.cookie = 'user=; max-age=0; path=/';
+    localStorage.removeItem('user');
+    await idb('delete');
+    location.reload();
+  });
+  render();
+</script>

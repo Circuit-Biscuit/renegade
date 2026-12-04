@@ -1,0 +1,23 @@
+[package]
+name = "renegade-engine-cef"
+description = "The Engine trait implemented with Chromium through CEF. The only crate, with renegade-app, that touches CEF."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[features]
+# CEF's sandbox: only for the DLL that CEF's bootstrap executable loads (D21). A plain
+# executable built with it refuses to start.
+sandbox = ["cef/sandbox"]
+
+[dependencies]
+cef.workspace = true
+log.workspace = true
+renegade-engine.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+windows-sys.workspace = true
+
+[lints]
+workspace = true

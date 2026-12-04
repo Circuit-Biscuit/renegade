@@ -1,0 +1,39 @@
+# The sandboxed form on Windows (D21, spike S1): this crate builds `renegade.dll`, which CEF's
+# bootstrap executable, renamed `renegade.exe`, loads in every process. Its own workspace (the
+# root one excludes it), so the `sandbox` feature never reaches the plain build or its tests.
+# Build it with `scripts/build-sandboxed.ps1`.
+[package]
+name = "renegade-sandboxed"
+description = "renegade.dll: the app with CEF's sandbox, loaded by CEF's bootstrap executable."
+version = "0.1.6"
+edition = "2024"
+publish = false
+license = "AGPL-3.0-or-later"
+
+[lib]
+name = "renegade"
+path = "src/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+renegade-app = { path = "../renegade-app", default-features = false, features = ["sandbox"] }
+
+[workspace]
+
+# Debug builds too build the dependencies optimized and without their debug assertions. Shield asks
+# the filter engine about every request on CEF's IO thread: unoptimized, `adblock` and its matchers
+# took about 6.6 ms a request with the default lists and 33 ms with all of them (up to a second
+# for one request), against 7 µs and 9 µs this way, the same as a release build. Renegade's own
+# crates stay unoptimized, for the debugger. The same as the root workspace's. Measured in M2 (PR 16).
+[profile.dev.package."*"]
+opt-level = 3
+debug-assertions = false
+overflow-checks = false
+
+# Except CEF's C sys crate: it is declarations, and its build script compiles CEF's C++ wrapper and
+# copies CEF next to the executable. A new profile would redo both for nothing, and fail while a
+# Renegade from this folder runs.
+[profile.dev.package.cef-dll-sys]
+opt-level = 0
+debug-assertions = true
+overflow-checks = true

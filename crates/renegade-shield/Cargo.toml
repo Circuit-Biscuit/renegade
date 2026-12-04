@@ -1,0 +1,22 @@
+[package]
+name = "renegade-shield"
+description = "Shield: ads and trackers blocked. Layer 1 (the network) so far, on Brave's adblock crate."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+adblock.workspace = true
+base64.workspace = true
+log.workspace = true
+regex.workspace = true
+ring.workspace = true
+renegade-engine.workspace = true
+renegade-recipes.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+url.workspace = true
+
+[lints]
+workspace = true

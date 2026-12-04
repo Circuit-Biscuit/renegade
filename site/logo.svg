@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Renegade's mark (D124): a one-line R whose leg breaks out through the corner of its tile, orange to
+       red, on an anthracite tile. Strokes sit on odd units of the 32 grid, so at 16 px they are
+       whole pixels. Drawn for Renegade; AGPL-3.0-or-later like the rest. -->
+  <defs>
+    <linearGradient id="r" x1="8" y1="5" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7a1a"/>
+      <stop offset="1" stop-color="#f4423c"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="#1a1a1d"/>
+  <path d="M11 25V7h6a5 5 0 0 1 0 10h-6m5 0 13.5 13.5" fill="none" stroke="url(#r)" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

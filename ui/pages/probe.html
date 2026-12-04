@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- The isolation probe. The app serves it as a data: URL, so to the engine it is an ordinary
+     web page from another scheme. It tries to reach renegade:// in every way it can. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Isolation probe</title>
+<style>
+  body { font: 16px system-ui, sans-serif; margin: 40px 48px; color: #1d2330; background: #f3eefb; }
+  li { margin: 6px 0; }
+  .blocked { color: #176f2c; }
+  .reached { color: #b00020; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Isolation probe</h1>
+<p>To the engine this is an ordinary web page. It tries to reach Renegade's own pages; every line must say <b>blocked</b>.</p>
+<ul id="out"></ul>
+<p><a href="renegade://shell/">Click here to open renegade://shell/ in this tab</a>: nothing may happen.</p>
+<iframe src="renegade://shell/" title="renegade://shell/ in a frame" width="400" height="80"></iframe>
+<p>The frame above must stay empty or show an error, never Renegade's sidebar.</p>
+<form method="post" action="renegade://settings/rpc/setSearchEngine" enctype="text/plain">
+  <input type="hidden" name='{"id":"mojeek","x":"' value='"}'>
+  <button type="submit">Try to switch the search engine to Mojeek from this page</button>: nothing may happen.
+</form>
+<script>
+  const out = document.getElementById('out');
+  const report = (what, reached) => {
+    const line = document.createElement('li');
+    line.className = reached ? 'reached' : 'blocked';
+    line.textContent = what + ': ' + (reached ? 'REACHED' : 'blocked');
+    out.append(line);
+  };
+  const tryFetch = (url, init) =>
+    fetch(url, init).then(() => report('fetch ' + url, true), () => report('fetch ' + url, false));
+  tryFetch('renegade://shell/');
+  tryFetch('renegade://shell/rpc/ready', { method: 'POST', body: '{}' });
+  tryFetch('renegade://shell/rpc/newTab', { method: 'POST', body: '{}', mode: 'no-cors' });
+  tryFetch('renegade://newtab/');
+  tryFetch('renegade://settings/rpc/get', { method: 'POST', body: '{}' });
+  tryFetch('renegade://settings/rpc/setSearchEngine', { method: 'POST', body: '{"id":"mojeek"}', mode: 'no-cors' });
+  const script = document.createElement('script');
+  script.onload = () => report('script renegade://shell/shell.js', true);
+  script.onerror = () => report('script renegade://shell/shell.js', false);
+  script.src = 'renegade://shell/shell.js';
+  document.head.append(script);
+</script>
+</body>
+</html>

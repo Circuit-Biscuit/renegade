@@ -1,0 +1,151 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+# The M0 spikes are throwaway code with their own lock file and conventions. The sandboxed DLL
+# is its own workspace, so that its `sandbox` feature never reaches the plain build (D21).
+exclude = ["spikes", "crates/renegade-sandboxed"]
+
+[workspace.package]
+version = "0.1.6"
+edition = "2024"
+publish = false
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/Circuit-Biscuit/renegade"
+
+[workspace.dependencies]
+renegade-ai = { path = "crates/renegade-ai" }
+renegade-engine = { path = "crates/renegade-engine" }
+renegade-engine-cef = { path = "crates/renegade-engine-cef" }
+renegade-nav = { path = "crates/renegade-nav" }
+renegade-personas = { path = "crates/renegade-personas" }
+renegade-recipes = { path = "crates/renegade-recipes" }
+renegade-shield = { path = "crates/renegade-shield" }
+renegade-store = { path = "crates/renegade-store" }
+renegade-updater = { path = "crates/renegade-updater" }
+renegade-vault = { path = "crates/renegade-vault" }
+# Brave's filter engine (D4), MPL-2.0. Without its default `single-thread` feature, so that its
+# engine is Send + Sync: the engine's IO thread asks it while lists compile on another thread.
+# `resource-assembler` (no dependencies of its own) for the stand-ins tool. `css-validation`
+# (Servo's `cssparser` and `selectors`, MPL-2.0) parses cosmetic rules: without it a procedural
+# rule (`:has-text()`, `:upward()`…) stays one CSS selector no browser can match.
+# `content-blocking` (no dependencies of its own) converts rules to WebKit content rules (iOS, D153).
+adblock = { version = "=0.13.6", default-features = false, features = [
+    "content-blocking",
+    "css-validation",
+    "embedded-domain-resolver",
+    "full-regex-handling",
+    "resource-assembler",
+] }
+# 156.7.0+156.0.31 (CEF 156.0.31, Chromium 156), the version the M0 spikes verified. Cargo
+# ignores the "+156.0.31" part in a requirement; Cargo.lock holds it.
+# ponytail: no "sandbox" feature yet; the sandboxed DLL + bootstrap form is its own M1 task.
+cef = { version = "=156.7.0", default-features = false }
+# Already in the tree through cef; used for the Win32 calls that place and focus tab windows,
+# to put a cleaned link on the clipboard, for the vault's entry in Credential Manager (D60), and
+# for the AI's hardware probe (memory, display adapters, free disk; D77).
+windows-sys = { version = "=0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security_Credentials",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_DataExchange",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Accessibility",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+anyhow = "=1.0.104"
+# MIT (its one dependency, hashbrown, MIT or Apache-2.0). The page translator's language detector (D177).
+whatlang = "=0.18.0"
+# MIT; pure Rust, no dependencies without its default features. Unpacks the on-device translator's
+# engine and models, which Mozilla serves zstd-compressed (D177).
+ruzstd = { version = "=0.9.1", default-features = false, features = ["std"] }
+# Already in the tree through adblock; decodes its stand-ins.
+base64 = "=0.23.1"
+log = "=0.4.35"
+# Already in the tree (a build dependency of CEF's downloader); reads the parameters of an
+# address for Shield's tracking protection, percent-decoding and all.
+url = "=2.5.9"
+# Already in the tree (CEF's downloader); MIT or Apache-2.0. The local AI server's HTTP client (D75):
+# loopback only, blocking, on the AI queue's own thread. Remote hosts use the engine (D22).
+ureq = { version = "=3.5.2", default-features = false, features = ["json"] }
+# The bundled SQLite (D7): no system library, the same version everywhere.
+rusqlite = { version = "=0.43.0", features = ["bundled"] }
+# Already in the tree (url's IDNA); takes accents off for the address bar's matching.
+# Unicode-3.0, a permissive licence.
+icu_normalizer = { version = "=2.4.0", default-features = false, features = ["compiled_data"] }
+# Already in the tree (regex); the address bar's text search. `str::contains` is generic and so
+# built unoptimized in a debug build's own crates: four times too slow for a 100,000-visit history.
+memchr = "=2.8.3"
+# Already in the tree through adblock; reads recipes into types that refuse unknown fields.
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+# Already in the tree (CEF's downloader, through rustls); Apache-2.0 and ISC. A persona's seed
+# (the system's random generator) and what is derived from it (HMAC-SHA256, D13); packs'
+# Ed25519 signatures and SHA-256 hashes (D39); the SHA-256 of a video's id, for SponsorBlock's
+# hash-prefix lookup.
+ring = "=0.17.14"
+# Already in the tree through adblock; the HTML filtering rules' patterns.
+regex = "=1.13.2"
+thiserror = "=2.0.21"
+# Reforge (layer 5, D95): the extractor's CSS selectors over the page's HTML (Servo's html5ever and
+# selectors), ISC; and the sanitiser of what it took (allowed tags and attributes, absolute links),
+# MIT or Apache-2.0. Both on the same html5ever.
+scraper = { version = "=0.29.0", default-features = false }
+ammonia = "=4.2.5"
+# Already in the tree (through flate2); MIT, Zlib or Apache-2.0. Inflates the zip archive inside an
+# extension package (M9), read by Renegade's own reader with its limits.
+miniz_oxide = "=0.9.1"
+# The app update's patches (`zstd-ref`) and compressed full files (docs/specs/updater.md).
+# BSD-3-Clause, with the zstd C library built in (a C compiler, as ring needs already).
+zstd = { version = "=0.14.4", default-features = false }
+# The vault's master-password KDF (Argon2id, D61), RustCrypto, MIT or Apache-2.0. No default
+# features: no password-hash strings, no random source of its own (ring gives the salt).
+argon2 = { version = "=0.6.0", default-features = false, features = ["alloc", "zeroize"] }
+# Already in the tree (through rustls); MIT or Apache-2.0. Clears the vault's keys and decrypted
+# records from memory when they are dropped.
+zeroize = "=1.9.2"
+# RustCrypto's block ciphers, MIT or Apache-2.0: Firefox keeps its saved passwords under AES-256-CBC
+# or Triple DES (CBC), which ring does not have. Only the browser import reads them (D156).
+aes = "=0.8.4"
+cbc = "=0.1.2"
+des = "=0.8.1"
+
+# The mobile apps' bindings to the feature crates (renegade-ffi, D151), MPL-2.0 like adblock. Only
+# the proc-macro scaffolding by default; renegade-ffi's `bindgen` feature adds the generator.
+uniffi = { version = "=0.33.0", default-features = false, features = ["macro-scaffolding"] }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+# AGENTS.md: no unwrap() outside tests (clippy.toml allows it in tests).
+unwrap_used = "warn"
+
+# Debug builds too build the dependencies optimized and without their debug assertions. Shield asks
+# the filter engine about every request on CEF's IO thread: unoptimized, `adblock` and its matchers
+# took about 6.6 ms a request with the default lists and 33 ms with all of them (up to a second
+# for one request), against 7 µs and 9 µs this way, the same as a release build. Renegade's own
+# crates stay unoptimized, for the debugger. Measured in M2 (PR 16).
+[profile.dev.package."*"]
+opt-level = 3
+debug-assertions = false
+overflow-checks = false
+
+# Except CEF's C sys crate: it is declarations, and its build script compiles CEF's C++ wrapper and
+# copies CEF next to the executable. A new profile would redo both for nothing, and fail while a
+# Renegade from this folder runs.
+[profile.dev.package.cef-dll-sys]
+opt-level = 0
+debug-assertions = true
+overflow-checks = true

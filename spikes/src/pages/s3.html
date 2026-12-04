@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>S3 persona {{as}}</title>
+<body style="font: 15px system-ui; margin: 1.5em">
+<h2>pane: {{as}}</h2>
+<p>session cookie the server received: <b id="session">{{session}}</b></p>
+<pre id="log"></pre>
+<script>
+(async () => {
+  const pane = '{{as}}', session = '{{session}}';
+  document.getElementById('session').textContent = session || '(none: signing in now)';
+
+  // localStorage: keep the marker if one is already there.
+  const hadMarker = localStorage.getItem('marker');
+  const marker = hadMarker || 'RENEGADEMARK-' + pane + '-{{nonce}}';
+  localStorage.setItem('marker', marker);
+
+  // IndexedDB: same idea.
+  const idb = await new Promise(resolve => {
+    const open = indexedDB.open('renegade', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('kv');
+    open.onerror = () => resolve('error: ' + open.error);
+    open.onsuccess = () => {
+      const store = open.result.transaction('kv', 'readwrite').objectStore('kv');
+      const read = store.get('who');
+      read.onsuccess = () => {
+        if (read.result) return resolve('kept ' + read.result);
+        store.put(pane + '-{{nonce}}', 'who').onsuccess = () => resolve('new');
+      };
+    };
+  });
+
+  const out = {
+    pane,
+    serverSawSession: session || null,
+    freshSignIn: !session,
+    cookiesVisibleToScript: document.cookie,
+    localStorage: (hadMarker ? 'kept ' : 'new ') + marker,
+    indexedDB: idb,
+  };
+  document.getElementById('log').textContent = JSON.stringify(out, null, 2);
+  console.log('SPIKE:s3 ' + JSON.stringify(out));
+})();
+</script>

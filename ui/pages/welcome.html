@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- renegade://welcome/: the first run, shown once on the first start (docs/specs/experience.md,
+     First run): Welcome, Brain (ai.js), Search (choice.js), Bring your stuff (import.js), one
+     screen at a time (welcome.js). Every choice is kept as it is made; Next without one keeps the
+     default, and Skip all goes straight to the browser. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="user.css">
+<script type="module" src="welcome.js"></script>
+<script type="module" src="choice.js"></script>
+<script type="module" src="ai.js"></script>
+</head>
+<body class="welcome">
+<main>
+<header class="steps-head">
+  <span id="step-count" class="small"></span>
+  <a id="skip-all" class="btn ghost" href="renegade://newtab/">Skip all</a>
+</header>
+
+<section class="step" id="step-welcome" aria-labelledby="h-welcome">
+  <h1 class="brand" id="h-welcome" tabindex="-1"><img src="logo.svg" alt="" width="32" height="32">Welcome to Renegade</h1>
+  <p class="hint">No ads, no trackers, no cookie banners, and a made-up you for every site that asks. Everything is on already.</p>
+</section>
+
+<section class="step" id="step-brain" aria-labelledby="h-brain" hidden>
+  <h2 id="h-brain" tabindex="-1">AI</h2>
+  <p class="hint">Writes fixes for sites the filter lists miss, rebuilds pages that cannot be cleaned
+  and sorts your tabs. It can run on this computer.</p>
+  <div id="ai" data-page="welcome"></div>
+</section>
+
+<section class="step" id="step-search" aria-labelledby="h-search" hidden>
+  <h2 id="h-search" tabindex="-1">Search</h2>
+  <fieldset id="engines" class="choice card">
+    <legend class="hidden">Search engine</legend>
+  </fieldset>
+  <p id="status" class="small" role="status"></p>
+</section>
+
+<section class="step" id="step-import" aria-labelledby="h-import" hidden>
+  <h2 id="h-import" tabindex="-1">Bring your stuff</h2>
+  <p class="hint">Read from files on this computer; nothing is sent anywhere.</p>
+  <div id="import" class="card" hidden>
+    <p class="fields"><button id="import-all" type="button" class="primary">Import everything</button>
+      <label>Sign-ins into <select id="import-persona"></select></label></p>
+    <p class="hint">Open tabs, bookmarks, history, sign-ins and passwords, from every browser and
+      profile here. Or one at a time:</p>
+    <p class="fields"><label>From <select id="import-source"></select></label>
+      <label><input id="import-tabs" type="checkbox" checked> Open tabs</label>
+      <label><input id="import-bookmarks" type="checkbox" checked> Bookmarks</label>
+      <label><input id="import-history" type="checkbox" checked> History</label>
+      <label><input id="import-cookies" type="checkbox" checked> Sign-ins</label>
+      <label><input id="import-passwords" type="checkbox" checked> Passwords</label>
+      <button id="import-go" type="button">Import</button></p>
+    <div id="browser-import-status" class="small" role="status"></div>
+  </div>
+  <form id="import-form" class="card fields">
+    <label>Logins (CSV from Chrome, Edge, Firefox, Bitwarden or 1Password) <input id="import-file" type="file" accept=".csv,.json,text/csv,application/json"></label>
+    <label>Passphrase (a Renegade file only) <input id="import-passphrase" type="password" autocomplete="off"></label>
+    <button type="submit">Import</button>
+  </form>
+  <p id="logins-import-status" class="small" role="status"></p>
+</section>
+
+<nav class="next" aria-label="First run">
+  <button id="back" type="button" class="ghost" hidden>Back</button>
+  <button id="next" type="button" class="primary">Next</button>
+  <a id="done" class="btn primary" href="renegade://newtab/" hidden>Start browsing</a>
+</nav>
+</main>
+</body>
+</html>

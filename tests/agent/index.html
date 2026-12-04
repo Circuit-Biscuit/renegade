@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- The page agent's check (tests/agent/README.md): check.js runs agent.js on this page with
+     rules of its own and checks what it did. Every host here is a .example name. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page agent check</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 24px; }
+  .pass { color: #1a7f37; }
+  .fail { color: #c62828; font-weight: 600; }
+  .case { margin: 6px 0; padding: 4px; border: 1px dashed #bbb; }
+  .fixed { position: fixed; bottom: 0; right: 0; }
+  .locked { overflow: hidden; height: 20px; }
+</style>
+</head>
+<body>
+<h1>Page agent check</h1>
+<p id="summary">Running…</p>
+<ol id="results"></ol>
+
+<div id="cases">
+  <div class="case"><span>keep</span><div id="generic" class="case-generic">generic rule, replaced by the answer</div></div>
+  <div class="case"><span>keep</span><div id="site" class="case-site">site rule</div></div>
+  <div class="case"><span>keep</span><div id="named" class="case-named">rule for a class the page uses</div></div>
+  <div class="case"><span>keep</span>
+    <div class="story" id="story-ad">Sponsored: buy things</div>
+    <div class="story" id="story">A real story</div>
+  </div>
+  <div class="case"><span>keep</span>
+    <section id="promo-box"><div><span class="badge">Promo</span></div></section>
+  </div>
+  <div class="case"><span>keep</span><div id="remove-me" class="remove-me">removed</div></div>
+  <div class="case"><span>keep</span><div id="attrs" class="unlock-me locked" onclick="void 0" data-x="1">attributes and classes</div></div>
+  <div class="case"><span>keep</span><div id="styled" class="locked">styled by a plain :style() rule</div></div>
+  <div class="case"><span>keep</span><div id="fixed" class="mc fixed">matches-css</div><div id="static" class="mc">matches-css, not fixed</div></div>
+  <div class="case"><span>keep</span><div id="attr-ad" class="ma" data-ad="123">matches-attr</div><div id="attr-ok" class="ma" data-ad="abc">matches-attr, no</div></div>
+  <div class="case"><span>keep</span><div id="xp-parent"><span class="xp">xpath</span></div></div>
+  <div class="case"><span>keep</span><div id="long" class="mt">a text long enough to match</div><div id="short" class="mt">short</div></div>
+  <div class="case"><span>keep</span><div class="q">Ad</div><div id="after-q">next to the label</div></div>
+  <div class="case"><span>keep</span><div id="path" class="mp">matches-path</div></div>
+
+  <div class="case"><span>keep</span><iframe id="ad-frame" width="300" height="250" title="ad-size frame"></iframe></div>
+  <div class="case"><span>keep</span><iframe id="other-frame" width="400" height="250" title="another size"></iframe></div>
+  <div class="case"><span>keep</span><div id="label">Advertisement</div><button id="label-button" type="button">Advertisement</button></div>
+  <div class="case"><span>keep</span><a id="click" href="https://ads.example/click?x=1">an ad link</a></div>
+  <div class="case"><span>keep</span>
+    <a id="sponsored-card" rel="sponsored" href="https://shop.example/"><img alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a>
+    <p>Text with <a id="sponsored-inline" rel="sponsored" href="https://shop.example/">an inline sponsored link</a> stays.</p>
+  </div>
+
+  <div class="case"><span>keep</span><div id="slot"><div><div class="case-site">ad in a slot</div></div></div></div>
+  <div class="case"><span>keep</span><div class="case-site"><iframe id="stopped" src="https://ads.example/frame"></iframe></div></div>
+</div>
+
+<!-- A cookie banner as one consent platform (Complianz) makes it: Cookie Monster must deny. -->
+<div id="cmplz-cookiebanner-container">
+  <div id="cmp-banner" class="cmplz-cookiebanner" style="position: fixed; left: 0; right: 0; bottom: 0; padding: 8px; background: #ffd">
+    We use cookies.
+    <button class="cmplz-accept" type="button" onclick="document.cookie = 'cmplz_accepted=1; path=/'">Accept</button>
+    <button class="cmplz-deny" type="button" onclick="document.cookie = 'cmplz_banner-status=dismissed; path=/'; document.getElementById('cmp-banner').remove()">Deny</button>
+  </div>
+</div>
+<script type="module" src="check.js"></script>
+</body>
+</html>

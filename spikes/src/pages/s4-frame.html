@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<script>
+// The frame's first script.
+const first = { renderer: self.__renegade_renderer || null, cdp: self.__renegade_cdp || null };
+</script>
+<script>
+const site = location.hostname === 'localhost' ? 'cross-site-frame' : 'same-origin-frame';
+document.write('<script src="http://127.0.0.1:{{port}}/probe.js?from=' + site + '"><\/script>');
+</script>
+<script>
+(async () => {
+  // A dedicated worker started from inside this frame (for the cross-site frame: a worker in
+  // another process than the main frame).
+  const worker = await new Promise(resolve => {
+    const w = new Worker('/worker.js?from=' + site, { name: 'worker-in-' + site });
+    w.onmessage = e => resolve(e.data);
+    w.onerror = e => resolve({ error: e.message });
+    w.postMessage('go');
+    setTimeout(() => resolve({ error: 'timeout' }), 4000);
+  });
+  parent.postMessage({ first, probe: await renegadeProbe(), worker }, '*');
+})();
+</script>

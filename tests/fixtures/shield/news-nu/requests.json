@@ -1,0 +1,15 @@
+{
+  "about": "NU.nl's front page (Dutch); the recording is of DPG Media's privacy gate, where the first visit landed. Recorded in M2's acceptance run on 2026-11-24 (default lists, a fresh profile, from Western Europe). Failed: the last resort hid the gate's box and left an empty, dimmed page. A later visit loaded the front page itself, with a push-notification prompt (not an ad). Rules: the lines of easylist, easyprivacy, ublock-filters, ublock-privacy, ublock-badware, ublock-quick-fixes, ublock-unbreak, peter-lowe, stevenblack that decide these requests.",
+  "page": "https://myprivacy.dpgmedia.nl/consent",
+  "requests": [
+    { "url": "https://myprivacy-static.dpgmedia.net/consent.js", "type": "script", "expect": "allow" },
+    { "url": "https://myprivacy-static.dpgmedia.net/consent/resources/logos/logo-dpgmedia.svg", "type": "image", "expect": "allow" },
+    { "url": "https://www.googletagmanager.com/gtm.js", "type": "script", "expect": "redirect" },
+    { "url": "https://myprivacy-static.dpgmedia.net/consent/resources/backgrounds/nu.webp", "type": "image", "expect": "allow" },
+    { "url": "https://pg.dpgmedia.nl/api/consent", "type": "xmlhttprequest", "expect": "allow" },
+    { "url": "https://myprivacy-static.dpgmedia.net/integrator-config/nu-nl-nl.json", "type": "xmlhttprequest", "expect": "allow" },
+    { "url": "https://pg.dpgmedia.net/api/metrics", "type": "ping", "expect": "block" },
+    { "url": "https://myprivacy-static.dpgmedia.net/consent/resources/logos/logo-nu.svg", "type": "image", "expect": "allow" },
+    { "url": "https://myprivacy.dpgmedia.nl/favicon.ico", "type": "image", "expect": "allow" }
+  ]
+}

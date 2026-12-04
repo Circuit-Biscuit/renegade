@@ -1,0 +1,50 @@
+[Adblock Plus 2.0]
+! The lines of the filter lists that decide the requests in requests.json.
+
+! From easylist
+! Title: EasyList
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+||script.wikia.nocookie.net/fandom-ae-assets/odyssey/ad-engine/production/main.js
+/prebid/*$script
+||sparkbeach.me^
+||amazon-adsystem.com^
+||connatix.com^$third-party,domain=~accuweather.com|~businessinsider.de|~bz-berlin.de|~cheddar.tv|~deadline.com|~elnuevoherald.com|~finanzen.net|~fitbook.de|~heraldsun.com|~hollywoodreporter.com|~huffpost.com|~lmaoden.tv|~loot.tv|~miamiherald.com|~myhomebook.de|~olhardigital.com.br|~petbook.de|~sacbee.com|~stylebook.de|~techbook.de|~travelbook.de|~welt.de
+||jwpcdn.com/player/*/googima.js
+
+! From easyprivacy
+! Title: EasyPrivacy
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+||cloudflareinsights.com^$third-party
+/pageview.js
+||wknd.ai^
+://beacon.*/track
+||beacon.wikia-services.com^
+||quantserve.com^$script,third-party
+
+! From ublock-privacy
+! Title: uBlock filters – Privacy
+! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
+! Homepage: https://github.com/uBlockOrigin/uAssets
+||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect=googletagservices_gpt.js:5
+||googletagmanager.com/gtm.js$script,redirect=googletagmanager_gtm.js:5,domain=~nerc.com
+
+! From ublock-unbreak
+! Title: uBlock filters – Unbreak
+! Homepage: https://github.com/uBlockOrigin/uAssets
+! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
+||googletagmanager.com/gtm.js$important,domain=fandom.com
+||amazon-adsystem.com/*apstag.js^$redirect=amazon_apstag.js:5,domain=~republicbharat.com|~thelallantop.com
+
+! From peter-lowe
+!Homepage:      https://pgl.yoyo.org/adservers/
+||g2.gumgum.com^
+
+! From stevenblack
+||seg.ad.gt^
+||sb.scorecardresearch.com^
+||entitlements.jwplayer.com^
+||jwpltx.com^
+||prd.jwpltx.com^
+||assets-jpcust.jwpsrv.com^

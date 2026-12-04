@@ -1,0 +1,13 @@
+[Adblock Plus 2.0]
+! The lines of the filter lists that decide the requests in requests.json.
+
+! From easyprivacy
+! Title: EasyPrivacy
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+||sherlock-events-sampler.ebay.com^
+/roverimp/*
+||ebaystatic.com^*tracking/configuration.js
+||www.ebay.*/gh/dfpsvc?
+://backstory.ebay.
+||src.ebay-us.com/*=usllpic$script,domain=ebay.com

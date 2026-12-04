@@ -1,0 +1,15 @@
+! Seed copy of the shield-core pack's wall loaders (docs/specs/shield.md, layer 1).
+! The hosts that anti-adblock walls load from. Blocked on every site, which host lists do,
+! they make a site's anti-adblock script raise its wall ("Please allow ads on this site"): the
+! page becomes unusable. The filter lists block them only on the sites they name, together
+! with the fixes for those sites. So when the lists compile, a line that blocks one of these
+! on every site (`||name^`, `0.0.0.0 name`) is left out; the rules for named sites stay.
+! One host name per line. Until layer 3 can defuse the walls themselves.
+!
+! Ad-Shield (seen on techradar.com): EasyList names the family in one popup rule.
+html-load.com
+html-load.cc
+content-loader.com
+css-load.com
+img-load.com
+07c225f3.online

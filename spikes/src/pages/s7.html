@@ -1,0 +1,103 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>S7 media</title>
+<body style="font: 13px system-ui; margin: 16px">
+<h2>S7 media</h2>
+<div id="players"></div>
+<script>
+const log = (name, value) => console.log('SPIKE:s7 ' + name + ' ' + JSON.stringify(value));
+const timeout = (ms, value) => new Promise(r => setTimeout(() => r(value), ms));
+
+// Files in spikes/fixtures/media, with the MIME type and codecs string a site would use.
+const FILES = [
+  ['h264-aac.mp4', 'video', 'video/mp4; codecs="avc1.42E01E, mp4a.40.2"'],
+  ['h264-high.mp4', 'video', 'video/mp4; codecs="avc1.640015"'],
+  ['hevc.mp4', 'video', 'video/mp4; codecs="hvc1.1.6.L60.90"'],
+  ['vp8-vorbis.webm', 'video', 'video/webm; codecs="vp8, vorbis"'],
+  ['vp9-opus.webm', 'video', 'video/webm; codecs="vp9, opus"'],
+  ['vp9.mp4', 'video', 'video/mp4; codecs="vp09.00.10.08"'],
+  ['av1.webm', 'video', 'video/webm; codecs="av01.0.00M.08"'],
+  ['av1.mp4', 'video', 'video/mp4; codecs="av01.0.00M.08"'],
+  ['theora.ogv', 'video', 'video/ogg; codecs="theora"'],
+  ['mpeg4-part2.mp4', 'video', 'video/mp4; codecs="mp4v.20.8"'],
+  ['aac.m4a', 'audio', 'audio/mp4; codecs="mp4a.40.2"'],
+  ['mp3.mp3', 'audio', 'audio/mpeg'],
+  ['opus.ogg', 'audio', 'audio/ogg; codecs="opus"'],
+  ['opus.webm', 'audio', 'audio/webm; codecs="opus"'],
+  ['vorbis.ogg', 'audio', 'audio/ogg; codecs="vorbis"'],
+  ['flac.flac', 'audio', 'audio/flac'],
+  ['pcm.wav', 'audio', 'audio/wav'],
+  ['ac3.mp4', 'audio', 'audio/mp4; codecs="ac-3"'],
+  ['eac3.mp4', 'audio', 'audio/mp4; codecs="ec-3"'],
+  ['alac.m4a', 'audio', 'audio/mp4; codecs="alac"'],
+];
+
+// Play a file for real: does time advance, and are video frames decoded?
+const play = (file, kind) => Promise.race([new Promise(resolve => {
+  const el = document.createElement(kind);
+  el.muted = true;
+  el.src = '/media/' + file;
+  el.onerror = () => resolve('error ' + (el.error ? el.error.code + ' ' + el.error.message : ''));
+  el.oncanplay = async () => {
+    try { await el.play(); } catch (e) { return resolve('play() refused: ' + e.message); }
+    await timeout(700);
+    const q = el.getVideoPlaybackQuality ? el.getVideoPlaybackQuality() : null;
+    resolve(el.currentTime > 0.2 ? 'plays' + (q ? ' (' + q.totalVideoFrames + ' frames)' : '') : 'stuck at ' + el.currentTime);
+  };
+  document.getElementById('players').append(el);
+}), timeout(5000, 'no answer in 5 s')]);
+
+const decoding = async type => {
+  try {
+    const video = type.startsWith('video');
+    const info = await navigator.mediaCapabilities.decodingInfo(video
+      ? { type: 'media-source', video: { contentType: type, width: 1920, height: 1080, bitrate: 5e6, framerate: 30 } }
+      : { type: 'media-source', audio: { contentType: type } });
+    return (info.supported ? 'yes' : 'no') + (info.powerEfficient ? ', hardware' : '');
+  } catch (e) { return 'error'; }
+};
+
+(async () => {
+  const rows = {};
+  for (const [file, kind, type] of FILES) {
+    rows[file] = {
+      canPlayType: document.createElement(kind).canPlayType(type) || '""',
+      mse: window.MediaSource ? MediaSource.isTypeSupported(type) : null,
+      decodingInfo: await decoding(type),
+      plays: await play(file, kind),
+    };
+    log('codec', { file, ...rows[file] });
+  }
+
+  // WebCodecs, the way video editors and conferencing apps ask.
+  const webcodecs = {};
+  for (const codec of ['avc1.42E01E', 'hvc1.1.6.L93.B0', 'vp8', 'vp09.00.10.08', 'av01.0.04M.08']) {
+    try {
+      const d = await VideoDecoder.isConfigSupported({ codec, hardwareAcceleration: 'prefer-hardware' });
+      const e = await VideoEncoder.isConfigSupported({ codec, width: 1280, height: 720, bitrate: 2e6 });
+      webcodecs[codec] = { decode: d.supported, encode: e.supported };
+    } catch (err) { webcodecs[codec] = String(err); }
+  }
+  log('webcodecs', webcodecs);
+
+  // DRM: which key systems answer, and for which codecs.
+  const keySystems = {};
+  for (const [name, contentType] of [
+    ['com.widevine.alpha', 'video/mp4; codecs="avc1.42E01E"'],
+    ['com.widevine.alpha', 'video/webm; codecs="vp9"'],
+    ['org.w3.clearkey', 'video/webm; codecs="vp9"'],
+    ['com.microsoft.playready', 'video/mp4; codecs="avc1.42E01E"'],
+  ]) {
+    try {
+      const access = await navigator.requestMediaKeySystemAccess(name, [{
+        initDataTypes: ['cenc', 'webm'], videoCapabilities: [{ contentType, robustness: '' }],
+      }]);
+      const keys = await access.createMediaKeys();
+      keySystems[name + ' ' + contentType] = 'granted' + (keys ? ', media keys created' : '');
+    } catch (e) { keySystems[name + ' ' + contentType] = 'refused: ' + e.message.slice(0, 90); }
+  }
+  log('drm', keySystems);
+  log('done', true);
+})();
+</script>
+</body>

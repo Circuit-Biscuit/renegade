@@ -1,0 +1,5 @@
+# The cef-dll-sys build script downloads CEF (about 175 MB) once into <repo>/.cef (git-ignored)
+# instead of into every target/<profile>/build directory. Set CEF_PATH yourself to share one
+# download between checkouts.
+[env]
+CEF_PATH = { value = ".cef", relative = true }

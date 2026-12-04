@@ -1,0 +1,58 @@
+{
+  "about": "Seed copy of the models pack (docs/specs/ai.md): the local AI runtimes Renegade looks for, the models it knows, and which models each hardware tier gets. probes: a runtime is found when one of its ports on this computer answers the OpenAI-compatible model list (path), or one of its commands is on PATH; a port two runtimes share goes to the first listed. models: name is the Ollama library name; roles it suits (think, fast, embed, see); downloadMb, its download size; checked, the day the entry was checked against the Ollama library (null: not yet, seeded from what was known in mid-2026). tiers: the pick for each tier of the hardware probe, by role. Model names live here and nowhere in the code (D8). providers: the cloud providers road 3 offers by name (D79): their OpenAI-compatible base address (null: the user gives it, as for Azure's own resource), and, when not `Authorization: Bearer <key>`, the header and prefix that carry the key. defaultPrice: what a cloud model is counted at against the user's monthly cap, in millionths of the currency per million tokens, input and output; on the high side, so the cap stops work early rather than late. ollama: the installer of the managed setup (D78): its release on GitHub, its SHA-256 as GitHub's release lists it (checked: the day it was read), its download size, its Inno Setup arguments ({dir}: the folder Renegade installs it to), the program it installs and the uninstaller it leaves.",
+  "providers": [
+    { "id": "openai", "name": "OpenAI", "base": "https://api.openai.com/v1" },
+    { "id": "anthropic", "name": "Anthropic", "base": "https://api.anthropic.com/v1" },
+    { "id": "gemini", "name": "Google Gemini", "base": "https://generativelanguage.googleapis.com/v1beta/openai" },
+    { "id": "mistral", "name": "Mistral", "base": "https://api.mistral.ai/v1" },
+    { "id": "groq", "name": "Groq", "base": "https://api.groq.com/openai/v1" },
+    { "id": "openrouter", "name": "OpenRouter", "base": "https://openrouter.ai/api/v1" },
+    { "id": "xai", "name": "xAI", "base": "https://api.x.ai/v1" },
+    { "id": "deepseek", "name": "DeepSeek", "base": "https://api.deepseek.com/v1" },
+    { "id": "together", "name": "Together", "base": "https://api.together.xyz/v1" },
+    { "id": "fireworks", "name": "Fireworks", "base": "https://api.fireworks.ai/inference/v1" },
+    { "id": "azure", "name": "Azure OpenAI", "base": null, "authHeader": "api-key", "authPrefix": "" },
+    { "id": "custom", "name": "Any OpenAI-compatible address", "base": null }
+  ],
+  "defaultPrice": { "input": 3000000, "output": 15000000 },
+  "ollama": {
+    "version": "0.40.18",
+    "url": "https://github.com/ollama/ollama/releases/download/v0.40.18/OllamaSetup.exe",
+    "sha256": "ad2bb47aa969b21cf8dd81b2d9f9a6d5030270ed242ef55087118c37c510acc2",
+    "sizeMb": 1864,
+    "installArgs": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/DIR={dir}"],
+    "exe": "ollama.exe",
+    "uninstaller": "unins000.exe",
+    "uninstallArgs": ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"],
+    "checked": "2026-11-25"
+  },
+  "probes": [
+    { "runtime": "Ollama", "ports": [11434], "path": "/v1", "commands": ["ollama"] },
+    { "runtime": "LM Studio", "ports": [1234], "path": "/v1", "commands": ["lms"] },
+    { "runtime": "llama.cpp", "ports": [8080], "path": "/v1", "commands": ["llama-server"] },
+    { "runtime": "Jan", "ports": [1337], "path": "/v1", "commands": [] },
+    { "runtime": "KoboldCpp", "ports": [5001], "path": "/v1", "commands": ["koboldcpp"] },
+    { "runtime": "text-generation-webui", "ports": [5000], "path": "/v1", "commands": [] },
+    { "runtime": "LocalAI", "ports": [8080], "path": "/v1", "commands": ["local-ai"] },
+    { "runtime": "vLLM", "ports": [8000], "path": "/v1", "commands": ["vllm"] },
+    { "runtime": "GPT4All", "ports": [4891], "path": "/v1", "commands": [] }
+  ],
+  "models": [
+    { "name": "qwen3:1.7b", "roles": ["think", "fast"], "downloadMb": 1400, "checked": "2026-11-28" },
+    { "name": "qwen3:4b", "roles": ["think", "fast"], "downloadMb": 2500, "checked": "2026-11-28" },
+    { "name": "qwen3:8b", "roles": ["think", "fast"], "downloadMb": 5200, "checked": "2026-11-28" },
+    { "name": "qwen3:14b", "roles": ["think"], "downloadMb": 9300, "checked": "2026-11-28" },
+    { "name": "gemma3:4b", "roles": ["fast", "see"], "downloadMb": 3400, "checked": "2026-11-28" },
+    { "name": "gemma3:12b", "roles": ["think", "see"], "downloadMb": 8200, "checked": "2026-11-28" },
+    { "name": "gemma3:27b", "roles": ["think", "see"], "downloadMb": 17000, "checked": "2026-11-28" },
+    { "name": "nomic-embed-text", "roles": ["embed"], "downloadMb": 274, "checked": "2026-11-28" },
+    { "name": "embeddinggemma", "roles": ["embed"], "downloadMb": 622, "checked": "2026-11-28" }
+  ],
+  "tiers": [
+    { "tier": 0, "think": "qwen3:1.7b", "fast": "qwen3:1.7b", "embed": "nomic-embed-text" },
+    { "tier": 1, "think": "qwen3:4b", "fast": "qwen3:4b", "embed": "nomic-embed-text" },
+    { "tier": 2, "think": "qwen3:8b", "fast": "qwen3:8b", "embed": "nomic-embed-text" },
+    { "tier": 3, "think": "qwen3:14b", "fast": "qwen3:4b", "embed": "embeddinggemma", "see": "gemma3:12b" },
+    { "tier": 4, "think": "gemma3:27b", "fast": "qwen3:4b", "embed": "embeddinggemma", "see": "gemma3:27b" }
+  ]
+}

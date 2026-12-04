@@ -1,0 +1,24 @@
+{
+  "providers": [
+    "google.com",
+    "microsoftonline.com",
+    "live.com",
+    "microsoft.com",
+    "apple.com",
+    "github.com",
+    "gitlab.com",
+    "okta.com",
+    "oktapreview.com",
+    "auth0.com",
+    "onelogin.com",
+    "duosecurity.com",
+    "pingidentity.com",
+    "facebook.com",
+    "amazon.com",
+    "yahoo.com",
+    "atlassian.com",
+    "salesforce.com",
+    "id.me",
+    "login.gov"
+  ]
+}

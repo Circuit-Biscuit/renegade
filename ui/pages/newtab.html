@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- renegade://newtab/: what a new tab shows, and the home page (docs/specs/experience.md, New
+     tab page; D157). An address field, then cards: Shield, identities, recent and frequent
+     pages, what to restore, and import. Filled by newtab.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New tab</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="user.css">
+<script type="module" src="newtab.js"></script>
+</head>
+<body class="newtab">
+<main>
+  <h1 class="sr-only">New tab</h1>
+  <form id="go" class="go" role="search">
+    <img src="logo.svg" alt="" width="28" height="28">
+    <input id="go-text" type="search" placeholder="Search or type an address" aria-label="Search or type an address" autocomplete="off" spellcheck="false">
+  </form>
+
+  <section id="import-lead" class="card lead" aria-labelledby="h-import" hidden>
+    <div>
+      <h2 id="h-import">Bring your stuff</h2>
+      <p class="hint">Open tabs, bookmarks, history, sign-ins and passwords from another browser on this computer. Nothing is sent anywhere.</p>
+    </div>
+    <a class="btn primary" href="renegade://settings/#s-import">Import from another browser</a>
+  </section>
+
+  <div class="cards">
+    <section class="card" aria-labelledby="h-shield">
+      <header><h2 id="h-shield">Shield</h2><a href="renegade://settings/#s-shield">Settings</a></header>
+      <p class="hint">Ads and trackers stopped before they load.</p>
+      <dl class="counts">
+        <div><dt>Today</dt><dd id="shield-today">0</dd></div>
+        <div><dt>In all</dt><dd id="shield-total">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="h-personas">
+      <header><h2 id="h-personas">Identities</h2><a href="renegade://settings/#s-privacy">Manage</a></header>
+      <p class="hint">A made-up you for each, with its own sign-ins. Pick one for a new tab.</p>
+      <ul id="personas" class="chips"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="h-recent">
+      <header><h2 id="h-recent">Recent</h2></header>
+      <p class="hint">The pages you visited last.</p>
+      <ul id="recent" class="links"></ul>
+      <p class="empty small">Nothing yet.</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-frequent">
+      <header><h2 id="h-frequent">Frequent</h2></header>
+      <p class="hint">The places you go most, as the address bar ranks them.</p>
+      <ul id="frequent" class="links"></ul>
+      <p class="empty small">Nothing yet.</p>
+    </section>
+
+    <section class="card wide" aria-labelledby="h-restore">
+      <header><h2 id="h-restore">Restore</h2></header>
+      <p class="hint">Your open tabs and windows come back by themselves at start. Tabs and windows you closed and sessions you saved wait here.</p>
+      <div class="split">
+        <div>
+          <h3 id="h-shelf">Recently closed</h3>
+          <ul id="shelf" class="links" aria-labelledby="h-shelf"></ul>
+          <p class="empty small">No closed tabs or windows.</p>
+        </div>
+        <div>
+          <h3 id="h-sessions">Saved sessions</h3>
+          <ul id="sessions" class="links" aria-labelledby="h-sessions"></ul>
+          <p class="empty small">None saved. A trail's ⤓ in the sidebar, or a tab's menu, saves one.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <p id="import-link" class="small foot" hidden><a href="renegade://settings/#s-import">Import from another browser</a></p>
+</main>
+</body>
+</html>

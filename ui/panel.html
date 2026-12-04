@@ -1,0 +1,161 @@
+<!doctype html>
+<!-- The shell's popups (D146), served on renegade://shell/panel.html in a window of its own under
+     the top bar's button that opens one: the page covers the rest (D16). One pane shows at a
+     time, the one the app names (panel.js); it has the keyboard while it shows. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Panel</title>
+<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="user.css">
+<script type="module" src="panel.js"></script>
+</head>
+<body class="shell">
+<!-- Shield: what it did on the showing page, and the ways back (rule 7). -->
+<section id="shield-panel" class="pane" aria-label="Shield" hidden>
+  <h2>Shield <span id="panel-site"></span></h2>
+  <p id="panel-summary" class="small"></p>
+  <p id="panel-consent" class="small"></p>
+  <div class="pane-actions">
+    <button id="pause-page" type="button"></button>
+    <button id="pause-site" type="button"></button>
+  </div>
+  <details id="panel-requests"><summary></summary><ol></ol></details>
+  <details id="panel-hidden"><summary></summary><ol></ol></details>
+  <p id="forge-to" class="small" hidden></p>
+  <p id="forge-status" class="small" hidden></p>
+  <!-- A hint at a moment the AI would have helped and is off (D106), or with AI on Forge's offer
+       (D107), or Reforge's where the page can be rebuilt (D109); one in the
+       report form too. -->
+  <p class="ai-hint" hidden><span></span> <button type="button" data-answer="fix">Let the AI fix it</button> <button type="button" data-answer="rebuild">Rebuild</button><button type="button" data-answer="enable">Enable</button><span class="sep"> · </span><button type="button" data-answer="never">Don't show again</button></p>
+  <div class="pane-actions">
+    <button id="panel-forge" type="button" hidden>Fix with AI</button>
+    <button id="panel-reforge" type="button" hidden>Rebuild without ads</button>
+    <button id="panel-report" type="button">Report</button>
+  </div>
+</section>
+<!-- Report this page: kept on this computer (<profile>/reports), never sent. -->
+<form id="report-form" class="pane" aria-label="Report this page" hidden>
+  <h2>Report <span id="report-site"></span></h2>
+  <label><input type="radio" name="kind" value="ad" checked> An ad got through</label>
+  <label><input type="radio" name="kind" value="broken"> The page is broken</label>
+  <textarea id="report-note" rows="3" maxlength="2000" aria-label="What did you see?" placeholder="What did you see? (optional)"></textarea>
+  <div class="pane-actions">
+    <button id="report-save" type="submit">Save report</button>
+  </div>
+  <p id="report-status" class="small" role="status"></p>
+  <p class="ai-hint" hidden><span></span> <button type="button" data-answer="fix">Let the AI fix it</button> <button type="button" data-answer="rebuild">Rebuild</button><button type="button" data-answer="enable">Enable</button><span class="sep"> · </span><button type="button" data-answer="never">Don't show again</button></p>
+</form>
+<!-- The persona switcher (docs/specs/personas.md, Part 3): who the showing tab is, and who else it
+     could be. A click moves the tab; a shift-click opens its page as that persona in a new tab. -->
+<section id="persona-panel" class="pane" aria-label="Personas" hidden>
+  <!-- The identity card: who the showing page's site is told it meets, and truth mode. -->
+  <div id="identity-card" hidden>
+    <h2>To <span id="card-site"></span> you are</h2>
+    <p id="card-who"></p>
+    <p id="card-device" class="small"></p>
+    <p id="card-truth" class="small"></p>
+    <div class="pane-actions">
+      <select id="card-scope" aria-label="What to tell the truth about">
+        <option value="hardware">Hardware</option>
+        <option value="location">Location</option>
+        <option value="everything">Everything</option>
+      </select>
+      <button id="card-truth-button" type="button"></button>
+    </div>
+  </div>
+  <h2 id="persona-heading"></h2>
+  <ol id="persona-list" title="Shift-click: open this page as it in a new tab"></ol>
+  <div class="pane-actions">
+    <button id="persona-new" type="button">Another account</button>
+    <button id="persona-burner" type="button" title="A persona that forgets everything when its last tab closes">Burner</button>
+    <button id="persona-edit" type="button" title="Settings › Personas: the name, home and location this persona gives sites">Edit identity…</button>
+  </div>
+</section>
+<!-- The site card (docs/specs/experience.md): everything about the showing page's site. Its
+     details are the Shield panel, Scrub's options and the persona switcher. -->
+<section id="site-card" class="pane" aria-label="Site card" hidden>
+  <h2><span id="site-name"></span></h2>
+  <h3>You are</h3>
+  <p id="site-who"></p>
+  <p id="site-device" class="small"></p>
+  <div class="pane-actions">
+    <select id="site-persona" aria-label="Persona of this tab"></select>
+    <button id="site-truth" type="button"></button>
+    <button id="site-burner" type="button" title="A persona that forgets everything when its last tab closes">Burner</button>
+  </div>
+  <h3>Shield</h3>
+  <p id="site-shield"></p>
+  <div class="pane-actions">
+    <button id="site-pause" type="button"></button>
+    <button id="site-forge" type="button" hidden>Fix with AI</button>
+    <button id="site-reforge" type="button" hidden>Rebuild</button>
+    <button id="site-shield-more" type="button">Details</button>
+  </div>
+  <h3>Data</h3>
+  <p id="site-data" class="small"></p>
+  <div class="pane-actions">
+    <button id="site-scrub" type="button" title="Clear what the Scrub button clears here, then reload">Scrub</button>
+    <button id="site-sign-out" type="button" title="Clear this site's cookies, then reload">Sign out</button>
+    <button id="site-scrub-more" type="button">Presets and rules</button>
+  </div>
+  <h3>Fixes</h3>
+  <ol id="site-fixes" class="site-list"></ol>
+  <h3>Login</h3>
+  <ol id="site-logins" class="site-list"></ol>
+  <div class="pane-actions">
+    <button id="site-sign-in" type="button" hidden></button>
+    <button id="site-manage-logins" type="button">Manage</button>
+  </div>
+  <p id="site-status" class="small" role="status"></p>
+</section>
+<!-- Scrub's options: what to clear on the showing page's site, in its tab's persona. -->
+<form id="scrub-panel" class="pane" aria-label="Scrub" hidden>
+  <h2>Scrub <span id="scrub-site"></span></h2>
+  <label><input type="checkbox" name="storage"> Storage <span id="scrub-size" class="small"></span></label>
+  <label><input type="checkbox" name="serviceWorkers"> Service workers</label>
+  <label title="Signs you out"><input type="checkbox" name="cookies"> Cookies</label>
+  <label><input type="checkbox" name="siteFixes"> Site fixes</label>
+  <label><input type="checkbox" name="history"> History for this site</label>
+  <label title="All sites in this persona"><input type="checkbox" name="cache"> Cache</label>
+  <div class="segmented" role="group" aria-label="Where">
+    <label><input type="radio" name="scope" value="site" checked> This site</label>
+    <label><input type="radio" name="scope" value="origin"> This origin</label>
+  </div>
+  <div class="segmented" role="group" aria-label="Which personas">
+    <label><input type="radio" name="where" value="persona" checked> This persona</label>
+    <label><input type="radio" name="where" value="all"> All personas</label>
+  </div>
+  <div class="pane-actions" id="scrub-presets">
+    <button type="button" data-preset="devRefresh">Dev refresh</button>
+    <button type="button" data-preset="signOut">Sign out</button>
+    <button type="button" data-preset="forgetSite">Forget site</button>
+  </div>
+  <div class="pane-actions">
+    <input id="scrub-preset-name" type="text" placeholder="Preset name" aria-label="Preset name">
+    <button id="scrub-save-preset" type="button">Save</button>
+  </div>
+  <h3>Rules for this site</h3>
+  <label>Scrub button runs <select id="scrub-rule-default" name="ruleDefault"></select></label>
+  <label>When its last tab closes <select id="scrub-rule-close" name="ruleClose"></select></label>
+  <label><input type="checkbox" id="scrub-rule-never-cache" data-rule="neverCache"> Never cache</label>
+  <label title="Its cookies and storage go when its last tab closes"><input type="checkbox" id="scrub-rule-keep-nothing" data-rule="keepNothing"> Keep nothing</label>
+  <div class="pane-actions">
+    <button type="submit">Scrub and reload</button>
+  </div>
+  <p id="scrub-status" class="small" role="status"></p>
+</form>
+<!-- The nudge card (docs/specs/nudges.md, D152): a free alternative to the paid product whose
+     site the tab just went to. Centred over the page; both answers are as easy to hit. -->
+<section id="nudge-card" class="pane" aria-labelledby="nudge-title" hidden>
+  <h2 id="nudge-title">There's a free way to do this.</h2>
+  <p id="nudge-body"></p>
+  <div class="pane-actions">
+    <button id="nudge-go" type="button"></button>
+    <button id="nudge-continue" type="button"></button>
+  </div>
+  <label><input id="nudge-never" type="checkbox"> <span id="nudge-never-label"></span></label>
+</section>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "layout": "article",
+  "fields": {
+    "title": { "sel": "h1.headline" },
+    "byline": { "sel": ".author-name", "optional": true },
+    "date": { "sel": "time", "attr": "datetime", "optional": true },
+    "body": { "sel": "article .content" },
+    "next": { "sel": "a.next-page", "optional": true }
+  },
+  "nav": { "sel": "header nav a", "limit": 12 },
+  "drop": [".related-sponsored", ".newsletter-signup"]
+}

@@ -1,0 +1,10 @@
+[Adblock Plus 2.0]
+! The lines of the filter lists that decide the requests in requests.json.
+
+! From easyprivacy
+! Title: EasyPrivacy
+! Homepage: https://easylist.to/
+! Licence: https://easylist.to/pages/licence.html
+/akam/13/*
+||usercentrics.eu/session/$image
+||uct.service.usercentrics.eu^

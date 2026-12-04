@@ -1,0 +1,18 @@
+[package]
+name = "renegade-nav"
+description = "History, destinations and habit: what the address bar ranks, the tabs' memory."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+icu_normalizer.workspace = true
+memchr.workspace = true
+renegade-store.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true
+
+[lints]
+workspace = true

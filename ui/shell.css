@@ -1,0 +1,472 @@
+@import url("base.css");
+@import url("pane.css");
+
+/* The shell: the sidebar (or the tab strip), the top bar and the panes, on base.css's tokens
+   (D120). Icons are drawn here, as masks filled with the text colour (D121). */
+:root {
+  --sidebar: 240px;
+  --bar: 44px;
+}
+:root {
+  --i-back: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3.5 5.5 8l4.5 4.5'/%3E%3C/svg%3E");
+  --i-forward: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5'/%3E%3C/svg%3E");
+  --i-reload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 8a5 5 0 1 1-1.46-3.54'/%3E%3Cpath d='M13 2.5v3h-3'/%3E%3C/svg%3E");
+  --i-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 4.5l7 7m0-7-7 7'/%3E%3C/svg%3E");
+  --i-muted: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6h2.5l3.5-3v10l-3.5-3H2.5zM11 6l3.5 4m0-4L11 10'/%3E%3C/svg%3E");
+  --i-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3.5v9M3.5 8h9'/%3E%3C/svg%3E");
+  --i-sliders: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 5h6m3 0h2M2.5 11h2m3 0h6'/%3E%3Ccircle cx='10' cy='5' r='1.5'/%3E%3Ccircle cx='6' cy='11' r='1.5'/%3E%3C/svg%3E");
+  --i-blocks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='2.5' width='4.5' height='4.5' rx='1'/%3E%3Crect x='9' y='2.5' width='4.5' height='4.5' rx='1'/%3E%3Crect x='2.5' y='9' width='4.5' height='4.5' rx='1'/%3E%3Cpath d='M11.25 9v4.5M9 11.25h4.5'/%3E%3C/svg%3E");
+  --i-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.4l-3.6 1.9.7-4L2.2 6.5l4-.6z'/%3E%3C/svg%3E");
+  --i-star-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23000' d='M8 2.2l1.8 3.7 4 .6-2.9 2.8.7 4L8 11.4l-3.6 1.9.7-4L2.2 6.5l4-.6z'/%3E%3C/svg%3E");
+  --i-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 2.5h5M6.5 2.5v4l-2 3h7l-2-3v-4M8 9.5v4'/%3E%3C/svg%3E");
+  --i-unpin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 2.5h5M6.5 2.5v4l-2 3h7l-2-3v-4M8 9.5v4M2.5 2.5l11 11'/%3E%3C/svg%3E");
+  --i-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.5 8 10l3.5-3.5'/%3E%3C/svg%3E");
+  --i-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 4.5 10 8l-3.5 3.5'/%3E%3C/svg%3E");
+  --i-save: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.5v7M5 6.5l3 3 3-3M3.5 13h9'/%3E%3C/svg%3E");
+  --i-window: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='3.5' width='11' height='9' rx='1.5'/%3E%3Cpath d='M2.5 6h11M8 7.75v3M6.5 9.25h3'/%3E%3C/svg%3E");
+  --i-tabs-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='3' width='11' height='10' rx='1.5'/%3E%3Cpath d='M2.5 6.5h11'/%3E%3C/svg%3E");
+  --i-tabs-side: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='3' width='11' height='10' rx='1.5'/%3E%3Cpath d='M6.5 3v10'/%3E%3C/svg%3E");
+  --i-archive: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='3' width='12' height='3' rx='1'/%3E%3Cpath d='M3 6v6.5a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6M6.5 8.5h3'/%3E%3C/svg%3E");
+  --i-archive: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='3' width='12' height='3' rx='1'/%3E%3Cpath d='M3 6v6.5a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6M6.5 8.5h3'/%3E%3C/svg%3E");
+  --i-translate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3.5h7M5.5 2v1.5M4 3.5c.4 2.4 2 4.3 4 5.2M7.5 3.5c-.5 2.6-2.3 4.7-5 5.6M8 14l2.8-6.5L13.6 14M9 12h3.6'/%3E%3C/svg%3E");
+  --i-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='7' width='9' height='6.5' rx='1.5'/%3E%3Cpath d='M5.5 7V5a2.5 2.5 0 0 1 5 0v2'/%3E%3C/svg%3E");
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: var(--sidebar) 1fr;
+  grid-template-rows: var(--bar) 1fr;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: default; transition: background var(--fast) var(--ease), color var(--fast) var(--ease); }
+:focus-visible { outline-offset: -2px; }
+
+/* Icon buttons: the glyph the script writes stays for screen readers; the mask is what shows. */
+#back, #forward, #reload, #site, #bookmark, #translate, #downloads, #extensions-more, #scrub-more, .close, .pin, .fold, .save-trail,
+#sessions-list .delete, #triage-close, .strip-scroll, #all-tabs, .muted {
+  display: grid; place-items: center; font-size: 0; color: var(--muted);
+}
+#back::before, #forward::before, #reload::before, #site::before, #bookmark::before, #translate::before, #downloads::before, #extensions-more::before,
+#scrub-more::before, .close::before, .pin::before, .fold::before, .save-trail::before,
+#sessions-list .delete::before, #triage-close::before, #new-tab::before, #new-window::before, #tabs-side::before, #settings::before,
+.strip-scroll::before, #all-tabs::before, .muted::before {
+  content: ""; width: 16px; height: 16px; flex: none; background: currentColor;
+  mask: var(--icon) center / 16px no-repeat;
+}
+#back { --icon: var(--i-back); }
+#forward { --icon: var(--i-forward); }
+#reload { --icon: var(--i-reload); }
+#reload.stop { --icon: var(--i-x); }
+#site { --icon: var(--i-lock); }
+#topbar #site[aria-expanded="true"] { color: var(--accent); }
+#bookmark { --icon: var(--i-star); }
+#bookmark.on { --icon: var(--i-star-on); color: var(--accent); }
+#translate { --icon: var(--i-translate); }
+#translate.on { color: var(--accent); }
+#extensions-more { --icon: var(--i-blocks); }
+#scrub-more, .fold, #all-tabs { --icon: var(--i-down); }
+#strip-left { --icon: var(--i-back); }
+#strip-right { --icon: var(--i-forward); }
+.fold.folded { --icon: var(--i-right); }
+.close, #sessions-list .delete, #triage-close { --icon: var(--i-x); }
+.pin { --icon: var(--i-pin); }
+.muted { --icon: var(--i-muted); }
+#pinned .pin { --icon: var(--i-unpin); }
+.save-trail { --icon: var(--i-save); }
+#new-tab { --icon: var(--i-plus); }
+#new-window { --icon: var(--i-window); }
+#tabs-side { --icon: var(--i-tabs-top); }
+body.strip #tabs-side { --icon: var(--i-tabs-side); }
+#settings { --icon: var(--i-sliders); }
+
+/* The sidebar. */
+#sidebar {
+  position: relative;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+.brand { height: var(--bar); display: flex; align-items: center; gap: 8px; padding: 0 14px; font-weight: 600; letter-spacing: 0.01em; }
+
+#tabs { list-style: none; margin: 0; padding: 2px 6px; overflow-y: auto; flex: 1; }
+#tabs li, #pinned li { display: flex; align-items: center; height: 32px; border-radius: var(--radius); margin-bottom: 1px; }
+#tabs li:hover, #pinned li:hover { background: var(--hover); }
+/* Each tab's persona as a thin stripe (--persona, set per row). */
+#tabs li, #pinned li { box-shadow: inset 2px 0 var(--persona, transparent); }
+#tabs li.active, #pinned li.active { background: var(--selected); }
+/* A tab not viewed for days (Settings › Tabs): dimmed. */
+#tabs li.stale .tab { opacity: 0.5; }
+/* The two tabs of a split view: a bar on their right edge. */
+#tabs li.in-split { box-shadow: inset 2px 0 var(--persona, transparent), inset -2px 0 var(--accent); }
+/* A tab sits under the one it was opened from (--depth, set per row). */
+#tabs li { padding-left: calc(var(--depth, 0) * 14px); }
+/* Pinned tabs: icons in a row. */
+#pinned { list-style: none; margin: 0; padding: 2px 6px 6px; display: flex; flex-wrap: wrap; gap: 2px; }
+#pinned:empty { display: none; }
+#pinned li { height: 34px; }
+#pinned .title, #pinned .close, #pinned .fold { display: none; }
+#pinned .tab { padding: 8px; }
+/* A trail's root folds it: a caret, and the trail's name while folded. */
+.fold { flex: none; width: 18px; height: 24px; margin-left: 2px; border-radius: 4px; }
+.fold:hover, .pin:hover, .save-trail:hover, .close:hover { background: var(--line-strong); color: var(--text); }
+.fold[hidden] + .tab { margin-left: 20px; }
+.trail-name { width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--accent); border-radius: 4px; padding: 0 4px; outline: none; }
+.pin, .save-trail { flex: none; width: 22px; height: 24px; border-radius: 4px; visibility: hidden; }
+#tabs li:is(:hover, :focus-within) .pin, #pinned li:is(:hover, :focus-within) .pin { visibility: visible; }
+
+.tab { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 8px; text-align: left; }
+.who { flex: none; width: 18px; margin-right: -4px; text-align: center; font-size: 14px; line-height: 1; }
+.icon {
+  flex: none; width: 18px; height: 18px; border-radius: 4px; display: grid; place-items: center;
+  background: var(--raised); color: var(--muted); font-size: 10px; font-weight: 600; text-transform: uppercase;
+  transition: background var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+li.active .icon { background: var(--accent); color: var(--on-accent); }
+.icon.mark, li.active .icon.mark { background: url("logo.svg") center / cover; }
+/* The site's own icon (D159), on no tile. */
+.icon.favicon, li.active .icon.favicon { background: var(--favicon) center / 16px no-repeat; }
+li.loading .icon { animation: pulse 0.9s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: 0.35; } }
+.title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+li:not(.active) .title { color: var(--muted); }
+li:not(.active):hover .title { color: var(--text); }
+
+/* A muted tab (D164): the muted speaker after its title; a click lets the sound out again. */
+.muted { flex: none; width: 22px; height: 24px; border-radius: 4px; }
+.muted:hover { background: var(--line-strong); color: var(--text); }
+#pinned .muted { display: none; }
+.close { flex: none; width: 24px; height: 24px; margin-right: 4px; border-radius: 4px; visibility: hidden; }
+#tabs li:is(:hover, :focus-within) .close, #tabs li.active .close { visibility: visible; }
+#pinned .pin { display: none; }
+#pinned li:is(:hover, :focus-within) .pin { display: grid; }
+
+/* All tabs (D159): the strip's list, a pane in the sidebar. */
+#all-tabs-pane { flex: 1 1 auto; max-height: none; min-height: 0; }
+#all-tabs-find { height: 28px; padding: 0 8px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius); outline: none; }
+#all-tabs-find:focus { border-color: var(--accent); }
+#all-tabs-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; min-height: 0; }
+#all-tabs-list li { height: 30px; border-radius: var(--radius); }
+#all-tabs-list li:hover, #all-tabs-list button:focus-visible { background: var(--hover); }
+#all-tabs-list li.active { background: var(--selected); }
+#all-tabs-list .tab { width: 100%; }
+
+/* Sidebar sections: triage, sessions, closed windows, the shelf. */
+#triage { margin: 6px; padding: 8px; flex: none; background: var(--raised); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+#triage h2 { display: flex; justify-content: space-between; align-items: center; margin: 0 0 4px; font-size: var(--text-sm); color: var(--muted); font-weight: 600; }
+#triage h2 button { width: 20px; height: 20px; border-radius: 4px; }
+#triage-list { list-style: none; margin: 0; padding: 0; }
+#triage-list button, #triage-undo { width: 100%; padding: 5px 8px; text-align: left; border-radius: var(--radius); }
+#triage-list button:hover, #triage-undo:hover, #triage h2 button:hover { background: var(--hover); color: var(--text); }
+#triage-undo { color: var(--accent); }
+#sessions, #closed-windows, #shelf { margin: 2px 6px 0; flex: none; }
+#shelf { max-height: 40%; overflow-y: auto; }
+#sessions summary, #closed-windows summary, #shelf summary { padding: 6px 8px; color: var(--muted); font-size: var(--text-sm); cursor: default; border-radius: var(--radius); list-style: none; }
+#sessions summary::before, #closed-windows summary::before, #shelf summary::before { content: "›"; display: inline-block; width: 12px; transition: transform var(--fast) var(--ease); }
+#sessions[open] summary::before, #closed-windows[open] summary::before, #shelf[open] summary::before { transform: rotate(90deg); }
+#sessions summary:hover, #closed-windows summary:hover, #shelf summary:hover { background: var(--hover); color: var(--text); }
+#sessions-list, #closed-windows-list, #shelf-list { list-style: none; margin: 0; padding: 0; }
+#sessions-list li { display: flex; align-items: center; }
+#sessions-list .resume { flex: 1; min-width: 0; padding: 5px 8px; text-align: left; border-radius: var(--radius); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#sessions-list .summary { display: block; overflow: hidden; text-overflow: ellipsis; color: var(--dim); font-size: var(--text-xs); }
+#sessions-list button:hover, #closed-windows-list button:hover, #shelf-list button:hover { background: var(--hover); }
+#sessions-list .delete { width: 24px; height: 24px; border-radius: 4px; }
+#sessions-list .as-space { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; font-size: 0; color: var(--muted); }
+#sessions-list .as-space::before { content: ""; width: 16px; height: 16px; background: currentColor; mask: var(--i-plus) center / 16px no-repeat; }
+
+/* The spaces (D171): round buttons at the sidebar's foot, each a symbol on its colour. The
+   window's space is lit; the others are dimmed, with a dashed ring on one another window shows. */
+#spaces { display: flex; align-items: center; gap: 4px; flex: none; padding: 6px 8px; border-top: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+#spaces::-webkit-scrollbar { display: none; }
+#space-list { display: contents; }
+#spaces button { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 14px; line-height: 1; color: var(--muted); }
+#spaces > button:hover { background: var(--hover); color: var(--text); }
+#space-shelf::before, #space-add::before { content: ""; width: 16px; height: 16px; background: currentColor; mask: var(--icon) center / 16px no-repeat; }
+#space-shelf { --icon: var(--i-archive); }
+#space-add { --icon: var(--i-plus); }
+#spaces .space { background: color-mix(in srgb, var(--group) 35%, transparent); opacity: 0.5; filter: grayscale(0.7); transition: opacity var(--fast) var(--ease), filter var(--fast) var(--ease); }
+#spaces .space:is(:hover, :focus-visible) { opacity: 1; filter: none; }
+#spaces .space.current { opacity: 1; filter: none; background: var(--group); box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--group); }
+#spaces .space.elsewhere { outline: 1px dashed var(--group); outline-offset: 1px; }
+body.strip #spaces { padding: 0 6px 0 0; border: 0; gap: 3px; }
+body.strip #spaces button { width: 22px; height: 22px; font-size: 12px; }
+body.strip #space-shelf { display: none; }
+#space-form { display: flex; flex-direction: column; gap: 8px; }
+#space-form input[type="text"] {
+  flex: 1; min-width: 0; height: 28px; padding: 0 8px; font: inherit; color: var(--text);
+  background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius); outline: none;
+}
+#space-form input[type="text"]:focus { border-color: var(--accent); }
+#space-form #space-symbol { flex: none; width: 56px; text-align: center; }
+#space-symbols { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; max-height: 112px; overflow-y: auto; }
+#space-symbols button { height: 26px; border-radius: var(--radius); font-size: 15px; }
+#space-symbols button:hover { background: var(--hover); }
+#space-colours { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px; }
+#space-colours button { width: 18px; height: 18px; border-radius: 50%; background: var(--group); }
+#space-colours button:is([aria-checked="true"], :hover, :focus-visible) { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--text); }
+
+#tabs li:is(:hover, :focus-within) .save-trail:not([hidden]) { visibility: visible; }
+#pinned .save-trail, #strip .save-trail { display: none; }
+#shelf-list .trail { padding: 6px 8px 2px; font-size: var(--text-xs); color: var(--dim); }
+#closed-windows-list button, #shelf-list button { width: 100%; padding: 5px 8px; text-align: left; border-radius: var(--radius); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+#closed-windows-list button:hover, #shelf-list button:hover { color: var(--text); }
+#shelf-list .in-trail button { padding-left: 20px; }
+
+/* New tab, New window and Settings, at the foot: a row each. */
+#new-tab, #new-window, #tabs-side, #settings { display: flex; align-items: center; gap: 8px; height: 32px; margin: 0 6px 2px; padding: 0 8px; text-align: left; border-radius: var(--radius); color: var(--muted); }
+#new-tab { margin-top: 6px; }
+#settings { margin-bottom: 6px; }
+#new-tab:hover, #new-window:hover, #tabs-side:hover, #settings:hover { background: var(--hover); color: var(--text); }
+
+/* The top bar. */
+#topbar { display: flex; align-items: center; gap: 2px; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--bg); }
+#topbar button { width: 30px; height: 30px; flex: none; border-radius: var(--radius); }
+#topbar button:hover:not(:disabled) { background: var(--hover); color: var(--text); }
+#topbar button:disabled { color: var(--line-strong); }
+
+/* The account chip: the showing tab's persona. */
+#topbar #persona { width: auto; max-width: 180px; height: 28px; padding: 0 10px; margin-left: 6px; display: flex; align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--muted); border: 1px solid var(--line); border-radius: 14px; }
+#ai-working { display: flex; align-items: center; gap: 6px; flex: none; height: 24px; padding: 0 8px; margin: 0 4px; font-size: var(--text-xs); color: var(--muted); border: 1px solid var(--line); border-radius: 12px; }
+#ai-working .ai-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: ai-pulse 1.2s var(--ease) infinite alternate; }
+@keyframes ai-pulse { from { opacity: 1; } to { opacity: 0.3; } }
+#topbar #persona.offer { border-color: var(--persona); }
+#persona-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.persona-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--persona, var(--muted)); }
+
+#address-form { flex: 1; margin: 0 6px; }
+#address {
+  width: 100%; height: 30px; padding: 0 12px; border-radius: var(--radius); border: 1px solid var(--line);
+  background: var(--surface); color: inherit; font: inherit; outline: none;
+  transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+#address:hover { border-color: var(--line-strong); }
+#address:focus { background: var(--bg); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+#address::placeholder { color: var(--dim); }
+
+#content { background: var(--bg); }
+
+/* The horizontal strip: a row of tabs above the address bar. The sidebar keeps the panes, and
+   shows only while one of them is open: the tab's own window covers #content, so
+   nothing can float over the page. */
+body.strip { grid-template-columns: auto 1fr; grid-template-rows: 38px var(--bar) 1fr; }
+#strip { grid-column: 1 / 3; grid-row: 1; display: flex; align-items: center; gap: 4px; padding: 0 6px; background: var(--surface); border-bottom: 1px solid var(--line); min-width: 0; }
+body.strip #sidebar { grid-row: 2 / 4; width: var(--sidebar); }
+body.strip #sidebar:not(:has(.pane:not([hidden]))) { display: none; }
+body.strip #sidebar .brand { display: none; }
+body.strip #topbar { grid-column: 2; grid-row: 2; }
+body.strip #content { grid-column: 2; grid-row: 3; }
+#strip #pinned { flex: none; flex-wrap: nowrap; padding: 0; }
+/* Tabs shrink to an icon and a few letters (D159), then the strip scrolls: no scrollbar, the
+   wheel and the arrows instead. Pin and close sit on the tab, not beside it: close shows on the
+   showing tab and under the pointer, the pin is in the tab's menu. */
+#strip #tabs { display: flex; flex: 1; min-width: 0; padding: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+#strip #tabs::-webkit-scrollbar { display: none; }
+#strip #tabs li { position: relative; flex: 0 1 200px; min-width: 96px; height: 30px; margin: 0 2px 0 0; padding-left: 0; }
+#strip .pin { display: none !important; }
+/* The persona's stripe runs along the tab's top edge: a left stripe on a short tab reads as a
+   bracket. */
+#strip #tabs li, #strip #pinned li { border-radius: 0 0 var(--radius) var(--radius); box-shadow: inset 0 2px var(--persona, transparent); }
+#strip #tabs li.in-split { box-shadow: inset 0 2px var(--persona, transparent), inset -2px 0 var(--accent); }
+#strip #tabs .close { position: absolute; right: 2px; top: 3px; margin: 0; }
+#strip #tabs li:is(:hover, :focus-within, .active) .tab { padding-right: 28px; }
+/* Tight tabs (D164): no room kept for the tree's caret, and the persona's symbol only on hover,
+   in the icon's place; the stripe on top says whose the tab is all the time. */
+#strip .fold[hidden] + .tab { margin-left: 0; }
+#strip .tab { gap: 6px; padding: 0 6px; }
+#strip .who { display: none; width: 18px; margin: 0; }
+#strip li:hover .who:not([hidden]) { display: block; }
+#strip li:hover .who:not([hidden]) + .icon { display: none; }
+#strip #tabs .muted { margin: 0 2px 0 -4px; }
+#strip #tabs li:is(:hover, :focus-within, .active):has(.muted:not([hidden])) .tab { padding-right: 6px; }
+#strip #tabs li:is(:hover, :focus-within, .active) .muted { margin-right: 26px; }
+.strip-scroll, #all-tabs { flex: none; width: 26px; height: 30px; border-radius: var(--radius); color: var(--muted); }
+.strip-scroll:hover:not(:disabled), #all-tabs:hover, #all-tabs[aria-expanded="true"] { background: var(--hover); color: var(--text); }
+.strip-scroll:disabled { color: var(--line-strong); }
+.strip-scroll[hidden] { display: none; }
+/* No tree on the strip: every tab of a trail shows, and no trail folds. A group does (D164): its
+   chip folds it, and its tabs but the showing one go. */
+#strip .fold { display: none; }
+#strip #tabs li[hidden] { display: flex !important; }
+#strip #tabs li.in-folded-group[hidden] { display: none !important; }
+#strip #tabs li.group-head .fold { display: grid; width: 16px; margin: 0 -2px 0 0; }
+#strip #new-tab, #strip #new-window, #strip #tabs-side, #strip #settings { margin: 0; height: 30px; padding: 0 8px; white-space: nowrap; }
+/* On the strip New window is its icon; its name is its tooltip. */
+#strip #new-window, #strip #tabs-side { width: 30px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+
+/* Small text buttons in the top bar: the zoom, Scrub, the sign-in, Add to Renegade. */
+#topbar #zoom, #topbar #scrub, #topbar #sign-in-as, #topbar #add-to-renegade { width: auto; padding: 0 10px; margin-left: 4px; font-size: var(--text-sm); }
+/* The zoom of the page that shows, when it is not 100 %. A click goes back to 100 %. */
+#topbar #zoom { color: var(--muted); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+#topbar #add-to-renegade { font-weight: 600; color: var(--on-accent); background: var(--accent); }
+#topbar #add-to-renegade:hover { background: var(--accent-hover); }
+#topbar #sign-in-as { max-width: 220px; color: var(--accent); border: 1px solid var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#topbar #scrub { color: var(--muted); border: 1px solid var(--line); border-right: 0; border-radius: var(--radius) 0 0 var(--radius); }
+#topbar #scrub-more { width: 22px; margin-left: 0; border: 1px solid var(--line); border-radius: 0 var(--radius) var(--radius) 0; }
+#topbar #scrub-more::before { width: 12px; mask-size: 12px; }
+
+#extension-tray { display: flex; gap: 2px; margin-left: 4px; }
+#topbar .extension { position: relative; font-size: var(--text-md); color: var(--muted); }
+#topbar .extension:not(.pinned) { opacity: 0.75; }
+#topbar .extension img { width: 16px; height: 16px; vertical-align: middle; }
+/* White on the extension's own badge colour, as Chrome draws it: not a theme colour. */
+#topbar .extension .badge { position: absolute; right: 0; bottom: 1px; height: auto; padding: 0 3px; border: 0; border-radius: 3px; font-size: 9px; line-height: 11px; color: #fff; pointer-events: none; }
+
+/* Shield: the count of what it blocked on this page. Paused, the shield goes grey. */
+#topbar #shield { width: auto; min-width: 30px; padding: 0 8px; margin-left: 4px; display: flex; align-items: center; gap: 5px; font-size: var(--text-sm); color: var(--accent); }
+#topbar #shield.paused { color: var(--control); }
+#shield-count { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+#shield-count:empty { display: none; }
+
+
+/* The downloads button (D172): its arrow, and while something downloads a ring around it, the
+   accent sweeping as the bytes come (conic-gradient on --share), or turning while a size is not
+   known. */
+#downloads { --icon: var(--i-save); position: relative; }
+#downloads.running { color: var(--accent); }
+#downloads.running::after {
+  content: ""; position: absolute; inset: 3px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(var(--accent) calc(var(--share, 0) * 360deg), var(--line-strong) 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  transition: background var(--slow) var(--ease);
+}
+#downloads.busy::after { background: conic-gradient(var(--accent) 90deg, var(--line-strong) 0); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+/* Ctrl+Shift+B: no sidebar (or no tab strip). Like the strip's, the sidebar still shows while
+   one of its panes is open. */
+body.sidebar-hidden:not(.strip):not(.fullscreen) { grid-template-columns: auto 1fr; }
+body.sidebar-hidden #sidebar { width: var(--sidebar); }
+body.sidebar-hidden:not(.strip):not(.fullscreen) #topbar { grid-column: 2; grid-row: 1; }
+body.sidebar-hidden:not(.strip):not(.fullscreen) #content { grid-column: 2; grid-row: 2; }
+body.sidebar-hidden #sidebar:not(:has(.pane:not([hidden]))) { display: none; }
+body.strip.sidebar-hidden:not(.fullscreen) { grid-template-rows: 0 var(--bar) 1fr; }
+body.strip.sidebar-hidden #strip { display: none; }
+
+/* Full screen: only the page. */
+body.fullscreen { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+body.fullscreen #sidebar, body.fullscreen #topbar { display: none; }
+
+/* Dragging a tab: the row dims; a line shows where it lands (before or after a row, the end of a
+   list), a ring the tab it goes under. */
+body.dragging-tab, body.dragging-tab * { cursor: grabbing; }
+#tabs li.dragging, #pinned li.dragging { opacity: 0.4; }
+#tabs li.drop-before { box-shadow: inset 0 2px var(--accent); }
+#tabs li.drop-after { box-shadow: inset 0 -2px var(--accent); }
+#tabs li.drop-into { box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+#pinned li.drop-before, #strip #tabs li.drop-before { box-shadow: inset 2px 0 var(--accent); }
+#pinned li.drop-after, #strip #tabs li.drop-after { box-shadow: inset -2px 0 var(--accent); }
+#tabs.drop-end { box-shadow: inset 0 -2px var(--accent); }
+#pinned.drop-end { box-shadow: inset -2px 0 var(--accent); }
+/* An empty pinned row still takes a drop while a tab is dragged. */
+body.dragging-tab #pinned:empty { display: flex; min-height: 34px; margin: 0 6px; border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+
+/* The tab's menu: beside the row, over the sidebar (--menu-y, set when it opens). With tabs along
+   the top, or the sidebar hidden, it is a pane in the sidebar instead. */
+#tab-menu { gap: 0; }
+body:not(.strip):not(.sidebar-hidden) #tab-menu {
+  position: fixed; z-index: 10; left: 8px; top: var(--menu-y, 8px); width: calc(var(--sidebar) - 16px);
+  max-height: calc(100vh - 16px); border-top: 0; padding: var(--s1); animation: none;
+}
+#tab-menu .menu-label { height: 24px; padding-top: 4px; font-size: var(--text-xs); color: var(--dim); }
+#tab-menu .menu-label:hover { background: none; }
+#tab-menu hr { height: 1px; margin: 4px 0; padding: 0; border: 0; background: var(--line); }
+#tab-menu button { flex: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); }
+#tab-menu button:hover, #tab-menu button:focus-visible { color: var(--text); outline: none; background: var(--hover); }
+
+/* Manual groups (D136): a line with the group's name, its tabs inset under it with a bar in the
+   group's colour (--group). Picked tabs (Ctrl+click, Shift+click) are ringed. */
+[data-colour="red"] { --group: var(--group-red); }
+[data-colour="coral"] { --group: var(--group-coral); }
+[data-colour="orange"] { --group: var(--group-orange); }
+[data-colour="yellow"] { --group: var(--group-yellow); }
+[data-colour="green"] { --group: var(--group-green); }
+[data-colour="teal"] { --group: var(--group-teal); }
+[data-colour="blue"] { --group: var(--group-blue); }
+[data-colour="indigo"] { --group: var(--group-indigo); }
+[data-colour="purple"] { --group: var(--group-purple); }
+[data-colour="pink"] { --group: var(--group-pink); }
+[data-colour="grey"] { --group: var(--group-grey); }
+[data-colour="light"] { --group: var(--group-light); }
+#tabs li.group-head { height: 26px; gap: 6px; padding-right: 8px; font-size: var(--text-sm); font-weight: 600; }
+#tabs li.group-head::before { content: ""; flex: none; order: 1; width: 8px; height: 8px; border-radius: 50%; background: var(--group); }
+#tabs li.group-head .title { order: 2; color: var(--text); }
+#tabs li.group-head:hover { background: none; }
+#tabs li.grouped { position: relative; margin-left: 10px; }
+#tabs li.grouped::after { content: ""; position: absolute; left: -7px; top: 0; bottom: -1px; width: 2px; background: var(--group); }
+#tabs li.selected, #pinned li.selected { background: var(--accent-soft); }
+#tab-menu .swatches { flex-wrap: wrap; gap: var(--s2); height: auto; padding: 6px var(--s2); }
+#tab-menu .swatches:hover { background: none; }
+#tab-menu .swatches button { flex: none; width: 18px; height: 18px; padding: 0; border-radius: 50%; background: var(--group); }
+#tab-menu .swatches button:is(:hover, :focus-visible) { background: var(--group); box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--text); }
+#tab-menu .swatches button.chosen { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--group); }
+/* On the strip a group is a chip before its tabs, which carry its colour underneath; a click on
+   the chip folds the group (D164). */
+#strip #tabs li.group-head { flex: none; min-width: 0; padding: 0 8px 0 4px; }
+#strip #tabs li.group-head:hover { background: var(--hover); }
+#strip #tabs li.grouped { margin-left: 0; }
+#strip #tabs li.grouped::after { left: 4px; right: 4px; top: auto; bottom: 0; width: auto; height: 2px; }
+
+/* The title bar (D160). The window has no frame of its own: the first row (the tab strip, else
+   the top bar, with the sidebar's brand beside it) is where the window is dragged from and
+   double-clicked, and ends with the window's buttons. Anything that takes a click is cut out. */
+#strip, #topbar, #sidebar .brand { -webkit-app-region: drag; }
+/* The sidebar's edge (D165): drag for its width, double-click for the default. */
+#sidebar-grip { position: absolute; top: 0; bottom: 0; right: -1px; width: 5px; cursor: col-resize; z-index: 5; -webkit-app-region: no-drag; }
+#sidebar-grip:hover, #sidebar-grip.dragging, #sidebar-grip:focus-visible { background: var(--accent); outline: none; }
+#strip :is(li, button, input, a), #topbar :is(button, input), .pane, .menu { -webkit-app-region: no-drag; }
+/* Views resizes from the window's outer pixels, but the page is a window of its own that would
+   take them: a frame of --edge around the page keeps them the shell's, except maximized. */
+:root { --edge: 4px; }
+body:not(.maximized):not(.fullscreen) #content { margin: 0 var(--edge) var(--edge); }
+body:not(.maximized):not(.fullscreen):not(.strip):not(.sidebar-hidden) #content { margin-left: 0; }
+
+#window-controls { display: flex; align-self: stretch; flex: none; margin: 0 -8px 0 6px; }
+#strip #window-controls { margin-right: -6px; }
+#window-controls button { width: 46px; height: auto; border-radius: 0; display: grid; place-items: center; font-size: 0; color: var(--muted); }
+#window-controls button::before { content: ""; width: 10px; height: 10px; background: currentColor; mask: var(--icon) center / 10px no-repeat; }
+#window-controls button:hover:not(:disabled) { background: var(--hover); color: var(--text); }
+#window-controls button:active { background: var(--selected); }
+/* Windows' own red for Close, in both themes: a platform colour, not a theme one. */
+#window-controls #win-close:hover { background: #c42b1c; color: #fff; }
+#window-controls #win-close:active { background: #b02a1c; color: #fff; }
+#win-min { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M0 5.5h10'/%3E%3C/svg%3E"); }
+#win-max { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1'%3E%3Crect x='.5' y='.5' width='9' height='9'/%3E%3C/svg%3E"); }
+body.maximized #win-max { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1'%3E%3Crect x='.5' y='2.5' width='7' height='7'/%3E%3Cpath d='M2.5 2.5V.5h7v7h-2'/%3E%3C/svg%3E"); }
+#win-close { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M.5.5l9 9m0-9-9 9'/%3E%3C/svg%3E"); }
+
+/* The spaces (D171): round buttons at the sidebar's foot, each a symbol on its colour. The
+   window's space is lit; the others are dimmed, a dashed ring on one another window shows. */
+#spaces { display: flex; align-items: center; gap: 4px; flex: none; padding: 6px 8px; border-top: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+#spaces::-webkit-scrollbar { display: none; }
+#space-list { display: contents; }
+#spaces button { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 14px; line-height: 1; color: var(--muted); }
+#spaces > button:hover { background: var(--hover); color: var(--text); }
+#space-shelf::before, #space-add::before { content: ""; width: 16px; height: 16px; background: currentColor; mask: var(--icon) center / 16px no-repeat; }
+#space-shelf { --icon: var(--i-archive); }
+#space-add { --icon: var(--i-plus); }
+#spaces .space { background: color-mix(in srgb, var(--group) 35%, transparent); opacity: 0.5; filter: grayscale(0.7); transition: opacity var(--fast) var(--ease), filter var(--fast) var(--ease); }
+#spaces .space:is(:hover, :focus-visible) { opacity: 1; filter: none; }
+#spaces .space.current { opacity: 1; filter: none; background: var(--group); box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--group); }
+#spaces .space.elsewhere { outline: 1px dashed var(--group); outline-offset: 1px; }
+body.strip #spaces { padding: 0 6px 0 0; border: 0; gap: 3px; }
+body.strip #spaces button { width: 22px; height: 22px; font-size: 12px; }
+#space-form { display: flex; flex-direction: column; gap: 8px; }
+#space-form input[type="text"] {
+  flex: 1; min-width: 0; height: 28px; padding: 0 8px; font: inherit; color: var(--text);
+  background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius); outline: none;
+}
+#space-form input[type="text"]:focus { border-color: var(--accent); }
+#space-symbol { flex: none !important; width: 56px; text-align: center; }
+#space-symbols { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; max-height: 112px; overflow-y: auto; }
+#space-symbols button { height: 26px; border-radius: var(--radius); font-size: 15px; }
+#space-symbols button:hover { background: var(--hover); }
+#space-colours { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px; }
+#space-colours button { width: 18px; height: 18px; border-radius: 50%; background: var(--group); }
+#space-colours button:is([aria-checked="true"], :hover, :focus-visible) { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--text); }

@@ -1,0 +1,12 @@
+{
+  "about": "Seed copy of the destinations pack (ARCHITECTURE §11): how the address bar groups a well-known site's pages into the places a user thinks of as one thing (docs/specs/tabs-and-omnibox.md, What is ranked). A destination is the host (without www.) and the first `segments` parts of the path: a code host's repository is its owner and name, a document is its id. Hosts are matched exactly, after www. is taken off. Every other site is one destination per host.",
+  "sites": [
+    { "hosts": ["github.com", "gitlab.com", "codeberg.org", "bitbucket.org", "git.sr.ht"], "segments": 2 },
+    { "hosts": ["docs.google.com"], "segments": 3 },
+    { "hosts": ["reddit.com", "old.reddit.com"], "segments": 2 },
+    { "hosts": ["huggingface.co"], "segments": 2 },
+    { "hosts": ["crates.io"], "segments": 2 },
+    { "hosts": ["npmjs.com"], "segments": 2 },
+    { "hosts": ["pypi.org"], "segments": 2 }
+  ]
+}

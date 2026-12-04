@@ -1,0 +1,39 @@
+# Build output
+/target/
+/dist/
+/out/
+
+# Engine binaries fetched at build time
+/cef/
+/.cef/
+
+# Secrets: never commit. See SECURITY.md
+*.pfx
+*.p12
+*.key
+*.key.pem
+*-private*.pem
+*.snk
+.env
+.env.*
+secrets/
+
+# Local profiles and logs created by running the app from the repo
+/profile/
+/logs/
+*.log
+
+# Agent and editor state
+.claude/settings.local.json
+agent-session.jsonl
+.vscode/
+.idea/
+*.swp
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local files that never go in the repository
+/private/

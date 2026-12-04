@@ -1,0 +1,4 @@
+[toolchain]
+# Pinned so that new clippy lints do not break `-D warnings` on their own. Bump on purpose.
+channel = "1.99.1"
+components = ["rustfmt", "clippy"]

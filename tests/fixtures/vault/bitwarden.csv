@@ -1,0 +1,5 @@
+folder,favorite,type,name,notes,fields,reprompt,login_uri,login_username,login_password,login_totp
+,,login,Site,,,0,"https://site.test/login
+https://site.test/other",ada@site.test,s3cret-Pass,
+,,note,A secure note,The note text,,0,,,,
+Work,1,login,Shop,,,0,https://shop.test,ada,another-Pass1,

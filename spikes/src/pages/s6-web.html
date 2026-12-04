@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>an ordinary web page</title>
+<body style="font: 15px system-ui; margin: 20px; background: #fff">
+<h2>An ordinary web page trying to reach renegade://</h2>
+<pre id="log"></pre>
+<script>
+const log = (name, value) => {
+  const line = 'SPIKE:s6 web ' + name + ' ' + JSON.stringify(value);
+  console.log(line);
+  document.getElementById('log').textContent += line + '\n';
+};
+const settle = (promise, ms = 2500) => Promise.race([promise, new Promise(r => setTimeout(() => r('no answer within ' + ms + ' ms'), ms))]);
+const fetchResult = (url, options) => settle(fetch(url, options).then(
+  async r => 'response ' + r.status + ' type=' + r.type + ' body=' + (await r.text().catch(() => '')).slice(0, 40),
+  e => 'refused: ' + e.message));
+
+(async () => {
+  log('fetch-shell', await fetchResult('renegade://shell/'));
+  log('fetch-rpc', await fetchResult('renegade://rpc/ping', { method: 'POST', body: '{"from":"web"}' }));
+  log('fetch-rpc-no-cors', await fetchResult('renegade://rpc/ping', { method: 'POST', mode: 'no-cors', body: '{"from":"web"}' }));
+  log('img', await settle(new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => resolve('loaded'); img.onerror = () => resolve('error');
+    img.src = 'renegade://shell/icon.svg';
+  })));
+  log('script', await settle(new Promise(resolve => {
+    const s = document.createElement('script');
+    s.onload = () => resolve('loaded, ran=' + !!window.__renegadeProbe); s.onerror = () => resolve('error');
+    s.src = 'renegade://shell/probe.js'; document.head.append(s);
+  })));
+  log('iframe', await settle(new Promise(resolve => {
+    addEventListener('message', e => { if (e.data === 'renegade frame loaded') resolve('framed: the shell page ran inside this page'); });
+    const f = document.createElement('iframe'); f.src = 'renegade://shell/frame-probe.html'; document.body.append(f);
+  }), 2000));
+  const popup = window.open('renegade://shell/', '_blank');
+  log('window-open', popup ? 'returned a window object' : 'returned null');
+  // Last: try to navigate this page itself.
+  setTimeout(() => { location.href = 'renegade://shell/'; }, 300);
+  setTimeout(() => log('navigation', 'still on ' + location.href), 1800);
+})();
+</script>
+</body>
