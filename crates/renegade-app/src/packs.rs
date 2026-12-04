@@ -174,7 +174,7 @@ const SEEDS: &[Seed] = &[
     // The page translator's languages, and the on-device translator's engine and models (D177).
     (
         "translate",
-        2,
+        3,
         &[
             (
                 "translate.json",
