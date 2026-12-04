@@ -11,26 +11,30 @@ use base64::{Engine as _, prelude::BASE64_STANDARD};
 use serde_json::{Map, Value, json};
 use std::sync::PoisonError;
 
-/// The `shield-core` pack's `walls.json`, checked: the phrases of every language together, as
-/// the agent takes them.
+/// The `shield-core` pack's `walls.json`, checked: `{"phrases": [...], "gates": [...]}`, each
+/// the phrases of every language together, as the agent takes them. `gates` are a login or
+/// subscription gate's words: an overlay with one is never hidden (D179).
 pub fn walls(text: &str) -> Result<Value, Error> {
     let pack: Value =
         serde_json::from_str(text).map_err(|_| Error::Pack("walls.json is not JSON"))?;
     let empty = Map::new();
-    let by_language = pack["phrases"].as_object().unwrap_or(&empty).values();
-    let phrases: Option<Vec<String>> = by_language
-        .flat_map(|l| l.as_array().map_or(&[][..], Vec::as_slice))
-        .map(|phrase| {
-            let phrase = phrase.as_str()?.trim();
-            let fits = phrase.chars().count() >= 4 && phrase.chars().count() <= 60;
-            (fits && !phrase.chars().any(char::is_control)).then(|| phrase.to_lowercase())
-        })
-        .collect();
-    let phrases = phrases.ok_or(Error::Pack("walls.json: a phrase is not short text"))?;
-    if phrases.len() > 500 {
-        return Err(Error::Pack("walls.json: too long"));
-    }
-    Ok(Value::from(phrases))
+    let list = |key: &str| -> Result<Vec<String>, Error> {
+        let by_language = pack[key].as_object().unwrap_or(&empty).values();
+        let phrases: Option<Vec<String>> = by_language
+            .flat_map(|l| l.as_array().map_or(&[][..], Vec::as_slice))
+            .map(|phrase| {
+                let phrase = phrase.as_str()?.trim();
+                let fits = phrase.chars().count() >= 4 && phrase.chars().count() <= 60;
+                (fits && !phrase.chars().any(char::is_control)).then(|| phrase.to_lowercase())
+            })
+            .collect();
+        let phrases = phrases.ok_or(Error::Pack("walls.json: a phrase is not short text"))?;
+        match phrases.len() > 500 {
+            true => Err(Error::Pack("walls.json: too long")),
+            false => Ok(phrases),
+        }
+    };
+    Ok(json!({ "phrases": list("phrases")?, "gates": list("gates")? }))
 }
 
 /// The `shield-core` pack's script stand-ins as the agent's libraries (`standin:<name>`), for
@@ -115,7 +119,7 @@ pub fn kept(site: &str, fixes: &[Fix]) -> (Vec<String>, Vec<Value>) {
 }
 
 impl Shield {
-    /// The anti-adblock wall phrases, as [`walls`] checked them.
+    /// The anti-adblock wall phrases and the gate phrases, as [`walls`] checked them.
     pub fn walls(&self) -> Value {
         self.walls
             .read()
@@ -276,8 +280,15 @@ mod tests {
     #[test]
     fn the_wall_phrases_are_checked() {
         let shipped = walls(include_str!("../../../packs/shield-core/walls.json")).unwrap();
-        let shipped = shipped.as_array().unwrap();
-        assert!(shipped.contains(&json!("ad blocker")) && shipped.contains(&json!("werbeblocker")));
+        let phrases = shipped["phrases"].as_array().unwrap();
+        assert!(phrases.contains(&json!("ad blocker")) && phrases.contains(&json!("werbeblocker")));
+        // A login or subscription gate is never taken for an anti-adblock wall (D179).
+        let gates = shipped["gates"].as_array().unwrap();
+        assert!(
+            gates.contains(&json!("sign in to continue"))
+                && gates.contains(&json!("nur für abonnenten"))
+        );
+        assert!(walls(r#"{"phrases": {}, "gates": {"en": ["log"]}}"#).is_err());
         assert!(walls(r#"{"phrases": {"en": ["ad"]}}"#).is_err());
         assert!(walls(r#"{"phrases": {"en": ["ad\nblock"]}}"#).is_err());
         assert!(walls("not json").is_err());

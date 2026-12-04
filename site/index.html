@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Renegade: the browser that takes your side</title>
-<meta name="description" content="Go Renegade. No ads. No trackers. No cookie banners. No mercy. A free, open-source web browser for Windows that protects your identity.">
+<meta name="description" content="Go Renegade. Block the ads. Block the trackers. Refuse the cookie banners. A free, open-source web browser for Windows that protects your identity.">
 <meta name="referrer" content="no-referrer">
 <!-- Renegade's own promise: this page loads nothing from anyone else. No fonts, no CDN, no analytics. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'none'">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Renegade: the browser that takes your side">
-<meta property="og:description" content="No ads. No trackers. No cookie banners. No mercy.">
+<meta property="og:description" content="Block the ads. Block the trackers. Refuse the cookie banners. No mercy.">
 <meta property="og:image" content="https://circuit-biscuit.github.io/renegade/shots/shield.webp">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
@@ -142,8 +142,8 @@
   <div class="wrap">
     <img class="mark" src="logo.svg" alt="Renegade logo" width="88" height="88">
     <h1>Go <span class="grad">Renegade.</span></h1>
-    <p class="slogan"><span>No ads.</span> <span>No trackers.</span> <span>No cookie banners.</span> <span class="grad">No mercy.</span></p>
-    <p class="lede">The web browser that takes your side. It protects your identity, gives every site a made-up you, and keeps every page working.</p>
+    <p class="slogan"><span>Block the ads.</span> <span>Block the trackers.</span> <span>Refuse the cookie banners.</span> <span class="grad">No mercy.</span></p>
+    <p class="lede">The web browser that takes your side. It blocks ads and trackers, gives each site a made-up you, and is built to keep pages working.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/Circuit-Biscuit/renegade/releases/latest">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>
@@ -163,15 +163,15 @@
 
 <section id="promises">
   <div class="wrap">
-    <p class="eyebrow">The promises</p>
-    <h2>Protect your identity.<br>See no ads. Ever.</h2>
+    <p class="eyebrow">What it does</p>
+    <h2>Protect your identity.<br>Leave the ads behind.</h2>
     <div class="promises">
-      <div class="promise"><b>No ads</b><p>Blocked by every means available, then the page is checked: if blocking broke it, a gentler way is tried. You always get to the site.</p></div>
-      <div class="promise"><b>No trackers</b><p>Analytics, pixels and tag managers are refused and swapped for harmless stand-ins. Tracking codes are stripped from links.</p></div>
-      <div class="promise"><b>No cookie banners</b><p>Every banner gets the same answer, automatically: reject everything a site doesn't need to work. You are never opted in.</p></div>
-      <div class="promise"><b>A fake you for every site</b><p>Your name is a film character, you live in Gotham. Every site gets a different, consistent fiction, so they cannot compare notes.</p></div>
+      <div class="promise"><b>Ads blocked</b><p>Blocked with the best filter lists and more, then the page is checked: if blocking broke it, a gentler way is tried, and every block can be undone. Logins and subscriptions are left alone.</p></div>
+      <div class="promise"><b>Trackers blocked</b><p>Known analytics, pixels and tag managers are refused and swapped for harmless stand-ins. Known tracking codes are stripped from links.</p></div>
+      <div class="promise"><b>Cookie banners refused</b><p>The banners Renegade recognises (most of them) get the same answer, automatically: reject everything a site doesn't need to work. Renegade never clicks "Accept".</p></div>
+      <div class="promise"><b>A fake you for each site</b><p>Your name is a film character, you live in Gotham. Each site that asks gets a different, consistent fiction, which makes it much harder for them to compare notes.</p></div>
       <div class="promise"><b>One tab, one account</b><p>Three GitHub accounts in three tabs, all at once. Each tab belongs to a persona with its own logins. Burner tabs leave nothing behind.</p></div>
-      <div class="promise"><b>Local AI, if you want it</b><p>Optional. It writes fixes for stubborn sites and rebuilds pages that can't be cleaned, on your own machine.</p></div>
+      <div class="promise"><b>AI, if you want it</b><p>Optional and off by default. It writes fixes for stubborn sites and rebuilds cluttered pages, on your own machine; a cloud provider only if you add one, and it sees page content only after you agree.</p></div>
     </div>
   </div>
 </section>
@@ -185,11 +185,11 @@
     <div class="row">
       <div class="text">
         <p class="eyebrow">Shield</p>
-        <h3>Ads don't exist here.</h3>
-        <p>Requests to ad and tracking servers are refused before a connection opens. What still arrives is removed from the page, and the holes are closed.</p>
+        <h3>Ads don't get far here.</h3>
+        <p>Requests to known ad and tracking servers are refused before a connection opens. Ads that still arrive are removed from the page where Shield finds them, and the holes are closed.</p>
         <ul>
           <li>EasyList, EasyPrivacy and uBlock Origin's filters, kept current</li>
-          <li>YouTube ads cut out, sponsor reads skipped</li>
+          <li>YouTube ads cut out, sponsor reads skipped (with SponsorBlock)</li>
           <li>Every block is listed and can be undone</li>
         </ul>
       </div>
@@ -225,12 +225,13 @@
   <div class="wrap">
     <div>
       <p class="eyebrow">Privacy</p>
-      <h2>Renegade tells no one anything.</h2>
+      <h2>Renegade reports nothing about you.</h2>
     </div>
     <div>
-      <p><strong>No telemetry.</strong> No analytics, no crash reports, no usage statistics, no install counter. Chromium's own background traffic to Google is switched off.</p>
-      <p>Every connection Renegade makes is <a href="https://github.com/Circuit-Biscuit/renegade/blob/main/docs/ARCHITECTURE.md#12-what-renegade-itself-sends-over-the-network">listed with its off switch</a>: filter lists from their publishers, updates from GitHub. That's it.</p>
-      <p><strong>Neither does this page.</strong> No cookies, no trackers, no fonts or scripts from anyone else.</p>
+      <p><strong>No telemetry.</strong> No analytics, no crash reports, no usage statistics, no install counter. Chromium's background traffic to Google that Renegade knows of is switched off.</p>
+      <p>Renegade does fetch what it needs, and each of those connections is <a href="https://github.com/Circuit-Biscuit/renegade/blob/main/docs/ARCHITECTURE.md#12-what-renegade-itself-sends-over-the-network">listed with its off switch</a>: filter lists from their publishers, data packs and updates from GitHub, SponsorBlock for YouTube; and, only once you use them, translation and AI models, search suggestions, the breach check and extension updates.</p>
+      <p><strong>Cloud AI is optional.</strong> Renegade's AI runs on your computer. If you add a cloud provider's key, page content goes to that provider only after you agree, for each kind of content.</p>
+      <p><strong>This page sets no cookies</strong> and loads no trackers, fonts or scripts from anyone else. It is hosted on GitHub Pages.</p>
     </div>
   </div>
 </section>

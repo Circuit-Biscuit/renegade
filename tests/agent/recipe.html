@@ -14,11 +14,7 @@
   .clamped { max-height: 40px; overflow: hidden; }
   .fade { mask-image: linear-gradient(black, transparent); }
 </style>
-<script type="application/ld+json">
-{ "@context": "https://schema.org", "@graph": [{ "@type": "NewsArticle", "articleBody": "The first paragraph of the article.\nThe second paragraph, which the page cut off." }] }
-</script>
 <script>
-  window.__STATE__ = { article: { body: '<p>From the state, one.</p><p>From the state, two.</p><script>window.ran = true<\/script>' } };
   setTimeout(() => {
     const late = document.createElement('div');
     late.id = 'late';
@@ -39,8 +35,6 @@
   <div id="teaser" class="teaser">A teaser to hide.</div>
   <div id="box" class="box">Shown only without the overlay.</div>
   <div id="box2" class="box2">Hidden only when .absent is there, which it is not.</div>
-  <div id="short">The first paragraph…</div>
-  <div id="short2">From the state…</div>
 </article>
 <button id="reject" type="button" onclick="window.rejected = true">Reject all</button>
 <a id="leave" href="https://leave.example/" onclick="window.leftPage = true; return false">Accept and go</a>

@@ -142,6 +142,7 @@ Problems found become fix pull requests (ROADMAP, Next action). Note each failur
 - [ ] **Site fixes.** Settings › Shield › Site fixes: import a recipe, switch it on and off, roll back, delete, show the JSON (M2 slice 8).
 - [ ] **Lists.** Settings › Shield lists: each list has a switch, its host, when it was updated, why it failed, and Update now. Host lists: StevenBlack on by default; OISD and HaGeZi off (M2, PR 16).
 - [ ] **Packs.** Settings › Shield › Packs: each pack with its version. "Update now" asks the public packs repository (D168): each pack the repository has comes back up to date, with no error; a pack it has no folder for yet shows a 404 error and keeps its built-in copy.
+- [ ] **Access controls stay (D179).** [local page] `tests/agent/restricted.html` passes (no recipe step runs on a page marked not free; the gate stays). On a news site whose article is for subscribers: Rebuild without ads and Let the AI fix this site both end with "This page is for subscribers or signed-in users…", and its sign-in or subscription prompt stays.
 
 ## 6. Personas, identity and storage
 
@@ -236,6 +237,7 @@ Needs [AI model] unless said. The cloud provider is not in this round (see secti
 - [ ] **WebXR grant, portable zip (D74).** The same check on the portable zip: the launcher grants its folder at start.
 - [ ] **Update from GitHub (D169).** After 0.1.2 is published with the flat update tree: an installed 0.1.1 (from its installer) finds 0.1.2 at Check now, fetches only what changed and is ready after Restart now. Before that, with only 0.1.1 published and installed: Check now says Renegade is up to date.
 - [ ] **Update source override (D132). Settings › Updates: the source and its public key show; the override accepts a fork's source.
+- [ ] **Licences (D179).** Settings › About › Third-party notices opens `renegade://licences/`; in a packaged build its two links show Chromium's credits and the Rust crates' licences (`target\package\Renegadeersions\<version>\` has `THIRD-PARTY-NOTICES.md`, `LICENSE`, `CREDITS.html` and `third-party-rust.txt`). In a `cargo run` build the crates' link is a 404.
 - [ ] **Signing (D130).** ⚠ The Authenticode certificate is not trusted yet: the bootstrap and DLL stay unsigned (CEF refuses an untrusted signature). Check the launcher and installer signature only if the owner has a certificate; otherwise skip.
 
 ## 12. Platform pages and the idle network check

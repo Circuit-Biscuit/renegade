@@ -1693,3 +1693,18 @@ Rejected: Google Translate's web widget or API (a phone-home with page text and 
 **Rejected.** Sending Renegade's own user agent on these downloads: an engine change, and it works around a block Mozilla seems to have put there on purpose.
 
 **Revisit if** the copy's traffic outgrows GitHub's releases, or Mozilla's host answers Chromium.
+
+### D179. Access controls are never bypassed; marketing claims say what is true; notices ship with the app
+2026-12-04. An outside legal audit asked for three things: genuine access controls respected by every feature that hides, rebuilds or rewrites; no absolute guarantees in the copy; and the third-party licences fulfilled in what Renegade ships. Spec: [shield.md, Access controls](specs/shield.md#access-controls).
+
+- **An anti-adblock wall may be refused; a login or subscription gate never.** A wall that asks the user to allow ads is a request, and Shield may hide it as before. A gate that asks the user to sign in or pay is an access control, and nothing in Renegade hides, removes, unclamps or rebuilds around it. Content counts as restricted when the page says so (schema.org `isAccessibleForFree` false, on the page or a `hasPart`, in JSON-LD read as text or in microdata), when the overlay is a gate (a password field, or a `gates` phrase of the `shield-core` pack's `walls.json`, rule 4), or when the server did not send it in clear.
+- **One guard where every path goes through.** `renegade_recipes::restricted` is checked in `extract`, which every rebuild calls (a kept extractor, the model's trial, a link followed out of a rebuilt page), and at Forge's and Reforge's capture, so no model is asked about such a page. In the page agent, `restricted()` stops every recipe step and the verifier's wall and scroll fixes, and `gate()` keeps `remove`, `hide`, the verifier and Cookie Monster's last resort off a gate on any page.
+- **`reveal-json` is removed.** The step filled a container from the page's JSON-LD `articleBody` or an inline state object: text the page itself does not show, which is how such content stays behind a gate. It has no use that is not a bypass. The validator refuses it; a stored recipe that has it no longer validates.
+- **The prompts say it too**: Forge's and Reforge's instructions to the model forbid working around a login or subscription gate. A prompt is not a guard (rule 9); the checks above are.
+- **O21's option (a)** (hide a consent-or-pay wall) is ruled out where the wall is a subscription gate.
+- **Copy says what Renegade does, not what it promises.** "Blocks ads and trackers", "built to keep pages working"; no "never", "always", "every" or "no ads, ever" about blocking or privacy; the outbound connections and the optional cloud AI are stated with a link to ARCHITECTURE §12.
+- **Notices ship.** `THIRD-PARTY-NOTICES.md` (the engine's, the lists', the scriptlets', autoconsent's, Bergamot's and its models', the fonts', the Rust crates') goes into the package, and the app shows it, with Chromium's own credits, at `renegade://licences` (About › Licences). Each pack's README names its sources' licences.
+
+Rejected: a per-site list of paywalled sites (rule 4 would allow it, but a list is always behind, and the page's own mark is the better signal); refusing Forge and Reforge on whole sites with a gate somewhere (it would lose the ad fixes on their free pages).
+
+**Revisit if** a site marks free content as restricted and users lose the rebuild there (then the user may still read the original), or sites gate content without any mark the agent can read (then more `gates` phrases, not a bypass).

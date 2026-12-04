@@ -14,7 +14,9 @@ mod validate;
 pub use compile::{Compiled, SiteSteps, compile, url_matches};
 pub use forge::{fingerprint, outline};
 pub use model::from_model;
-pub use reforge::{Field, Fields, Layout, Nav, Player, Rebuilt, Reforge, extract, render};
+pub use reforge::{
+    Field, Fields, Layout, Nav, Player, RESTRICTED, Rebuilt, Reforge, extract, render, restricted,
+};
 pub use validate::{Limits, validate};
 
 use serde::{Deserialize, Serialize};
@@ -173,9 +175,6 @@ pub struct Step {
     /// CSS properties and values (`set-style`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub style: Option<BTreeMap<String, String>>,
-    /// Where `reveal-json` takes its text from: `json-ld`, or `state:<name>`.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub from: Option<String>,
 }
 
 /// Storage names to delete before load, by pattern (`*` for any characters).

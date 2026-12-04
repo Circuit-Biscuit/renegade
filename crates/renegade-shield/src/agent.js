@@ -711,6 +711,8 @@
         const text = textOf(banner).toLowerCase();
         if (text.length > 3000 || !words.some((word) => text.includes(word))) continue;
         if (!withRoots(banner).some((scope) => scope.querySelector(BUTTONS))) continue;
+        // A consent-or-pay wall that is a subscription gate too stays (D179).
+        if (gate(banner)) continue;
         setHidden(banner, mark('consent: cookie banner hidden', 'consent'));
         unlockScroll();
         tellConsent('generic', 'hidden');
@@ -884,7 +886,11 @@
     }
   }
 
+  // No step runs on a page whose content is restricted, and none hides or removes a login or
+  // subscription gate (D179): the steps' verbs (unlock-scroll, unclamp, set-style…) are the
+  // ones that would show what the gate keeps.
   function runStep(id, step) {
+    if (restricted()) return;
     if (step.when && !doc.querySelector(step.when)) return;
     const verb = step.do;
     const name = `recipe ${id}: ${verb}${step.sel ? ` ${step.sel}` : ''}`;
@@ -900,6 +906,7 @@
     const found = step.sel ? [...doc.querySelectorAll(step.sel)] : [];
     if (found.length) acted.add(step.sel);
     for (const element of verb === 'click' ? found.slice(0, 1) : found) {
+      if ((verb === 'remove' || verb === 'hide') && gate(element)) continue;
       if (verb === 'remove') element.remove();
       else if (verb === 'hide') setHidden(element, mark(name, 'list'));
       else if (verb === 'click') {
@@ -910,61 +917,13 @@
       else if (verb === 'remove-class') element.classList.remove(String(step.class));
       else if (verb === 'set-style') for (const [property, value] of Object.entries(step.style || {})) element.style.setProperty(property, String(value), 'important');
       else if (verb === 'unclamp') unclamp(element, step.sel);
-      else if (verb === 'reveal-json') {
-        if (!reveal(element, revealed(String(step.from)))) continue;
-      } else return;
+      else return;
       done++;
     }
     if (!done) return;
     // Hidden elements are counted by their mark, like any rule's.
     if (verb !== 'hide') applied.set(name, (applied.get(name) || 0) + done);
     soon();
-  }
-
-  // The text `from` names: JSON-LD's `articleBody`, or a string at a path in the page's state
-  // (`state:__DATA__.article.body`).
-  function revealed(from) {
-    if (from === 'json-ld') {
-      for (const script of doc.querySelectorAll('script[type="application/ld+json"]')) {
-        try {
-          const body = articleBody(parse(script.textContent), 0);
-          if (body) return body;
-        } catch {
-          // Not JSON: the next one.
-        }
-      }
-      return '';
-    }
-    if (!from.startsWith('state:')) return '';
-    let value = window;
-    for (const key of from.slice(6).split('.')) value = value == null ? undefined : value[key];
-    return typeof value === 'string' ? value : '';
-  }
-
-  function articleBody(value, depth) {
-    if (!value || typeof value !== 'object' || depth > 5) return '';
-    if (typeof value.articleBody === 'string') return value.articleBody;
-    for (const item of Object.values(value)) {
-      const found = articleBody(item, depth + 1);
-      if (found) return found;
-    }
-    return '';
-  }
-
-  // Paragraphs of text, never markup: HTML in the text is read for its paragraphs' text only.
-  function reveal(element, text) {
-    if (!text.trim() || element.textContent.trim().length >= text.trim().length) return false;
-    const parts = /<[a-z]/i.test(text)
-      ? [...new DOMParser().parseFromString(text, 'text/html').body.querySelectorAll('p, h2, h3, h4, li, blockquote')].map((e) => e.textContent)
-      : text.split(/\n+/);
-    const paragraphs = parts.map((part) => part.trim()).filter(Boolean).map((part) => {
-      const p = doc.createElement('p');
-      p.textContent = part;
-      return p;
-    });
-    if (!paragraphs.length) return false;
-    element.replaceChildren(...paragraphs);
-    return true;
   }
 
   // -----------------------------------------------------------------------------------------
@@ -1061,6 +1020,7 @@
   );
 
   let walls = []; // anti-adblock wall phrases, lower case, from the tab's data
+  let gates = []; // login and subscription gate phrases, lower case, from the tab's data
   let probes = []; // the site's recipes' probes, from the app's answer
   let verifying = false; // the app said Shield is on here
   let gisting = false; // the app asked for the page gist (D144), once a page
@@ -1107,7 +1067,27 @@
     }
   }
 
-  // A fixed or absolute element over most of the page whose text is an anti-adblock wall's.
+  // Access controls are never bypassed (D179). The page says its content is not free to read:
+  // schema.org `isAccessibleForFree` false in its JSON-LD (on the page or a part of it) or its
+  // microdata. Read as text, so JSON a parser would refuse still counts.
+  function restricted() {
+    if (doc.querySelector('[itemprop="isAccessibleForFree" i][content="false" i]')) return true;
+    for (const script of doc.querySelectorAll('script[type="application/ld+json"]')) {
+      if (/"isaccessibleforfree"\s*:\s*"?false/.test(script.textContent.toLowerCase())) return true;
+    }
+    return false;
+  }
+
+  // A login or subscription gate: a password field, or a gate's words. Never hidden, whatever
+  // else it says (an anti-adblock wall that is also a sign-in stays).
+  function gate(element) {
+    if (element.querySelector('input[type="password"]')) return true;
+    const text = (element.innerText || '').toLowerCase();
+    return gates.some((phrase) => text.includes(phrase));
+  }
+
+  // A fixed or absolute element over most of the page whose text is an anti-adblock wall's, and
+  // not a gate's.
   function findWall() {
     if (!walls.length || !doc.body) return null;
     const area = innerWidth * innerHeight;
@@ -1118,7 +1098,7 @@
         const box = e.getBoundingClientRect();
         if (box.width * box.height < area * 0.5) continue;
         const text = (e.innerText || '').toLowerCase();
-        if (text.length < 3000 && walls.some((phrase) => text.includes(phrase))) return e;
+        if (text.length < 3000 && walls.some((phrase) => text.includes(phrase))) return gate(e) ? null : e;
       }
     }
     return null;
@@ -1159,8 +1139,10 @@
       else unhideRule(n);
       fixes.push({ fix: 'unhide', rule: rules[n], kind: kinds[n] });
     }
-    // 2. An anti-adblock wall over the page: hidden, and the page let scroll.
-    const wall = findWall();
+    // 2. An anti-adblock wall over the page: hidden, and the page let scroll. Not on a page whose
+    // content is restricted (D179): the wall may be the gate's, and the scroll its lock.
+    const restrictedPage = restricted();
+    const wall = restrictedPage ? null : findWall();
     if (wall) {
       setHidden(wall, mark('verifier: anti-adblock wall', 'verifier'));
       unlockScroll();
@@ -1169,7 +1151,7 @@
     // 3. A page that cannot scroll, with nothing over it.
     const tall = doc.documentElement.scrollHeight > innerHeight * 1.2;
     const locked = [doc.documentElement, body].some((e) => style(e).overflowY === 'hidden');
-    if (!wall && tall && locked && !covered()) {
+    if (!restrictedPage && !wall && tall && locked && !covered()) {
       unlockScroll();
       fixes.push({ fix: 'unlock' });
     }
@@ -1553,6 +1535,7 @@
     startHeuristics(given.heuristics);
     consentTables = given.consent || consentTables;
     walls = (given.walls || []).map((phrase) => String(phrase).toLowerCase());
+    gates = (given.gates || []).map((phrase) => String(phrase).toLowerCase());
   } catch {
     // No data: the answer to `start` brings the rules.
   }

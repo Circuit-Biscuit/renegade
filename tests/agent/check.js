@@ -255,6 +255,22 @@ if (document.body.dataset.check === 'banner') {
   const later = sent.filter((m) => m.t === 'health');
   check('it looks again after large changes later', later.length === looks + 1);
   check('and hides a wall that came late', !shown('late-wall') && later.at(-1)?.fixes.some((f) => f.fix === 'wall'));
+} else if (document.body.dataset.check === 'restricted') {
+  // A page whose content is for subscribers (D179): a recipe's steps, the verifier's wall and
+  // scroll fixes, none of them run; a gate over the page stays, whatever else it says.
+  const receive = agent((message) => sent.push(JSON.parse(message)), JSON.stringify({ hide: [], walls: ['ad blocker'], gates: ['subscribe to continue'] }), load);
+  const steps = [
+    { do: 'remove', sel: '#gate' },
+    { do: 'unlock-scroll' },
+    { do: 'unclamp', sel: '#clamped' },
+  ];
+  receive(JSON.stringify({ hide: [], generic: false, procedural: [], consent: false, steps: [{ id: 'user:check.example:1', site: 'check.example', steps }], verify: true, probes: [] }));
+  await pause(4500);
+  const health = sent.find((m) => m.t === 'health');
+  check('the verifier reports', !!health);
+  check('no recipe step removes the gate', shown('gate'));
+  check('no recipe step unclamps the article', getComputedStyle($('clamped')).maxHeight !== 'none');
+  check('the verifier hides no wall and unlocks nothing', health?.fixes.length === 0 && getComputedStyle(document.body).overflowY === 'hidden');
 } else if (document.body.dataset.check === 'reinsert') {
   // A list's rule hides the ad; the page's script keeps putting new ones in.
   const receive = agent((message) => sent.push(JSON.parse(message)), JSON.stringify({ hide: ['.reinserted-ad'] }), load);
@@ -283,8 +299,6 @@ if (document.body.dataset.check === 'banner') {
     { do: 'click', sel: '#reject' },
     { do: 'click', sel: '#leave' },
     { do: 'click', sel: '#send' },
-    { do: 'reveal-json', sel: '#short', from: 'json-ld' },
-    { do: 'reveal-json', sel: '#short2', from: 'state:__STATE__.article.body' },
     { do: 'wait', sel: '#late', ms: 3000 },
     { do: 'remove', sel: '#late' },
   ];
@@ -303,8 +317,6 @@ if (document.body.dataset.check === 'banner') {
   check('click: the button was pressed', window.rejected === true);
   check('no click on a link that leaves the page', window.leftPage === undefined);
   check('no click that submits a form', window.submitted === undefined);
-  check('reveal-json from JSON-LD, as paragraphs', $('short').querySelectorAll('p').length === 2 && $('short').textContent.includes('cut off'));
-  check('reveal-json from the page\'s state: text, never markup', $('short2').querySelectorAll('p').length === 2 && !$('short2').querySelector('script') && window.ran === undefined);
   await pause(1000);
   check('wait, then the late element is removed', $('late') === null);
   await pause(1500);

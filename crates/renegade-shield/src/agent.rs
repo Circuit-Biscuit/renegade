@@ -119,11 +119,13 @@ pub enum Heard {
 pub fn start_data(shield: &Shield) -> String {
     // A host no rule names: its rules are the generic ones.
     let hide = shield.cosmetic("https://renegade.invalid/").hide;
+    let walls = shield.walls();
     json!({
         "hide": hide,
         "heuristics": shield.heuristics(),
         "consent": shield.consent(),
-        "walls": shield.walls(),
+        "walls": walls["phrases"],
+        "gates": walls["gates"],
     })
     .to_string()
 }
