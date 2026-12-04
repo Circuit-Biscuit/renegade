@@ -6,7 +6,7 @@ members = ["crates/*"]
 exclude = ["spikes", "crates/renegade-sandboxed"]
 
 [workspace.package]
-version = "0.1.8"
+version = "0.1.9"
 edition = "2024"
 publish = false
 license = "AGPL-3.0-or-later"
