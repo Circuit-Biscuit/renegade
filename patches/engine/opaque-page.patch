@@ -1,0 +1,36 @@
+diff --git chrome/browser/ui/views/frame/contents_web_view.cc chrome/browser/ui/views/frame/contents_web_view.cc
+index eb77629..65bc0fa 100644
+--- chrome/browser/ui/views/frame/contents_web_view.cc
++++ chrome/browser/ui/views/frame/contents_web_view.cc
+@@ -197,6 +197,7 @@ void ContentsWebView::DidGetUserInteraction(const blink::WebInputEvent& event) {
+ #endif
+ 
+ void ContentsWebView::UpdateBackgroundColor() {
++  bool transparent_document = false;
+ #if !BUILDFLAG(IS_CHROMEOS)
+   auto* browser_view = GetWidget() ? BrowserView::GetBrowserViewForNativeWindow(
+                                          GetWidget()->GetNativeWindow())
+@@ -205,6 +206,7 @@ void ContentsWebView::UpdateBackgroundColor() {
+       PictureInPictureWindowManager::IsTransparentDocumentPictureInPicture(
+           browser_view->GetDocumentPictureInPictureOptions())) {
+     background_visible_ = false;
++    transparent_document = true;
+     if (web_contents()) {
+       web_contents()->SetPageBaseBackgroundColor(SK_ColorTRANSPARENT);
+     }
+@@ -230,7 +232,14 @@ void ContentsWebView::UpdateBackgroundColor() {
+   SafeInvoke(web_contents())
+       .Then(&content::WebContents::GetRenderWidgetHostView)
+       .Then(&content::RenderWidgetHostView::SetBackgroundColor,
+-            background_visible_ ? color : SK_ColorTRANSPARENT);
++            // Renegade: a hidden background (CEF hides it for every browser)
++            // must not make the page transparent: Blink then drops its white
++            // canvas, and a page with no background of its own shows the
++            // theme's colour behind it, dark text on dark. Only a transparent
++            // picture-in-picture document is transparent.
++            transparent_document ? SK_ColorTRANSPARENT
++            : SkColorGetA(color) == SK_AlphaOPAQUE ? color
++                                                    : SK_ColorWHITE);
+ }
+ 
+ std::unique_ptr<ui::Layer> ContentsWebView::RecreateLayer() {
